@@ -26,6 +26,11 @@ Newest at the top. Each entry: date, what changed, pages touched.
 - **Book draft fixes** (v5): duplicate Sport Specific chapters, three different fat targets, and other edits listed
   on [the book page](wiki/business/new-essentials-book.md). Which fat target is the one he wants?
 
+## 2026-11-28 — Owner's rule: questions one at a time
+
+At his request: questions for him are asked one at a time in the question picker, with options (mac-app #1241).
+Pages: people/coach-bronson.md.
+
 ## 2026-11-28 — Nightly update
 
 Covered mac-app from `7535ca8` to `6743453` (65 commits; CHANGELOG 2026-11-27 and 2026-11-28, read with

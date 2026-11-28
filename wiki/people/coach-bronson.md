@@ -1,8 +1,8 @@
 ---
 title: Coach Bronson (Bronson Dant)
 summary: Who he is, background, businesses, how he trains and works
-updated: 2026-11-14
-sources: [notes]
+updated: 2026-11-28
+sources: [notes, "mac-app #1241"]
 ---
 
 # Coach Bronson (Bronson Dant)
@@ -16,6 +16,9 @@ sources: [notes]
 - Trains 4–6 days a week; competes only for fun.
 - Publications and books: [Books and research](../business/books-and-research.md).
 - Works with Claude through cloud sessions only (no local repo copies). Prefers plans before action.
+- **Questions one at a time, with options** (his rule, Nov 28, 2026): whenever he asks what questions Claude has, or
+  Claude has several for him, they're asked one per prompt in the question picker, with 2–4 options and the
+  recommendation first, waiting for each answer, not listed in chat (mac-app CLAUDE.md, #1241).
 
 ## Related
 
