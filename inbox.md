@@ -2,6 +2,7 @@
 
 Lines Claude adds during work when it finds something the wiki lacks or has wrong. The nightly update files each one
 into the wiki and removes it. Format: `- YYYY-MM-DD · what · source/reference`.
+- 2026-11-29 · Recipes (#356, done in PR #1398, high, on staging; #356 closed): clients build recipes from foods with servings, see per-serving protein/fat/carbs (calories if on) and whole-food %, save/edit/duplicate/delete, log a whole recipe or a portion, find them in Add food search (Recipes tab) and favorite them; recipes are the client's own (coaches see only the logged diary entries); favourite foods also left out of the coach's data export; v8.101.0. System Security Plan, Detailed System Design and Engineer Onboarding Guide updated, Last reviewed 2026-11-29 · mac-app #356, changelog/2026-11/2026-11-29-recipes.md
 - 2026-11-29 · UX review and fixes (owner's ask, Nov 28):
   - **Reviews:** expert usability reviews of the client app (#1296, PR #1307) and the coach side (#1297, PR #1303), in docs/ux-review/. They used Nielsen's 10 heuristics, the Laws of UX, Krug, Norman, Refactoring UI and WCAG 2.2; the mockup is a Design canvas.
   - **Client app (#1296, closed; PRs #1312, #1317, #1318, #1319, #1322, #1334; live):**
