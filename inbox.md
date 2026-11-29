@@ -2,6 +2,27 @@
 
 Lines Claude adds during work when it finds something the wiki lacks or has wrong. The nightly update files each one
 into the wiki and removes it. Format: `- YYYY-MM-DD · what · source/reference`.
+- 2026-11-29 · UX review and fixes (owner's ask, Nov 28):
+  - **Reviews:** expert usability reviews of the client app (#1296, PR #1307) and the coach side (#1297, PR #1303), in docs/ux-review/. They used Nielsen's 10 heuristics, the Laws of UX, Krug, Norman, Refactoring UI and WCAG 2.2; the mockup is a Design canvas.
+  - **Client app (#1296, closed; PRs #1312, #1317, #1318, #1319, #1322, #1334; live):**
+    - Home opens with Today.
+    - Nutrition: Add food goes at the top; fat and carbs are limits (under = On track).
+    - Check-in: 5 is always the good end. Saved values keep their meaning.
+    - Workouts: one timer, a status line, 44 px tap areas; "Workouts" everywhere, no WOD.
+    - A phone tab bar (Home · Workouts · Focus · Nutrition · More) and ‹ Back (public/js/nav.js; timer in public/js/timer.js).
+    - Settings is a short index on phones.
+    - The client how-to videos were re-made (#1335, PR #1389).
+  - **Coach side (#1297, closed; PRs #1315, #1324, #1348, #1388):**
+    - A 16-item portal menu (Today · Coaching · Your business; one Help & support). Inbox opens where the work is, with one badge count.
+    - Clients: + Invite clients, a ⋯ row menu, "No membership yet".
+    - The client page has 7 tabs, with Needs attention first and Mark handled: coachSignals.handled {by,name,at}, written by the coaches who can mark it seen, in their own name. Safety and Needs attention signals stay until handled.
+    - Coach program choice was already shipped by #863.
+    - Your brand is in two parts, with a logo and colours step; the coach app has compact client rows.
+  - **Open:** #1311 (one-on-one programming from the client's page) and #1336 (Reports' soreness/stress direction, PR #1390).
+  - **Owner's calls:** recorded on #1296 and #1297. New rules: session check-ins use the session's own scheduler (send_later), deleted when the work is done; follow-on work is done inside the PR (auto-code skill, #1366, PR #1367).
+  - **Pages to update:** the my-daily-focus, nutrition, training, coach-portal and engineering-rules pages should say so.
+  - **Last reviewed dates** for system-documentation.md's table: System Security Plan and Detailed System Design 2026-11-29, Engineer Onboarding Guide 2026-11-28.
+  - · mac-app #1296, #1297, #1366
 - 2026-11-28 · Check-in voice notes on My Daily Focus (#334 part 2, done in PR #1378, high, on staging; #334 closed): a 🎤 on Your notes saves a voice note as a check-in note; audio in users/{uid}/checkinVoice, coaches hear it only while the note is shared, deleted after 72 hours by checkinReminders' hourly pass; v8.99.0. System Security Plan, Detailed System Design, O&M Plan and Engineer Onboarding Guide updated, Last reviewed 2026-11-28 · mac-app #334, changelog/2026-11/2026-11-29-checkin-voice-notes.md
 - 2026-11-28 · Voice notes in direct messages (#334 part 1, done in PR #1353, high, on staging): a 🎤 button in a conversation (hold to record on a phone, click on a computer, up to 2 minutes), playback with 1×/1.5×/2× in the app and the portal's Inbox → Messages (the portal plays, coaches record in the app). Stored in Firestore under the conversation like message photos, deleted after 72 hours (then "Voice note expired"). No transcripts. Part 2 (voice notes in My Daily Focus's notes) is next. Open: #1354 (re-make messaging videos after production). messaging page should say so. Last reviewed dates for system-documentation.md's table: System Security Plan, Detailed System Design, Engineer Onboarding Guide and O&M Plan 2026-11-28 · mac-app #334, PR #1353
 - 2026-11-28 · Four follow-ups, all merged Nov 28: (1) stack cost emails' unsubscribe link is now metabolichq.app/unsubscribe (a site Hosting rewrite to stackCostUnsubscribe; older cloudfunctions.net links still work) and the server keeps the calculator page's 13 jobs, with the Leads list naming each sign-up's jobs (#1289, done in PR #1330, medium, on staging); (2) a hand-run Competitor prices workflow reads the Everfit, Trainerize, TrueCoach and CoachRx pricing pages and checks the site's figures, match / differs / couldn't read (#1332, done in PR #1349, medium, owner's OK; its log report #1351, done in PR #1352); first run: CoachRx's $79 and $199 tiers match, TrueCoach's plans now read $26.34 / $57.99 / $136.99 (corrections to follow); (3) release notes now carry the day each change went live, and the test refuses any note dated after today in Eastern time; CLAUDE.md says a note is dated the day its PR merges (#1163, done in PR #1350, medium, owner's OK). marketing-site.md, engineering-rules.md (release notes) should say so. Last reviewed dates for system-documentation.md's table: Detailed System Design and Configuration Management Plan 2026-11-28 · mac-app #1289, #1332, #1351, #1163
