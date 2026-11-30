@@ -1,8 +1,8 @@
 ---
 title: MetHQ Monitor
 summary: Phone-friendly ops view at admin.metabolichq.app/monitor — tabs, Claude action menus, security and quality tiles
-updated: 2026-11-28
-sources: ["#1137", "#1197", "#1079", "#1080", "#1084", "#1103", "#1117", "#1037", "#1043", "#1051", "#1053", "#1058", "#1059", "#1066", "#1069", "#1079", "#977", "#988", notes, admin/monitor/, functions/monitor.js, mac-app CLAUDE.md, "#515", "#673", "#657"]
+updated: 2026-11-30
+sources: ["#1283", "#1246", "#1244", "#1137", "#1197", "#1079", "#1080", "#1084", "#1103", "#1117", "#1037", "#1043", "#1051", "#1053", "#1058", "#1059", "#1066", "#1069", "#1079", "#977", "#988", notes, admin/monitor/, functions/monitor.js, mac-app CLAUDE.md, "#515", "#673", "#657"]
 ---
 
 # MetHQ Monitor — admin.metabolichq.app/monitor/
@@ -34,11 +34,15 @@ desktop. Kept separate from the portal so it needn't mix role-based access into 
   menu and calendar (#1002, #1004, #1066, #1069; see [Versions](versions.md#after-beta-575-done-nov-25)). The live
   refresh no longer resets a half-filled Set a date form (#1079 fixed, #1080). A banner shows each running end-to-end
   run with a timer, expected finish and what started it, or says it can't tell when GitHub doesn't answer (#1084,
-  #1103).
+  #1103). The Releases views (Monitor and portal) share one GitHub read, refreshed at most every 90 seconds after a
+  change, since the owner's token ran out of its 5,000 calls an hour on Nov 28 (#1283, PR #1284).
 - **Content review**: the major version announcement draft (from 9.0; edit, then Send or Skip, #1051), plus MetHQ blog drafts and scheduled posts (Approve on a draft behind main queues it to merge once its tests
   pass, #1117); Review and Revise run against
   `content/blog/DRAFTING.md`. (Previously also coachbronson.com's newsletter and blog drafts, through that site's
   portal; removed in the split, #673. Those are now reviewed in the site's own portal.)
+- **Content → Suggest a topic** sends a topic to the blog queue, social's ideas, or both (#1246; see
+  [MetabolicHQ content](methq-content.md)). The Content page is also where he approves each MetabolicHQ newsletter
+  issue before it goes out (#1244).
 - Every alert or item has a context menu that starts a Claude session: "Fix this", "Look into this", or "Make this a
   backlog issue" — worded to fit the item's kind (features and O&M items aren't "find out what caused this").
 - Uses the app's existing GitHub token, not a new one. Dependabot is on for mac-app.

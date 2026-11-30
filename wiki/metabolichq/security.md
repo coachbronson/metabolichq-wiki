@@ -1,8 +1,8 @@
 ---
 title: Security
 summary: Security events and sign-in alerts (alert-only), Security page, scanning, App Check/Turnstile, enforced Content-Security-Policy, staging account, open work
-updated: 2026-11-28
-sources: ["#1171", "#1173", "#1174", "#1095", "#491", "#1125", "#1111", "#1113", "#1110", "#1033", "#1046", "#1059", "#1073", "#1000", "#1020", "#989", "#952", "#964", "#966", "#940", "#941", "#942", "#928", notes, "#512", "#514", "#515", "#548", "#619", "#624", "#626", "#638", "#550", "#558", "#595", "#322", "#613", "#676", "#678", "#671", "#684", "#690–#693", "#697", "#702", "#704", "#708", "#716", "#717", "#720", "#729", "#730", "#736", "#737", "#740", "#741", CHANGELOG, docs/security, #756, #759, #760, #761, #768, #783, #816, "#817–#830", #853, #854, #855, #866, #867, #870]
+updated: 2026-11-30
+sources: ["#1229", "#256", "#1491", "#861", "#1171", "#1173", "#1174", "#1095", "#491", "#1125", "#1111", "#1113", "#1110", "#1033", "#1046", "#1059", "#1073", "#1000", "#1020", "#989", "#952", "#964", "#966", "#940", "#941", "#942", "#928", notes, "#512", "#514", "#515", "#548", "#619", "#624", "#626", "#638", "#550", "#558", "#595", "#322", "#613", "#676", "#678", "#671", "#684", "#690–#693", "#697", "#702", "#704", "#708", "#716", "#717", "#720", "#729", "#730", "#736", "#737", "#740", "#741", CHANGELOG, docs/security, #756, #759, #760, #761, #768, #783, #816, "#817–#830", #853, #854, #855, #866, #867, #870]
 ---
 
 # Security
@@ -124,6 +124,18 @@ Alert links open the page on a computer and the Monitor tab on a phone (#515, CH
 - Team-coach invites are created in one step, so two spaces can't take over the same email's invite; withdrawing
   checks ownership in the same step (#825).
 
+- **AI assistants (MCP server, #256, #1491):** OAuth 2.1 with PKCE, one-time codes, 1-hour keys that rotate (a
+  reused renewal key ends the whole chain), every connection ends 30 days after sign-in; keys and codes are stored only
+  as fingerprints. Only coaches with two-step sign-in can connect, per space and off by default. Its access rules
+  mirror the security rules and a test fails on any difference by role; 60 calls a minute and 2,000 a day per
+  connection, and hitting a limit or 600+ calls in an hour is an emailed security event. `mcp` is a reviewed public
+  endpoint in the nightly scan; the MCP probe checks it refuses calls without a real key (see
+  [AI assistants](ai-assistants.md)).
+- **Rules changed Nov 28–29:** only the main coach changes head coaches (#861; a removed coach loses their account
+  record and is never a head); handled signals (#1297); voice notes (#334); recipes readable only by the client
+  (#356); coach achievements (#532); custom reports (#358); the coach checklist (#332, #1491); a client's program
+  switch notice (#863); hidden default habits (#1292); the Community badge by a name (#533).
+
 ## Google Cloud accounts
 
 - **No service account of ours holds Editor** in production or staging (Nov 22, done by the owner, staging first;
@@ -175,6 +187,11 @@ Alert links open the page on a computer and the Monitor tab on a phone (#515, CH
   JavaScript) made Semgrep's parser give up on the file. It was renamed, a test keeps any scanned file from using that
   name, and the scan log now says why Semgrep couldn't check a file (#867, #870). Its 10 new findings are of kinds
   already reviewed (CHANGELOG 2026-11-20).
+- **Nov 28 trend check** (#1229, PRs #1231 and #1233): the Monitor's "getting worse" was mostly scanner noise. 8
+  Semgrep false alarms on code added Nov 25–28 became reviewed exceptions, and the daily Security settings job now
+  runs at 2:31 AM (was 4:23), before the 2:47 AM scan, so expired preview domains no longer show as findings. A dry
+  run went from 15 open to 4: the disabled firebase-adminsdk key (#940's key-cleanup job checks it before the owner
+  deletes it), App Check (left open by the owner, #1113), and two low npm warnings.
 
 ## Open
 

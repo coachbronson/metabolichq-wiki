@@ -1,8 +1,8 @@
 ---
 title: Coaching calls and scheduling
 summary: In-app video calls (Daily), scheduling calendar and sync, recording/transcription rules, AI draft notes
-updated: 2026-11-28
-sources: ["#1151", "#1160", "#1177", "#1178", "#410", "#1107", "#1095", notes, CHANGELOG v5.0, #755, #787, #857]
+updated: 2026-11-30
+sources: ["#857", "#1491", "#1151", "#1160", "#1177", "#1178", "#410", "#1107", "#1095", notes, CHANGELOG v5.0, #755, #787, #857]
 ---
 
 # Coaching calls (v5.0)
@@ -18,8 +18,12 @@ sources: ["#1151", "#1160", "#1177", "#1178", "#410", "#1107", "#1095", notes, C
 - AI drafts call notes; the coach reviews and publishes them on the client's **Coaching notes** page (newest first,
   latest 3 on the overview; each note tagged manual or transcribed).
 - Clients see only the call summary and action items. Client data export includes call summaries only.
-- Planned (medium): structured **SOAP notes** (Subjective, Objective, Assessment, Plan) for practitioners, dated,
-  private to the coaching team, with the Objective section able to pull in current data (#857; related #637, #381).
+- **SOAP notes** (#857, done in PR #1228 and PR #1266, Nov 28, v8.88.0–8.89.0): coaches write SOAP notes on a client
+  (Subjective, Objective, Assessment, Plan), private to the coaching team; **Fill in current data** adds weight, body
+  composition and signals. **Every AI call-notes draft, one-to-one and group, is now a SOAP note**; the client summary
+  is unchanged. A reply the AI gets wrong goes whole into Subjective, so a draft is never lost (CHANGELOG 2026-11-28).
+- Coaches' AI assistants can read call notes (a transcript only when asked) and edit draft notes, never publish them;
+  an AI-booked call gets the usual reminders (#1491; see [AI assistants](ai-assistants.md)).
 
 ## Scheduling
 

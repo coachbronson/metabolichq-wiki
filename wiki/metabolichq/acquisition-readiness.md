@@ -1,8 +1,8 @@
 ---
 title: Acquisition readiness
 summary: How mature MetabolicHQ would look to a buyer (#620), the owner's accepted risks, what's still open, and the code split
-updated: 2026-11-28
-sources: ["#1137", "#1143", "#1145", "#1128", "#1133", "#1153", "#1157", "#1162", "#1190", "#1197", "#927", "#512", "#1105", "#1109", "#1111", "#1113", "#681", "#1005", "#620", "#381", "#558", "#575", "#907", "#909–#916", "#320", "#321", "#921", "#924", "#926", "#928", "#939", "#940", CHANGELOG 2026-11-18, CHANGELOG 2026-11-19, "#718–#741", CHANGELOG 2026-11-20, CHANGELOG 2026-11-21, #750, #758, #762–#780, #805, #809, "#815–#878", "#882", "#895", "#898", "#900–#905", CHANGELOG 2026-11-22]
+updated: 2026-11-30
+sources: [CHANGELOG 2026-11-29, "#1137", "#1143", "#1145", "#1128", "#1133", "#1153", "#1157", "#1162", "#1190", "#1197", "#927", "#512", "#1105", "#1109", "#1111", "#1113", "#681", "#1005", "#620", "#381", "#558", "#575", "#907", "#909–#916", "#320", "#321", "#921", "#924", "#926", "#928", "#939", "#940", CHANGELOG 2026-11-18, CHANGELOG 2026-11-19, "#718–#741", CHANGELOG 2026-11-20, CHANGELOG 2026-11-21, #750, #758, #762–#780, #805, #809, "#815–#878", "#882", "#895", "#898", "#900–#905", CHANGELOG 2026-11-22]
 ---
 
 # Acquisition readiness (#620, closed Nov 27)
@@ -187,8 +187,16 @@ answer key is what the system says, not the old `audit-intake` list. Finish line
 - **UI gaps:** new journeys for Reports and Training History, the Exercise Library and Achievements, biometrics
   cards, the coach's Clients in the app, Home and Notifications took untested controls and displays from 604 to 507
   (#805 comments of Nov 28, PRs #1216, #1219).
+- **Nov 28–29:** about 30 more test-only entries added journeys for most remaining controls (Monitor Backlog and
+  items, owner Programs and invite, documents and PAR-Q, site pages, coupons, the workout form, and more). The
+  inventory was refreshed to 4,167 rows, with 55 UI rows not yet tested. After the second independent re-check, the
+  coverage tool counts a label only inside a locator (322 items had rested on loose matches) and shared values only on
+  screens a journey covers; 21 items went back on the gaps list as a dated correction (his call, Nov 29), which now
+  holds 52 keys. Of 7 bugs the Nov 28 runs recorded, 6 were test mistakes and 1 a real app bug (#1250, fixed)
+  (CHANGELOG 2026-11-28, 2026-11-29).
 - **Findings filed so far:** #1163, #1164, #1165, #1166, #1168, #1170, #1173, #1182, #1185, #1193, #1197 (high), #1211,
-  #1212, #1217, #1218, #1220 (see [Roadmap and backlog](roadmap-and-backlog.md)).
+  #1212, #1217, #1218, #1220. Fixed and closed by Nov 30: #1163, #1168, #1185, #1197, #1211, #1212, #1217, #1218,
+  #1220; still open: #1164, #1165, #1166, #1170, #1173, #1182, #1193 (see [Roadmap and backlog](roadmap-and-backlog.md)).
 
 Findings the smaller files let the scan see, fixed with the owner's OK: see [Security](security.md#code-scanning).
 

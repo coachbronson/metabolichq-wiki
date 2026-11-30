@@ -1,8 +1,8 @@
 ---
 title: Help, how-to videos and support
 summary: The app's Help page, tagged how-to videos, Ask MPT Coach, support tickets, review rules after e2e runs
-updated: 2026-11-28
-sources: ["#1129", "#1168", "#1174", "#1214", "#1085", "#998", "#1036", "#1040", "#972", "#951", "#910", "#918", "#920", "#925", "#320", "#321", notes, mac-app CLAUDE.md, public/js/help.js, e2e/howto/, "#616", "#618", "#645", "#649", "#654", "#655", "#685", "#700", "#701", "#722", "#834", "#872", "#840", "#885"]
+updated: 2026-11-30
+sources: ["#1129", "#1168", "#1174", "#1214", "#1085", "#998", "#1036", "#1040", "#972", "#951", "#910", "#918", "#920", "#925", "#320", "#321", notes, mac-app CLAUDE.md, public/js/help.js, e2e/howto/, "#616", "#618", "#645", "#649", "#654", "#655", "#685", "#700", "#701", "#722", "#834", "#872", "#840", "#885", "#1335", "#1407", "#1484", "#1452", CHANGELOG 2026-11-29]
 ---
 
 # Help, how-to videos and support
@@ -60,10 +60,27 @@ sources: ["#1129", "#1168", "#1174", "#1214", "#1085", "#998", "#1036", "#1040",
   workouts aren't shared there; "Daily check-in" says the coach sees your answers (not "ratings"); owner-only Social,
   Releases, Add-ons and Roadmap pages have no Help entries (CHANGELOG 2026-11-27).
 - My Daily Focus (#1174, Nov 28) rewrote the check-in topic and added a Goals and habits topic, two coach walkthroughs
-  and a portal video script (`client-goals-habits`); the "Daily check-in" video was updated. Re-making the My Daily
-  Focus videos waits until it's on production (#1214).
-- Open (audit #805): Help's app tour tells every client Home shows Coach Bronson's deals, while partner clients see
-  their own coach's or none (#1168, low; the deal card's wording is #1217).
+  and a portal video script (`client-goals-habits`). The videos were made once it reached production (#1214 closed,
+  PR #1387): new client video **goals-habits** ("Change your goals and habits") on the Goals and habits topic, the
+  coach video client-goals-habits, and daily-check-in re-made.
+- Help review Nov 28: the data export topics list goals, habits and habit_days; new MPT Coach questions; two video
+  captions (CHANGELOG 2026-11-28).
+- The client how-to videos were re-made after the client UX changes (#1335, PR #1389). New videos Nov 29: voice notes
+  and recipes (PR #1469, #334, #356), and "Did you know?" how-tos for clients and coaches (CHANGELOG 2026-11-29).
+- Help's app tour says Home shows "your coach's deals and discount codes when your coach has added some" (#1168, done
+  in PR #1492; previously it said Coach Bronson's deals to every client).
+- **The daily help-review Claude job (7:45 AM) also keeps the sales demo pages in sync** (#1452, PR #1453; owner's
+  ask, Nov 29): it checks every page in `site/demos/` (Kiltz, Ovadia, CCI, any new one) against the day's app and
+  portal changes (names and screens match today's app; shipped features lose "Coming"; nothing unbuilt shown as live;
+  prospect claims and pricing left to him), fixes drift in its own site-area PR (`demo-sync/<date>`) merged on passing
+  tests, and says what changed or "Demo pages: up to date" in its report.
+- **"Did you know?" tips** (#1407, PRs #1440 and #1443): the Monday coach digest ends with one coach tip a week,
+  skipping what the space already uses; clients' Home gets a Did you know? card, one tip a week, with Show me / Got
+  it. Since his rule of Nov 29 they are **how-tos for less-used functions** (15 for clients, 14 portal ones for
+  coaches), each a short version of a Help topic, not feature descriptions (#1484, PRs #1486 and #1488).
+- New Help topics Nov 28–29: coaches' AI assistants (four topics), Build your own reports, the new-client checklist,
+  your own achievements for clients, the MetabolicHQ newsletter switch; for clients, Build and log a recipe. Help
+  topics can carry `owner: true` for owner-only pages such as Leads (CHANGELOG 2026-11-28, 2026-11-29).
 - Code: Help, the FAQ and contact support are in `public/js/page-help.js` since the app split (#840).
 - Support: main coaches open tickets to MetabolicHQ (free-tier tagged); replies in portal and email; Support is also
   answerable from [MetHQ Monitor](methq-monitor.md).

@@ -1,8 +1,8 @@
 ---
 title: Training (workouts, programs, swaps)
 summary: Programs, workout logging, swaps and usual swaps, moving workouts, notifications, reports, exercise library
-updated: 2026-11-28
-sources: ["#1148", "#1174", "#1208", "#1212", "#1220", "#970", "#1009", "#1010", "#1017", "#1038", "#1052", "#930", notes, CHANGELOG, mac-app README, "#172", "#478", "#479", "#655", "#847", "#848", "#863", "#864"]
+updated: 2026-11-30
+sources: ["#1148", "#1174", "#1208", "#1212", "#1220", "#970", "#1009", "#1010", "#1017", "#1038", "#1052", "#930", notes, CHANGELOG, mac-app README, "#172", "#478", "#479", "#655", "#847", "#848", "#863", "#864", "#1296", "#1336", "#1451", CHANGELOG 2026-11-29]
 ---
 
 # Training
@@ -19,11 +19,29 @@ sources: ["#1148", "#1174", "#1208", "#1212", "#1220", "#970", "#1009", "#1010",
   more challenging.
 - Every workout has scaling and equipment options, so no minimum equipment or experience level is promised.
 - Program loading and import rules: [Program library import](program-library-import.md).
-- Planned (backlog, medium, Nov 20): assign a program to an individual, a group or everyone, at creation or after
-  (#863, with client groups #410); save a workout to an existing or new program, and duplicate a program (#864).
+- **Program assignment** (#863, done in PR #1313, Nov 28): coaches assign a program to one client, a group or
+  everyone (Programs → Assign, a client's page → Change program, Groups → Assign a program / Change / Stop, and
+  "Assign it now?" when a program goes live). A check first shows who switches and from which program; a group's
+  program also goes to clients who join it later. Clients can still switch in Profile → My program: their coaches
+  get a notice, the client's page says "Chosen by the client", and group or everyone assignments leave them on their
+  choice unless the coach ticks Switch them too (his calls of Nov 28, on #863).
+- **Save to a program and Duplicate** (#864, done in PR #1270, Nov 28): in the portal, Save to a program copies a
+  workout from One-on-one workouts, the Program calendar or the Workout library into one of the coach's programs (or a
+  new draft) on a chosen date, asking Replace or Cancel if the day has a workout. Duplicate makes a draft "Copy of …"
+  with every workout shifted to a new start date; no clients move. Partner coaches save to and duplicate only their own
+  programs (MPT programs are view only) (#864).
 
 ## Logging and the workout screen
 
+- **Phone tab bar** (#1296): Home · Workouts · Focus · Nutrition · More, with ‹ Back on inner pages; "Workouts"
+  everywhere (no "WOD"). One timer on a workout day: Start workout is the only Start until a metcon or the session
+  card's ⏱ Interval timer sets one; the card's Save chip is a status line (Saved ✓, Couldn't save · Retry save); 44 px
+  tap areas for Swap, Skip, Ask MPT Coach and ▶ (CHANGELOG 2026-11-28).
+- **Session times** (his calls, Nov 29; #1038, done in PR #1451): the session timer starts itself when the client logs
+  the first set, score or tick on today's workout; a **Finish workout** button sits under the day's last card (on a
+  past day it closes the day and asks for the time). The wrap-up shows Started and Length (Change start while it
+  runs), checked against the session limit; Wrap-up on the card reopens it to edit later. Coaches see the time but
+  don't edit it. Saved sessions hold start and end. (Previously a "Start your workout now?" nudge, Nov 25.)
 - Cards by type (Warm-up, Strength, Metcon, Accessory, Cool-down), timers (For Time, AMRAP, EMOM, Tabata), session
   timer with a 2.5-hour limit, weight carry-forward, per-side / alternating reps, units from Profile, PR references.
 - Clients can build their own workouts (visible only to them).
@@ -33,6 +51,9 @@ sources: ["#1148", "#1174", "#1208", "#1212", "#1220", "#970", "#1009", "#1010",
 - A workout day that loads slowly no longer draws over a page opened meanwhile, and of two days opened quickly
   the newer one shows; only the newest load draws, and only while Workouts is open. It was the intermittent
   "Self-start program" end-to-end failure on Nov 20 (#847, #848, CHANGELOG 2026-11-20).
+- On a phone the workout's top bar folds away with a grip; it no longer folds itself again right after the grip
+  opens it (#1358, #1418, #1431; PRs #1386, #1463, #1495). A one-off grip failure in the Nov 29 nightly is on the
+  watch list #1365.
 - Desktop layout for 1024 px+ with mouse/trackpad; phones and tablets get the phone layout.
 
 ## Swaps
@@ -57,10 +78,10 @@ sources: ["#1148", "#1174", "#1208", "#1212", "#1220", "#970", "#1009", "#1010",
   longer hides them (#1010, PR #1148, Nov 27). (Previously a coach's edit dropped the tag.)
 - The end-of-session wrap-up says the rating, effort and notes are shared with the coach (#1017, #1052).
 - Habit streaks earn achievements under **Habits** (v8.87.0; see [My Daily Focus](my-daily-focus.md), #1174).
-- Found by the audit (#805), open and low: Turn off swap → Turn off for good redraws Workouts over another page if
-  you leave mid-change (#1208); a tap on the last week under Reports' "avg" label does nothing (#1212); the workout
-  form's coach parts can no longer be reached in the app (#1220; programming moved to the portal).
-- Requested (#1038, Nov 25): edit a session's start time and length when someone forgot to tap Start workout.
+- Leaving Workouts while a swap, skip or Training at change is still saving no longer pulls the client back
+  (#1208, done in PR #1496, Nov 29). Also fixed from the audit (#805): a tap under Reports' "avg"
+  label now reaches the week (#1212); the app's unreachable coach workout-edit parts and Program for picker were
+  removed, since coaches program in the portal (#1220); Pick a day works on a computer (#1224) (PR #1386).
 
 ## Moving a workout
 
@@ -76,7 +97,8 @@ the group; custom work → only that client.
 ## Reports, history, achievements
 
 - Client Reports: four tabs — **Progress** (with consistency), **Training** (Strength | Metcons switch, 4/12/All
-  weeks), **Readiness**, **Nutrition**.
+  weeks), **Readiness**, **Nutrition**. Readiness and the coach views show Soreness and Stress the check-in's way
+  round, 5 = good, labelled "5 = not sore" / "5 = calm"; saved values are unchanged (his call, Nov 28; #1336).
 - History tables for strength and metcons; achievements.
 - Backlog: estimated 1RM/3RM/5RM table (#478), suggested weights (#479), PDF download of a day (#413).
 

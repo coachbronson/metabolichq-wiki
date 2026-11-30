@@ -20,11 +20,58 @@ Newest at the top. Each entry: date, what changed, pages touched.
   a status from the server, so it likely only affects test data, but a record that lost its status would show the
   coach a waiting client who never asked to join. Keep it, or count only `pending`?
 
-- **Friday social slot**: the content strategy's fifth pillar (Fridays) was the Masters Collective. What replaces it
-  (an MPT pillar, more proof posts, or four posts a week)?
+- **Friday social slot**: the content strategy's fifth pillar (Fridays) was the Masters Collective. coachbronson-site
+  PR #62 (Nov 29) now calls Friday's posts MPT-trial offer posts. Is that the Friday plan (an MPT offer pillar), so
+  the wiki can record it?
+
+- **Function count in the system documents** (lint, Nov 30): the code has 169 Cloud Functions
+  (`ops/function-names.json`); the Detailed System Design's newest count is 167 and it still quotes older ones
+  (148, 160, 164) in places, and the SSP says 120. Same drift as #1166 (open, low). Have the next documents pass
+  bring them to one current count?
 
 - **Book draft fixes** (v5): duplicate Sport Specific chapters, three different fat targets, and other edits listed
   on [the book page](wiki/business/new-essentials-book.md). Which fat target is the one he wants?
+
+## 2026-11-30 — Nightly update
+
+Covered mac-app from `6743453` to `29ab20d` (190 commits; 207 change-log entries of Nov 28–30, read with
+`tools/changelog.mjs`; version 8.110.0 on main, was 8.87.0), the 118 issues closed since Nov 28 (each "How this was
+resolved" read, by a helper agent), the 98 opened (5 still open: #1311, #1365, #1502, #1503, #1506), label changes on
+open backlog issues (roadmap off #630, #640, #155; #1502 raised to high and onto the roadmap, Nov 29), and mac-app
+CLAUDE.md (auto-code exception, follow-on work, questions one at a time, release-note dates, session check-ins, the
+merge queue, the nightly review's report check, five-job and one-journey end-to-end runs) and README (the sales
+demo). **coachbronson-site's commits skipped** (not in this job yet, #983). Filed every inbox line (Nov 28–30).
+The system documents' "Last reviewed" dates and the newest diagrams were read from Drive.
+
+- New page **ai-assistants** (#256, #1491, #1498: the MCP server, live from 8.110.0, and the portal's Integrations
+  page) and its line in index; mpt-coach links it.
+- nutrition: the + sheet and food log, Electrolytes, fat and carbs as limits, recipes (#1447, #1296, #356).
+  my-daily-focus: Home order, 5 = good end, voice notes, default habits, achievements privacy (#1434, #1296, #334,
+  #1292, #1306, #1215, #1214). training: program assignment, Save to a program, tab bar, session times, readiness
+  direction, audit fixes (#863, #864, #1296, #1038, #1336, #1208, #1212, #1220). biometrics-and-signals: the check-in's
+  direction (#1336).
+- spaces-and-roles: Main / Head coach / Coach and Remove from team (#861), the new-client checklist (#332).
+  coach-portal: the new menu and client page (#1297), SOAP notes, custom reports, achievements editor, Integrations,
+  Leads, Email from MetabolicHQ (#857, #358, #532, #1498, #1238, #1244). coaching-calls: SOAP notes (#857).
+  messaging-and-community: voice notes, Community badges, member card fix (#334, #533, #1464). resources-and-files:
+  Who sees it search (#1344, #1370). methq-monitor: Releases shared view, Suggest a topic, newsletter approval.
+- marketing-site: stack cost calculator, /demo, Coach Portal link, competitor prices, #1185 fixed (#1238, #1249,
+  #1332, #1355, #1445). methq-content: feature spotlights, the MetabolicHQ newsletter, founder voice, LinkedIn API,
+  Suggest a topic (#1405, #1244, #1298, #1246). help-and-howto: videos, Did you know? how-tos, demo sync, #1168 fixed
+  (#1214, #1407, #1484, #1452). research-and-privacy: AI assistants, achievements privacy, recipes, PAR-Q fix.
+  partner-program: agreement clause 8.9, version 2026-11-29.1 (#256). business/coach-bronson-content and
+  content-and-social: MPT spotlights, the newsletter, auto-publishing (coachbronson-site PR #62, #1405).
+- engineering-rules: the merge queue and pr-fixer (#1472), the auto-code skill (#1222), follow-on work (#1372),
+  questions one at a time (#1241), one-journey runs, Demo in Safari, two-step on staging, release-note dates, the
+  nightly review's report check (#1276, #1280, #877, #1163, #1197). architecture: 169 functions, new scheduled and
+  Claude jobs, 72 workflows, new data, IDs as variables, blog edits PR. security: AI assistants, Nov 28–29 rules,
+  scan exceptions (#1229). versions: 8.110.0 and the Nov 28–30 timeline, drift check wording (#1421).
+  acquisition-readiness: the audit's Nov 28–29 progress, findings closed. system-documentation: dates (SSP, CMP,
+  Change plan, DSD, Onboarding 2026-11-30; RMP, O&M 2026-11-29; IRP 2026-11-28), newest diagrams "(2026-11-29,
+  newsletter)". roadmap-and-backlog: snapshot 2026-11-30 (90 open, 11 on the roadmap, 31 need a decision).
+- Lint: no broken links or pages missing from the index; stale lines fixed (planned voice notes, recipes, roles,
+  SOAP notes, program assignment; the #1197 open line; the #1185 open line; the quote on demo pages). New open
+  question: function counts in the documents. Friday social slot question narrowed.
 
 ## 2026-11-28 — Owner's rule: questions one at a time
 

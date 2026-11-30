@@ -1,8 +1,8 @@
 ---
 title: Biometrics, check-ins and signals
 summary: Biometrics metrics, daily check-ins, signals and patterns from combined data, aging rules, AI-on-data rule
-updated: 2026-11-28
-sources: ["#1174", "#1150", "#1135", "#1138", "#157", "#1093", notes, "#1013", "#1014", "#1016", "#1017", "#1020", "#1025", "#1026", "#1052", "#1054", CHANGELOG 2026-11-25, CHANGELOG, mac-app README, "#603", "#602", "#629", "#630", "#631", "#644", "#820", "#856", "#859"]
+updated: 2026-11-30
+sources: ["#1296", "#1336", "#334", "#1174", "#1150", "#1135", "#1138", "#157", "#1093", notes, "#1013", "#1014", "#1016", "#1017", "#1020", "#1025", "#1026", "#1052", "#1054", CHANGELOG 2026-11-25, CHANGELOG, mac-app README, "#603", "#602", "#629", "#630", "#631", "#644", "#820", "#856", "#859"]
 ---
 
 # Biometrics, check-ins and signals
@@ -30,7 +30,10 @@ Daily check-in plus a session reflection. Since v8.85.0 (Nov 28) the daily check
 **My Daily Focus**, opened from Home's card and its own menu item (see [My Daily Focus](my-daily-focus.md), #1174).
 (Previously the check-in lived on Home only, not in the menu.) The per-question Skip button is gone: an unanswered
 question stays open, and **Skip the rest and save** finishes the check-in with the open ones left out (#1174, PR
-#1205).
+#1205). **5 is always the good end** on screen: Soreness and Stress run Very sore → Not sore and Very stressed → Calm,
+while saved values keep their meaning, so Signals, readiness, reports and exports are unchanged; Reports and the coach
+views show them the same way round, labelled "5 = not sore" / "5 = calm" (#1296; his call, Nov 28, #1336). Clients
+can save a voice note with their check-in notes (#334; see [My Daily Focus](my-daily-focus.md)).
 
 - **A custom check-in per space** (v8.80.0, #157 closed Nov 26, PR #1093): head coaches make **one** custom
   check-in for their whole space on **Space settings → My Daily Focus** (previously "Daily check-in"), starting from the default (the 8 ratings

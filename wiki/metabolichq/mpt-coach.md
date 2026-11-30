@@ -1,7 +1,7 @@
 ---
 title: MPT Coach (AI coach)
 summary: Who gets the AI coach, what it answers, safety rules, privacy, limits, model, sources and paid extras
-updated: 2026-11-21
+updated: 2026-11-30
 sources: [notes, CHANGELOG v8.0, functions/coach/, "#383", "#326", "#254", "#816", "#818", "#834", "#815"]
 ---
 
@@ -49,5 +49,8 @@ sources: [notes, CHANGELOG v8.0, functions/coach/, "#383", "#326", "#254", "#816
 - Per-coach AI assistant tuned to each coach's methods (#254).
 
 ## Related
+
+Not to be confused with coaches' own AI assistants connected through the MCP server: [AI assistants](ai-assistants.md).
+
 
 [Training](training.md) · [Client add-ons](client-add-ons.md)

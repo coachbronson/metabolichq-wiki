@@ -1,8 +1,8 @@
 ---
 title: Resources and shared files
 summary: Coach resource libraries, / linking and sharing rules, worksheets and timed release, private coach–client files
-updated: 2026-11-28
-sources: ["#1131", "#1135", "#1081", "#157", notes, CHANGELOG, "#1012", "#1045", "#1060", "#1062", "#156", "#491", "#410", "#431", "#332", "#860"]
+updated: 2026-11-30
+sources: ["#1344", "#1370", "#1131", "#1135", "#1081", "#157", notes, CHANGELOG, "#1012", "#1045", "#1060", "#1062", "#156", "#491", "#410", "#431", "#332", "#860"]
 ---
 
 # Resources and shared files
@@ -43,6 +43,10 @@ sources: ["#1131", "#1135", "#1081", "#157", notes, CHANGELOG, "#1012", "#1045",
 - **Client view** (a coach's View as a client) shows Resources on Files: every collection in the space, as a client
   added today sees it (timed sections locked, drafts hidden, worksheets read-only) (v8.84.1, #1135, PR #1136; his
   call, Nov 27).
+- **Who sees it** is a type-to-search box with chips (Everyone in your space stays a checkbox for head coaches);
+  what's saved is unchanged (#1344, CHANGELOG 2026-11-28).
+- A resource link in a list row (e.g. a conversation's last message) no longer opens the resource instead of the
+  conversation (#1370, CHANGELOG 2026-11-28).
 - Later: search in the `/` list (#431), drip from a client's program start (R&D, #1131), search in the `/` list (#431), coach-customizable onboarding workflows (#332).
 
 ## Shared files (coach ↔ client)

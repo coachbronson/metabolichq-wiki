@@ -1,8 +1,8 @@
 ---
 title: Coach portal
 summary: The desktop management portal — menus, Platform vs space areas, client management, Backlog/roadmap, Costs, Performance
-updated: 2026-11-28
-sources: ["#1130", "#1137", "#1174", "#1177", "#1128", "#157", "#1081", "#1084", "#1086", "#1096", "#1097", "#1098", "#1102", "#1103", "#1107", "#1110", "#1112", "#1115", "#1120", "#410", "#575", "#648", "#710", "#1019", "#1022", "#1033", "#1035", "#1036", "#1065", "#1066", "#1068", "#1069", "#1073", "#1076", "#978", "#988", "#980", "#955", "#959", "#961", "#920", notes, CHANGELOG v2.0, CHANGELOG 2026-11-15, CHANGELOG 2026-11-17, admin/portal.js, "#515", "#623", "#645", "#648", "#652", "#653", "#675", "#683", "#686", "#850", "#851", "#874", "#875", "#878", "#882", "#895", "#898", "#900–#903", "#818", "#697", "#700", "#701", "#710", "#711", #755, #789]
+updated: 2026-11-30
+sources: ["#1498", "#256", "#1465", "#1297", "#857", "#358", "#532", "#533", "#332", "#863", "#864", "#1238", "#1244", "#1250", CHANGELOG 2026-11-29, "#1130", "#1137", "#1174", "#1177", "#1128", "#157", "#1081", "#1084", "#1086", "#1096", "#1097", "#1098", "#1102", "#1103", "#1107", "#1110", "#1112", "#1115", "#1120", "#410", "#575", "#648", "#710", "#1019", "#1022", "#1033", "#1035", "#1036", "#1065", "#1066", "#1068", "#1069", "#1073", "#1076", "#978", "#988", "#980", "#955", "#959", "#961", "#920", notes, CHANGELOG v2.0, CHANGELOG 2026-11-15, CHANGELOG 2026-11-17, admin/portal.js, "#515", "#623", "#645", "#648", "#652", "#653", "#675", "#683", "#686", "#850", "#851", "#874", "#875", "#878", "#882", "#895", "#898", "#900–#903", "#818", "#697", "#700", "#701", "#710", "#711", #755, #789]
 ---
 
 # Coach portal (v2.0) — admin.metabolichq.app
@@ -15,6 +15,16 @@ sources: ["#1130", "#1137", "#1174", "#1177", "#1128", "#157", "#1081", "#1084",
 
 ## Menu shape
 
+- **A 16-item menu in three groups, Today · Coaching · Your business, with one Help & support** (#1297, PRs #1315,
+  #1324, #1348, #1388, Nov 28). Inbox opens where the work is, with one badge count. Clients has + Invite clients,
+  a ⋯ row menu and "No membership yet"; Delete is only on a client's Account tab (#1297; owner's calls recorded on
+  #1297). Pages that belong together are tabs on one menu item: Programs (Programs, Program calendar, One-on-one
+  workouts), Library (Exercise videos, Workout library), Space settings (Space settings, Coaches, Your data) and Help
+  & support (Help, Get help, Feedback).
+- **Integrations** (Your business; was "AI assistants" until Nov 30, #1498): coaches' AI assistants, then Google
+  Calendar, wearables and Stripe; see [AI assistants](ai-assistants.md). Things an assistant drafts wait under
+  "Waiting for your approval" and show on Coach Home's Needs your attention (#256).
+- **Inbox → Add to backlog** uses dropdowns (Priority, Type, Area, Flag) (#1465).
 - **Platform** (Bronson only): add-ons configuration, Costs, performance, backlog, and other
   platform services.
 - **Staging tools** (staging only, owner only): Platform → Maintenance gets a **Staging inbox** (the emails staging
@@ -52,6 +62,8 @@ sources: ["#1130", "#1137", "#1174", "#1177", "#1128", "#157", "#1081", "#1084",
   payouts are for the main coach (named), then Memberships (every client's for a head coach, their own clients' for a
   team coach). His calls (Nov 25): keep Finances in their menu, name the main coach, treat head coaches the same
   (#648, #1011). Their empty Memberships card doesn't ask them to set up packages (#1019, #1021).
+- Signing out while the app or portal is still opening shows the sign-in screen, not "Can't connect" (#1253, PR
+  #1259).
 - The portal and Monitor enforce their Content-Security-Policy (#697; see [Security](security.md)).
 - The owner's Spaces & coaches table scrolls inside its card, so the page keeps its width at 1366 px (#850, #851).
   #686, the older issue for the same bug, is still open.
@@ -64,6 +76,7 @@ sources: ["#1130", "#1137", "#1174", "#1177", "#1128", "#157", "#1081", "#1084",
 
 ## Your brand
 
+- Your brand is in two parts, with a logo and colours step (#1297, CHANGELOG 2026-11-28).
 - **Business name** card (v8.69.0, #700): the main coach renames the space everywhere at once; team coaches see who
   can change it. A note reminds coaches who take payments to rename their Stripe account too. The card shows the
   space's own name (#1032).
@@ -96,10 +109,17 @@ sources: ["#1130", "#1137", "#1174", "#1177", "#1128", "#157", "#1081", "#1084",
   works with, and the 5-client minimum hides small pools (v8.83.0, #1112). Coaches only; a sponsor summary is #1099.
 - **Space settings → My Daily Focus** (head coaches; previously "Daily check-in"): the space's one custom check-in
   ("How you feel", #157; see [Biometrics and signals](biometrics-and-signals.md#check-ins)) and the space's
-  **Default habits** (#1174; other coaches read them).
+  **Default habits** (#1174; other coaches read them). Space settings is head-coach only.
+- **Space settings → Achievements** (#532, PRs #1413 and #1419, Nov 29): head coaches add, edit, retire, bring back
+  and remove the space's own achievements (up to 30; building blocks such as sessions, weekly streak, lift PRs,
+  benchmarks, check-in streak, biometric or nutrition target days; 1–5 levels; icon picker; a "Clients see"
+  preview). Clients see them first under "From your coach" on Achievements, never on member cards or in Community.
+- **Space settings → Community** can turn off the Community badges (#533).
 
 ## Program calendar and one-on-one workouts
 
+- **Programs → Assign**, a client's **Change program**, and **Save to a program** / **Duplicate**: see
+  [Training](training.md#programs) (#863, #864).
 - Right-click a workout (or its **⋯** on hover) on the **Program calendar** or **One-on-one workouts** for a menu:
   **Approve** (pending review only; it goes live and waits for Send update), **Approve all N pending this week**
   (after a confirm), **Edit** (or **Open**), **Copy**, **Delete** (after a confirm). A plain click still opens the day.
@@ -114,6 +134,17 @@ sources: ["#1130", "#1137", "#1174", "#1177", "#1128", "#157", "#1081", "#1084",
   [Biometrics and signals](biometrics-and-signals.md)) and Coaching notes.
 - **Goals & habits** tab on a client's page: the habit report (7/30/90-day completion, streaks, a 12-week calendar),
   the coaches' up to 3 goals and their habits (v8.86.0; see [My Daily Focus](my-daily-focus.md), #1174).
+- **The client page has 7 tabs**, with **Needs attention** first and **Mark handled** (recorded in the coach's own
+  name); safety and Needs attention signals stay until handled (#1297, CHANGELOG 2026-11-28).
+- **SOAP notes** (#857, PRs #1228 and #1266, Nov 28): coaches write SOAP notes on a client (Subjective, Objective,
+  Assessment, Plan; Fill in current data adds weight, body composition and signals). Every AI call-notes draft,
+  one-to-one and group, is now a SOAP note; the client summary is unchanged.
+- **New-client checklist** on the client's Overview and Coach Home's Needs your attention; head coaches edit the
+  space's default list in Space settings (#332; see [Spaces and roles](spaces-and-roles.md)).
+- **Reports** has **Cohort reports** and **Custom reports** tabs (#358, PR #1420, Nov 29). Custom: up to 8 metrics
+  (training, check-ins, biometrics, nutrition in grams; calories only for clients who show them), everyone, a group or
+  up to 50 clients, up to a year by day, week or month; table or line chart; save (up to 30 per coach, shared with the
+  space's coaches) and CSV. Each coach sees only their own clients. Not in v1: scheduled emails, sharing with clients.
 - Cohort reports open from the hourly saved copy again (a key mismatch since Nov 26; fixed in PR #1128, #410
   follow-up).
 - Turn calories on/off per client; set macro targets.
@@ -146,9 +177,15 @@ Finances and Your brand stay the coach's own. **remove** takes it all away (#647
 
 - **Costs** (Platform): real cost sources in three stages — actuals and trends, Google Cloud billing export, then
   projections and budget alerts. Later: cost by space and per user (#467).
+- **Leads** (Platform, owner only, #1238, PR #1279): stack cost calculator sign-ups, the unsubscribed list, weekly
+  and 30-day counts, and Delete (optionally "Never email this address again"). See
+  [metabolichq.app site](marketing-site.md).
+- **Email from MetabolicHQ**: coaches can turn off MetabolicHQ's newsletter and announcements (#1244; see
+  [MetabolicHQ content](methq-content.md)).
 - **Add-ons** editor: adding or removing a trigger no longer turns a typed price of 4.99 into 0.05 (found by the new
   Add-ons journey, #1096).
-- **Performance dashboard**: load, performance, utilization, trends; alerts by email only. **Track record** (Nov 27):
+- **Performance dashboard**: load, performance, utilization, trends; alerts by email only. Unsaved alert changes and the box being typed in survive a redraw (#1250, PRs #1251
+  and #1263). **Track record** (Nov 27):
   each month's uptime per site, server error rate, response times and incidents, kept from launch on (#620 §1,
   #1137; see [Acquisition readiness](acquisition-readiness.md#status-by-section-nov-23-updated-nov-27)).
 

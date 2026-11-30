@@ -1,19 +1,19 @@
 ---
 title: Versions and release history
 summary: Version scheme, what each major version introduced, current version, release process after beta
-updated: 2026-11-28
-sources: ["#1174", "#1183", "#1205", "#1210", "#1213", "#1134", "#1136", "#1138", "#1139", "#1129", "#1163", CHANGELOG 2026-11-27, CHANGELOG 2026-11-28, "#1081", "#1085", "#1086", "#1093", "#1107", "#1110", "#1112", "#410", "#575", "#603", "#681", "#1005", "#1017", "#1020", "#1022", "#1024", "#1025", "#1026", "#1035", "#1052", "#1073", "#1076", "#993", "#996", "#999", "#1004", "#1068", "#1069", CHANGELOG 2026-11-25, CHANGELOG 2026-11-26, "#666", "#681", "#960", "#967", "#971", "#973", "#975", "#976", "#977", "#978", "#979", "#983", CHANGELOG 2026-11-24, "#951", "#956", "#960", "#962", "#964", "#966", "#967", CHANGELOG 2026-11-23, "#919", "#920", "#922", "#925", "#928", "#939", "#946", CHANGELOG 2026-11-22, CHANGELOG, public/js/config.js, notes, "#575", "#320", "#645", "#649", "#653", "#654", "#655", "#681", "#700", "#701", "#722", "#620", #751–#755, #806, CHANGELOG 2026-11-20, CHANGELOG 2026-11-21, "#815–#849", "#865", "#872", "#874", "#878", "#880", "#883", "#891", "#893", "#897", "#902", "#904", "#905"]
+updated: 2026-11-30
+sources: ["v8.110.0", "#256", "#1163", "#1421", "#1472", CHANGELOG 2026-11-29, "#1174", "#1183", "#1205", "#1210", "#1213", "#1134", "#1136", "#1138", "#1139", "#1129", "#1163", CHANGELOG 2026-11-27, CHANGELOG 2026-11-28, "#1081", "#1085", "#1086", "#1093", "#1107", "#1110", "#1112", "#410", "#575", "#603", "#681", "#1005", "#1017", "#1020", "#1022", "#1024", "#1025", "#1026", "#1035", "#1052", "#1073", "#1076", "#993", "#996", "#999", "#1004", "#1068", "#1069", CHANGELOG 2026-11-25, CHANGELOG 2026-11-26, "#666", "#681", "#960", "#967", "#971", "#973", "#975", "#976", "#977", "#978", "#979", "#983", CHANGELOG 2026-11-24, "#951", "#956", "#960", "#962", "#964", "#966", "#967", CHANGELOG 2026-11-23, "#919", "#920", "#922", "#925", "#928", "#939", "#946", CHANGELOG 2026-11-22, CHANGELOG, public/js/config.js, notes, "#575", "#320", "#645", "#649", "#653", "#654", "#655", "#681", "#700", "#701", "#722", "#620", #751–#755, #806, CHANGELOG 2026-11-20, CHANGELOG 2026-11-21, "#815–#849", "#865", "#872", "#874", "#878", "#880", "#883", "#891", "#893", "#897", "#902", "#904", "#905"]
 ---
 
 # Versions and release history
 
 - Shown as **BETA x.y.z** at the bottom of Help and in the portal sidebar (`APP_VERSION` in `public/js/config.js`).
 - Major number = big feature area, middle = new features, last = fixes. Bump with every release.
-- Current on main, 2026-11-28: **8.87.0** (My Daily Focus part 4, habit-streak achievements, #1174, PR #1213;
-  `APP_VERSION` in `public/js/config.js`).
+- Current on main, 2026-11-30: **8.110.0** (AI assistants open in production, #256; `APP_VERSION` in
+  `public/js/config.js`).
   Merged is not live: medium- and high-risk changes wait 24 hours on staging, so release notes carry the day each is
-  expected live (`public/js/releasenotes.js`). (Previously 8.83.1 on Nov 27; 8.77.0 on Nov 26; 8.71.1 from Nov 23, #951.) Open: release notes dated
-  Dec 1–10 for changes that went live Nov 25–27 (#1163, medium, found by the audit #805).
+  dated the day its PR merges (#1163). (Previously 8.87.0 on Nov 28; 8.83.1 on Nov 27; 8.77.0 on Nov 26; 8.71.1 from
+  Nov 23, #951.) The notes dated Dec 1–10 for changes live Nov 25–27 were re-dated (#1163 closed, PR #1350).
 - **Release notes** for people who use it: `public/js/releasenotes.js` (104 notes backfilled from 5.0), shown on
   **What's new** in the app (tap the version at the bottom of Help), in the coach portal (Help → What's new, or the
   version under the menu) and publicly at **metabolichq.app/releases**. Clients see their own notes; coaches see
@@ -93,7 +93,18 @@ A major version gets a full end-to-end test before rollout.
   (#805).
 - 2026-11-28: My Daily Focus (#1174, closed): data and rules (PR #1183), 8.85.0 the client page (PR #1205), 8.86.0
   the coach side (PR #1210), 8.87.0 habit-streak achievements (PR #1213). Calls → New call search (#1177). The audit's
-  checks and new end-to-end journeys (#805).
+  checks and new end-to-end journeys (#805). Then: 8.88.0–8.89.0 SOAP notes and SOAP AI drafts (#857); 8.90.0 Save
+  to a program and Duplicate (#864); 8.91.0 and 8.94.0 clients edit, remove and restore default habits (#1292);
+  8.92.0 Community engagement badges (#533); 8.92.1 Help review; 8.93.0, 8.95.0, 8.98.0 and 8.100.0 the coach UX
+  review (shorter portal menu, Clients, the 7-tab client page, Your brand in two parts; #1297); 8.96.0 program
+  assignment (#863); 8.97.0 voice notes in messages and 8.99.0 in check-ins (#334). The client UX review (#1296) went
+  live the same evening. The merge queue's work began (#1472).
+- 2026-11-29: 8.101.0 recipes (#356); 8.102.0–8.103.0 coach achievements and their editor (#532); 8.104.0 custom
+  reports (#358); 8.105.0 Main / Head coach / Coach roles and 8.107.0 Remove from team (#861); 8.106.0 the
+  MetabolicHQ newsletter switch (#1244); 8.108.0 the new-client checklist (#332); 8.109.0 session times (#1038);
+  **8.110.0 AI assistants** (#256, #1491). Also the Home order and no daily quote (#1434), Nutrition's + sheet
+  (#1447), the merge queue live at 1:37 PM (#1472) (`public/js/releasenotes.js`; CHANGELOG 2026-11-29).
+- 2026-11-30: the portal's AI assistants page became Integrations (#1498) (CHANGELOG 2026-11-30).
 - 2026-10-31 → 11-14: desktop layout, backups, achievements, reports, check-ins, video library, then the 2.0–8.x
   releases above, plus spaces (multi-coach), memberships, partner program, Monitor.
 
@@ -148,6 +159,10 @@ Re-run smoke tests (#988).
   and sign-in settings. Read only; a part it couldn't read never counts as a match. The one expected difference:
   text-message two-step codes are on production only (owner, Nov 23). Its status sits next to Refresh, with **Run it
   again** (#993, #994, #996, #1006, #1069).
+- The drift check now reports a rules difference as "differs: staging and production differ from line N", plus which
+  side has main's rules (previously everything was "only on production"; #1421, PR #1422).
+- The Releases views read GitHub through one shared view, refreshed at most every 90 seconds; Promote now and the
+  scheduled promote always read fresh (#1283, PR #1284).
 - **Being watched** (owner's decisions, Nov 25; #999, #1004): for an hour after each deploy to production,
   `releaseWatch` (every 5 minutes) compares requests, server errors and the slowest 5% with the same length of time
   before. "Worse" needs 50 or more requests: server errors at least double, at least 1 point higher and 5 or more; or

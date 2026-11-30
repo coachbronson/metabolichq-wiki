@@ -1,8 +1,8 @@
 ---
 title: Coach Bronson content (athlete brand)
 summary: Positioning, tagline, 8 key messages, pillars, weekly social template, production rules, book breadcrumbs, blog and newsletter rules
-updated: 2026-11-17
-sources: [Content Strategy & 13-Week Calendar doc (Nov 5, 2026), coachbronson-site content/DRAFTING.md and NEWSLETTER.md, coachbronson-site README, notes]
+updated: 2026-11-30
+sources: ["coachbronson-site PR #62", "mac-app #1405", Content Strategy & 13-Week Calendar doc (Nov 5, 2026), coachbronson-site content/DRAFTING.md and NEWSLETTER.md, coachbronson-site README, notes]
 ---
 
 # Coach Bronson content (athlete brand)
@@ -51,11 +51,16 @@ The fifth pillar (Masters Collective, Fridays) ended with the Collective; see th
 | Tue | Carousel (3–5 slides) | Research | One paper: what it tested, what it found, what it means for the athlete |
 | Wed | B-roll voice-over (BV) reel | Reframe | One misused term or claim, voice from a recording over gym B-roll |
 | Thu | TH or carousel | Proof and story | An athlete, a client result or his own story |
-| Fri | (was Masters Collective) | — | Needs a new plan |
+| Fri | (was Masters Collective) | — | coachbronson-site PR #62 (Nov 29) calls Friday's posts MPT-trial offer posts; the full Friday plan isn't confirmed here |
 
 - Mix: roughly 60% reach and authority, 20% human, 20% offer.
 - **Never two carousels in a row.** Tuesday is the only carousel early in the week; if Thursday is a carousel, Friday is a
   TH. Monday is always a TH.
+
+- **MPT feature spotlights** (his call, Nov 29; coachbronson-site PR #62, merged with his OK): `content/mpt-features.md`
+  holds MPT spotlights for athletes; Friday MPT-trial offer posts are spotlights with a real MPT screen, and
+  newsletters and blog posts with the `mpt` call to action close on the one MPT feature that fits (mac-app #1405
+  inbox line, Nov 29).
 
 ## Production rules
 

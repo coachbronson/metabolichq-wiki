@@ -1,8 +1,8 @@
 ---
 title: My Daily Focus
 summary: The client's daily page of goals, habits and the check-in; habit streaks and achievements; the coach's Goals & habits tab and habit report
-updated: 2026-11-28
-sources: ["#1174", "#1214", "#1215", CHANGELOG 2026-11-28, "v8.85.0", "v8.86.0", "v8.87.0"]
+updated: 2026-11-30
+sources: ["#1174", "#1214", "#1215", CHANGELOG 2026-11-28, "v8.85.0", "v8.86.0", "v8.87.0", "#1292", "#1306", "#1434", "#1296", "#334", "v8.99.0", CHANGELOG 2026-11-29]
 ---
 
 # My Daily Focus (#1174, done Nov 28)
@@ -22,11 +22,24 @@ resolved"). "Goals are the outcome. Habits are the actions." (the Goals & habits
   the Reached list, habits grouped (from your coach, your space's, your own, starter ideas), and ticks for what shows.
 - Home's card is a summary: habits done today, the check-in's status, the first goal shown.
 - Links, reminders and Getting started keep working (the page key is unchanged) (CHANGELOG 2026-11-28).
+- **Home order** (owner's call, Nov 29; #1434, PR #1435): Achievements (progress banner) → My Daily Focus →
+  Community → Biometrics → Nutrition → Today's workout, with only alerts (failed payment, safety notice, Getting
+  started, What's new) above, and the call, Readiness, Signals, the deal and the Did you know? card below
+  (previously Today first, #1296). The daily quote was removed from the app the same day.
+- **The check-in's 5 is always the good end** (#1296): Soreness and Stress run Very sore → Not sore and Very
+  stressed → Calm on screen; what's saved keeps its meaning (a saved 5 is still very sore), so Signals, reports and
+  exports are unchanged (CHANGELOG 2026-11-28).
+- **Voice notes** (#334 part 2, PR #1378, v8.99.0): a 🎤 on Your notes saves a voice note as a check-in note. Coaches
+  hear it only while the note is shared; it's deleted after 72 hours (CHANGELOG 2026-11-29).
 
 ## His limits (#1174)
 
 - 6 goals in all, at most 3 from coaches; reached goals don't count toward either.
 - The client can't change or remove a coach's goal or habit.
+- **Default habits** (his rules, Nov 28; #1292, PRs #1294, #1295, #1302): a client can **Edit** a starter idea or a
+  space default habit (saved as their own version, tagged Changed; ticks, streak carry on), **Remove** it (ticks
+  kept; second tap confirms), and **Restore default habits** puts every removed or changed default back. Coaches see
+  changed defaults ("Was: …") and a read-only "Removed by the client" list; removed defaults leave the habit report.
 - Up to 5 habits shown; habits are every day or 1–7 times a week.
 - 9 starter habits, kept in code. The space's default habits are set by head coaches.
 - Held in the security rules and again in the app with plain messages (PR #1183).
@@ -47,8 +60,13 @@ resolved"). "Goals are the outcome. Habits are the actions." (the Goals & habits
 - One achievement per habit, named after it, under **Habits** on Achievements: daily habits at 7, 30 and 100 days in
   a row; weekly habits at 4 and 12 weeks in a row on target. Coaches see them on a client's Achievements.
 - Not on the member card or the workout wrap-up shared to Community, because a habit's name is the client's own words.
-- Open: should habits clients write themselves earn achievements (#1215, needs his decision)? The My Daily Focus
-  how-to videos are re-made once it's on production (#1214).
+  Member cards show **Community badges only**; biometrics, nutrition, training and habit badges "stay between the
+  client and their coach" (his rule, Nov 28; #1306).
+- **Only coach habits, space defaults and starter ideas earn achievements** (his call, Nov 28; #1215): a habit the
+  client wrote, or a default they reworded, keeps its streak but earns nothing (CHANGELOG 2026-11-28).
+- Coaches can now add their own achievements for the space (see [Coach portal](coach-portal.md), #532).
+- How-to videos: goals-habits ("Change your goals and habits"), client-goals-habits (coach) and daily-check-in were
+  made Nov 28 once it reached production (#1214 closed, PR #1387).
 
 ## Related
 

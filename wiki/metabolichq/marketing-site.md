@@ -1,8 +1,8 @@
 ---
 title: metabolichq.app site and MPT page
 summary: The coach landing page, MPT page for individuals, branding demo widget, sales demo pages, blog, research and trust pages
-updated: 2026-11-28
-sources: ["#1121", "#1182", "#1185", "#1193", "#1105", "#1109", "#1043", "#1064", "#908", "#917", "#922", "#925", "#320", "#321", notes, site/ in mac-app, CHANGELOG, "#322", "#611", "#618", "#636", "#672", "#692", "#693", "#694", "#698", "#703", "#704", "#743", "#744", "#745", "#747", #781, "#319", "#865", "#866", "#871", site/trust.html]
+updated: 2026-11-30
+sources: ["#1140", "#1238", "#1249", "#1289", "#1332", "#1355", "#1445", "#1236", "#1280", "#1282", "#1400", "#1452", CHANGELOG 2026-11-29, "#1121", "#1182", "#1185", "#1193", "#1105", "#1109", "#1043", "#1064", "#908", "#917", "#922", "#925", "#320", "#321", notes, site/ in mac-app, CHANGELOG, "#322", "#611", "#618", "#636", "#672", "#692", "#693", "#694", "#698", "#703", "#704", "#743", "#744", "#745", "#747", #781, "#319", "#865", "#866", "#871", site/trust.html]
 ---
 
 # metabolichq.app site
@@ -27,8 +27,44 @@ sources: ["#1121", "#1182", "#1185", "#1193", "#1105", "#1109", "#1043", "#1064"
   (#322). A Security link is in every page's footer (CHANGELOG 2026-11-14).
 - The site **enforces** its Content-Security-Policy (the first of the three sites, #693); its inline scripts are now
   files under `site/js/` (#692). See [Security](security.md#content-security-policy-550-done).
+- The header's "Client sign in" is now **Coach Portal**, going to admin.metabolichq.app on every page (owner's
+  request, Nov 29; CHANGELOG 2026-11-29).
+- `llms.txt` has a Blog section listing every live MetHQ blog post, built at deploy like the sitemap (#1236, PR #1237).
+- Competitor review (#1140, R&D, medium): HubFit's and other coaching apps' websites for content, tone and areas to
+  replicate; a first HubFit pricing and feature comparison was made Nov 27.
+- Competitor figures on Compare and the calculator were rebuilt from each vendor's own pricing page at monthly
+  billing, read Nov 28 through the hand-run **Competitor prices** workflow, which reads Everfit, Trainerize, TrueCoach
+  and CoachRx's pricing pages and reports match / differs / couldn't read (#1332, PR #1349; #1355). Compare has a
+  callout to the stack cost calculator under the price table (#1445, PR #1446); owner's ask: calculator callouts
+  follow the homepage teaser's wording and style.
 - Website messaging comes first in the messaging plan: a "Replace your stack" home section (see
   [Content and social](../business/content-and-social.md)).
+
+## Stack cost calculator (#1238, done Nov 28)
+
+- **metabolichq.app/stack-cost**: a public calculator of what a coach's apps, payment fees and hours cost each month
+  next to MetabolicHQ at their client count (hours big, dollars small; Connected / Patchwork / Scattered rating;
+  where client data lives), with an optional emailed breakdown (first name, email, captcha loaded only when the form
+  comes near). Homepage teaser: "Your client data lives in 6 places. See it in one." (#1238, PR #1271).
+- Sign-ups get a 5-email series he approved (days 2, 5, 9, 13, 17; one pillar each, ending "Start free"), sent
+  hourly from the MetabolicHQ sender with one-click unsubscribe and the postal footer; then the MetabolicHQ newsletter
+  (#1238, PR #1285; #1244). Unsubscribe deletes name and answers and keeps the address on a do-not-email list; the
+  link is metabolichq.app/unsubscribe (#1289, PR #1330).
+- The owner sees sign-ups on the portal's Platform → Leads; the Monday social review reports the week's uses and
+  sign-ups (#1238, PR #1279). Privacy Policy and Trust carry the calculator and newsletter wording (dated Nov 29).
+
+## Sales demo at metabolichq.app/demo (#1249)
+
+- The real client app and coach portal side by side in the visitor's browser, on made-up data: the partner space
+  Summit Strength Coaching, coach Jordan Reyes, 10 clients with 12 weeks of history (his calls, Nov 28, on #1249;
+  live Nov 28 by his call, PR #1258). No back end: every server call has a demo answer; video calls and barcode
+  scanning are simulated (no camera or microphone); MPT Coach answers are canned and checkout is a mock (no Stripe).
+  A visitor's changes stay in their own browser for 7 days, with Reset demo. Noindex, not in the sitemap.
+- **Guided tours ▾** (PR #1273): a coaching day, nutrition and barcode scanning, training, calls, messaging and
+  community, biometrics and signals, files and resources, programming a group, onboarding a new client (Do it for me).
+- The demo data downloads once for both frames (8.1 MB, #1282); it works at /demo without the slash (#1400). A
+  by-hand **Demo in Safari** workflow checks it in WebKit on a desktop and an iPhone 13; its first runs found and
+  fixed the barcode scan in Safari (#1280, PRs #1371 and #1380). A physical iPhone is still untested.
 
 ## Demo video on the homepage (#636)
 
@@ -52,7 +88,7 @@ enforced policy (#704).
 - One-prospect concept pages live under `site/demos/<name>/` on metabolichq.app. They're a visual, content-only sales
   tool: their buttons and forms don't need to work (owner, Nov 17), so the coverage index leaves them out.
 - **Every screen must show the app as it works today**; anything planned is marked "Coming" (owner, Nov 19; #781).
-  So the pages show Home's daily quote (no coach tip), no lesson progress or worksheet due dates (items open "on day
+  So the pages show no coach tip (Home's daily quote was removed from the app Nov 29, #1434), no lesson progress or worksheet due dates (items open "on day
   15" and so on, as timed release works), and call notes the AI drafts and the coach publishes (#781). A site test
   keeps each one noindex, out of the sitemap and free of links to Coach Bronson's sites (#694, CHANGELOG 2026-11-17).
 - **metabolichq.app/demos/kiltz/**: Kiltz Health (moved from coachbronson-site's `/kiltz-preview`, #694,
@@ -71,6 +107,8 @@ enforced policy (#704).
   waivers are coming (#746, #747). Since #781: no coach card or CCI Certified badge on Home (neither exists yet); the
   packages screen is the real **Choose a package** (What's included, **Continue to payment** to Stripe's checkout);
   the getting-started checklist is marked as example steps.
+- The daily help-review Claude job keeps these pages in step with the app (#1452; see
+  [Help and how-to](help-and-howto.md)).
 - Partners show "on MetabolicHQ" / "Provided by MetabolicHQ", not on MPT (#703). Prospects:
   [Partner program](partner-program.md#ideas-parked-or-later).
 
@@ -111,8 +149,8 @@ whenever possible. Drive photos are coaching-oriented, so combine them with text
 
 ## Open (found by the audit, #805)
 
-- The home page loads Cloudflare's captcha (about 2.7 MB) on open, not when the form comes near (#1185, medium); on
-  a phone the page moved 3.3 MB against staging's 1.3 MB (CHANGELOG 2026-11-28).
+- (Fixed: the home page's captcha now loads only when the form comes near; the page is 0.5 MB instead of 3.2 MB,
+  #1185, PR #1331.)
 - No page-speed targets are written down, so nothing can be judged slow or fine (#1182, needs his decision).
 - metabolichq.app still links to coachbronson.com (About page, structured data): does the self-contained rule cover
   it? (#1193, needs his decision).

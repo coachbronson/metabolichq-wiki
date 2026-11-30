@@ -1,8 +1,8 @@
 ---
 title: MetabolicHQ content and messaging
 summary: MetHQ messaging framework, homepage "Replace your stack" structure, differentiators, social plan, blog rules and topic queue
-updated: 2026-11-28
-sources: ["#1125", "#1130", "#1149", "#679", "#1092", "#1101", "#1102", "#1104", "#1114", "#1116", "#1117", "#1120", "#1121", "#1122", "#1123", "#441", "#949", content/blog/posts/, notes (Nov 12–13, 2026), MetabolicHQ homepage messaging preview artifact, mac-app content/blog/DRAFTING.md and blog-topics.md, "#675", "#679"]
+updated: 2026-11-30
+sources: ["#1298", "#1484", "#1244", "#1246", "#1405", "#1407", "#1424", notes, "#1125", "#1130", "#1149", "#679", "#1092", "#1101", "#1102", "#1104", "#1114", "#1116", "#1117", "#1120", "#1121", "#1122", "#1123", "#441", "#949", content/blog/posts/, notes (Nov 12–13, 2026), MetabolicHQ homepage messaging preview artifact, mac-app content/blog/DRAFTING.md and blog-topics.md, "#675", "#679"]
 ---
 
 # MetabolicHQ content and messaging
@@ -92,6 +92,13 @@ Footer shows city and state only (address rule).
   on the page"), and proposes edits to `content/social/LESSONS.md` as a PR; his merge is his OK. Starting targets:
   80% of reach from new viewers, 13 follows and 6 saves + shares per 1,000 new viewers; double down after two weeks
   at 2× median reach, cut after three below it (#1114, #1116, #1120).
+- **Founder voice** (#1298, PR #1299, Nov 28): every caption is written as Bronson, first person, coach to coach:
+  contractions, short lines, blunt about the pattern but never naming a company, a real moment before any feature, a
+  real question at the end, a list of words to avoid; LinkedIn a notch more businesslike. No bare menu or feature
+  names; a screen is named only when the picture shows it (`content/social/SOCIAL.md` → Voice). Every pending post was
+  rewritten once.
+- LinkedIn calls moved to API version 202610 after 202511 was retired and every call failed; a test now fails once
+  the pinned version is 10 months old (CHANGELOG 2026-11-28).
 - Run from the portal's **Platform → Social** (see [Coach portal](coach-portal.md#menu-shape)).
 
 ## MetHQ blog (metabolichq.app/blog)
@@ -131,6 +138,38 @@ Rules in `mac-app/content/blog/DRAFTING.md`:
   five apps, one client; clients feeling guilty for messaging; stop retyping call notes; reading glucose, ketones and GKI
   with training; the client overview that should exist; month to month as the default; coaching under your own brand;
   desktop for building, phone for coaching.
+
+- **Suggest a topic** (#1246, PR #1247): from the Monitor's Content page he sends a topic, with an optional note, to
+  the blog's queue (`content/blog/blog-topics.md`; "Write it next" or "End of the queue"), to social's Ideas for
+  Claude, or both; both queues are listed with Remove (his calls of Nov 28, on #1246).
+- **Every fourth MetHQ blog post is a how-to** (Inside MetabolicHQ), and other posts' product section shows one
+  concrete feature (feature spotlights, below).
+
+## Feature spotlights (his call, Nov 29)
+
+- Content should regularly give coaches and clients FOMO about what they could be doing in the app, and teach current
+  users features they may not know about; it works differently on social than in newsletters and blogs (notes, Nov 29).
+- The bank is `content/features.md` (coach- and client-side features, each with the moment, what it does, the steps;
+  live features only, checked against Help and `llms.txt`) (#1405, PR #1406).
+- **Every Wednesday MetHQ social post is a spotlight** (moment → real screen → "Already on MetabolicHQ? Here's where it
+  is"), a demo-app reel once a month (#1405). The MetHQ newsletter carries spotlights too, and so do the Monday coach
+  digest's "Did you know?" tip and clients' Home card (#1407, PR #1444).
+- coachbronson.com has its own MPT spotlights (coachbronson-site PR #62, merged with his OK Nov 29; see
+  [Coach Bronson content](../business/coach-bronson-content.md)).
+
+## MetabolicHQ newsletter (#1244, live Nov 29)
+
+- **Every other Tuesday at about 7 AM Eastern, the first on Dec 8** (the drafting job writes it Dec 2). It goes out only
+  if he approves the issue on the MetHQ Monitor's Content page before that morning (his calls, Nov 28; #1244, PRs
+  #1430, #1432, #1433, #1450).
+- Format follows coachbronson.com's newsletter minus the deals section; rules in `NEWSLETTER.md`.
+- **The list:** stack cost calculator sign-ups who finished the 5-email series, plus active coaches; **never coaches'
+  clients**. One unsubscribe stops all MetabolicHQ marketing email; coaches can turn it off in the portal (Email from
+  MetabolicHQ). Major version announcements now go to this list, no longer to clients (#1244).
+- Staging smoke tests check metabolichq.app/unsubscribe (#1424, PR #1426).
+- The drafting job `hq-newsletter-drafts` runs daily at 6:14 AM as a PR labeled `hq-newsletter-draft`; the guide is
+  `content/newsletter/NEWSLETTER.md` (one 300–500 word piece in his first person, subject under 50 characters, at
+  most 2 links, "Start free", a "New on the blog" card); topics in `content/newsletter/topics.md` (#1244).
 
 ## Other marketing assets (artifacts)
 

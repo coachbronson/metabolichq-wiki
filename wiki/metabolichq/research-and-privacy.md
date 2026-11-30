@@ -1,8 +1,8 @@
 ---
 title: Research opt-in, privacy and data ownership
 summary: Citizen-science research opt-in, privacy policy versioning, data export and ownership, retention rules
-updated: 2026-11-23
-sources: ["#925", "#929", notes, public/js/config.js, "#319", #754, #790, #791, "#816", "#817", "#818", "#869", "#865"]
+updated: 2026-11-30
+sources: ["#256", "#1306", "#356", "#334", "#1243", "#1238", "#1244", "#925", "#929", notes, public/js/config.js, "#319", #754, #790, #791, "#816", "#817", "#818", "#869", "#865"]
 ---
 
 # Research opt-in, privacy and data ownership
@@ -43,6 +43,16 @@ sources: ["#925", "#929", notes, public/js/config.js, "#319", #754, #790, #791, 
   **Settings → Your data** (Download my data, Delete my account, Who has viewed my data) and **Settings → Privacy &
   documents**, and lists Cloudflare Turnstile (sees IP address and browser details), USDA FoodData Central and Open
   Food Facts (only the search term or barcode is sent, from the server) as service providers (#869).
+- **Coaches' AI assistants** (#256): the Privacy Policy's "Your coach" item describes them, wording only, so
+  `PRIVACY_VERSION` stays and nobody re-agrees (his rule, Nov 28); each read appears in the client's **Who has viewed
+  my data** as the coach's AI assistant. See [AI assistants](ai-assistants.md). The policy also carries the stack cost
+  calculator and newsletter wording (dated Nov 29; #1238, #1244).
+- **Achievements stay private** (his rules, Nov 28; #1306): member cards and sessions shared to Community carry
+  Community badges only; biometrics, nutrition, training and habit badges "stay between the client and their coach".
+  Cards saved before are filtered when read (no migration).
+- **Recipes and favorite foods** are the client's own: left out of the coach's data export and never shown to an AI
+  assistant (#356). Voice notes (messages and check-ins) are deleted after 72 hours (#334).
+- Saving a research choice in Settings › Privacy & documents no longer adds a stray PAR-Q row (#1243).
 - **Trust page** at metabolichq.app/trust: privacy in brief, AI use, service providers, retention, export, backups
   (#319, #865; see [metabolichq.app site](marketing-site.md#trust-page-metabolichqapptrust-319-done-nov-20)).
 

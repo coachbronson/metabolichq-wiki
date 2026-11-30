@@ -1,8 +1,8 @@
 ---
 title: Architecture and infrastructure
 summary: Repos, Firebase/Google Cloud projects, domains, data model, email, services, backups and deploys
-updated: 2026-11-28
-sources: ["#1137", "#1143", "#1157", "#1159", "#1125", "#1132", "#1174", "#805", "#983", "#1082", "#1093", "#1101", "#1104", "#1105", "#1109", "#1114", "#1116", "#1117", CHANGELOG 2026-11-26, "#410", "#575", "#603", "#681", "#1022", "#1024", "#996", "#999", "#1000", "#1026", "#1040", "#1042", "#1051", "#1059", "#1064", "#1072", "#960", "#967", "#971", "#975", "#983", "#984", "#986", "#989", "#992", ops/function-endpoints.json, functions/reminders.json, "#950", "#952", "#953", "#955", "#956", "#958", "#962", "#965", "#967", "#915", "#921", "#926", "#928", "#930–#938", "#939", "#943", "#946", "#321", mac-app README, mac-app CLAUDE.md, coachbronson-site CLAUDE.md, CHANGELOG, notes, "#611", "#626", "#514", "coachbronson-site #27", "#567", "#667", "#668", "#672", "#676", "#684", "#695", "#696", "#620", "#724–#739", mac-app .firebaserc, #758, #762–#779, #780, #791, #794, #795, #809, "#815–#849", #829, #831, #833, #874, #878, #882, #893, #895, #898, #900–#903, functions/mail.js, .github/workflows/backup.yml, "#638"]
+updated: 2026-11-30
+sources: ["#256", "#1491", "#1238", "#1244", "#1472", "#1229", "#1427", "#1293", "#1197", ops/function-names.json, "#1137", "#1143", "#1157", "#1159", "#1125", "#1132", "#1174", "#805", "#983", "#1082", "#1093", "#1101", "#1104", "#1105", "#1109", "#1114", "#1116", "#1117", CHANGELOG 2026-11-26, "#410", "#575", "#603", "#681", "#1022", "#1024", "#996", "#999", "#1000", "#1026", "#1040", "#1042", "#1051", "#1059", "#1064", "#1072", "#960", "#967", "#971", "#975", "#983", "#984", "#986", "#989", "#992", ops/function-endpoints.json, functions/reminders.json, "#950", "#952", "#953", "#955", "#956", "#958", "#962", "#965", "#967", "#915", "#921", "#926", "#928", "#930–#938", "#939", "#943", "#946", "#321", mac-app README, mac-app CLAUDE.md, coachbronson-site CLAUDE.md, CHANGELOG, notes, "#611", "#626", "#514", "coachbronson-site #27", "#567", "#667", "#668", "#672", "#676", "#684", "#695", "#696", "#620", "#724–#739", mac-app .firebaserc, #758, #762–#779, #780, #791, #794, #795, #809, "#815–#849", #829, #831, #833, #874, #878, #882, #893, #895, #898, #900–#903, functions/mail.js, .github/workflows/backup.yml, "#638"]
 ---
 
 # Architecture and infrastructure
@@ -79,7 +79,13 @@ Full layout: mac-app `README.md`. Security rules: `firestore.rules`, `storage.ru
 
 ## Server code
 
-- **150 Cloud Functions**: 76 callable, 28 HTTPS, 46 scheduled (`ops/function-endpoints.json`, Nov 28). Added Nov 27:
+- **169 Cloud Functions**: 86 callable, 32 HTTPS, 51 scheduled (`ops/function-names.json`, Nov 30). Added Nov 28–29:
+  AI assistants' `mcp` (HTTPS), `mcpAllow`, `mcpDeny`, `mcpApprove`, `mcpReject`, `mcpAskAgain`, `mcpSpaceSwitch`,
+  `mcpDisconnect` and the scheduled `mcpCleanup` (#256; see [AI assistants](ai-assistants.md)); the stack cost
+  calculator's `stackCostUse`, `stackCostLead`, `stackCostLeads`, `stackCostUnsubscribe`, `stackCostSeries` (#1238);
+  the newsletter's `hqNewsletterSend`, `hqNewsletterPref`, `hqNewsletterDraftsStart` (#1244); `clientChecklistFacts`
+  (#332) and the merge queue's `prMergeWork` (#1472). The Detailed System Design's newest count is 167 (Drive, read
+  Nov 30). (Previously 150 on Nov 28.) Added Nov 27:
   `healthMonthly` (the track record, #1137) and `annualAuditStart` (#1157, PR #1159). (Previously 148 on Nov 27; the
   system documents give four different counts, 139–150, #1166.) Added Nov 26:
   `checkinForm` (#1093); MetabolicHQ social media's `social`, `socialJob`, `socialCallback`, `socialPublish`,
@@ -157,7 +163,12 @@ Circle is **not** part of the app. Status page: **Better Stack** (free plan, own
   fine-grained token `WORKFLOW_START_TOKEN` (mac-app only, Actions): `nightlyE2EStart` 2:13, `securityScanStart`
   2:47, `securitySettingsStart` 4:23, `hqBlogStart` 6:33, `wearablesStart` every hour at :23, `stagingDemoStart` Mondays 4:17 (#958), `releasePromote` every 15 minutes (#975), `driftCheckStart` 3:07 (#996). Added
   Nov 25 as scheduled functions: `releaseWatch` every 5 minutes (#999), `checkinReminders` every 15 minutes (#1026),
-  `coachDigest` Mondays 8:17 (#1040), `featureWork` 8:23 (#1064). Added Nov 26: `socialPublish` and
+  `coachDigest` Mondays 8:17 (#1040), `featureWork` 8:23 (#1064). Added Nov 28–29: `prMergeWork` every 5 minutes
+  (the merge queue, #1472), `mcpCleanup` 3:47 AM (#256), `stackCostSeries` hourly at :41 (#1238), `hqNewsletterSend`
+  Tuesdays 7:03 AM (sends only on issue Tuesdays, every other week from Dec 8) and `hqNewsletterDraftsStart` 6:14 AM
+  (#1244). `securitySettingsStart` moved to 2:31 AM (was 4:23), before the 2:47 AM scan (#1229). `checkinReminders`
+  and `messageWork` also delete voice notes after 72 hours (#334); `releasePromote` also restarts a cancelled staging
+  deploy (#1472). Added Nov 26: `socialPublish` and
   `hqBlogMergeWork` every 10 minutes, `socialStats` 6:21 AM (CHANGELOG 2026-11-26). Added Nov 27: `healthMonthly` 3:23 AM (#1137). The hand-run
   workflow **Run a scheduled job now** forces any scheduled function through Cloud Scheduler on production or
   staging, since sessions have no Google Cloud access of their own (#1143). #927 and #928 closed Nov 27 (no
@@ -171,10 +182,14 @@ Circle is **not** part of the app. Status page: **Better Stack** (free plan, own
   `nightlyReviewStart` 12:06 AM, `wikiUpdateStart` 4:41 AM, `hqSocialDraftsStart` 5:52 AM, `hqBlogDraftsStart`
   7:10 AM, `helpReviewStart` 7:45 AM (#986, #1104), `hqSocialReviewStart` Mondays 6:53 AM (#1116), and `annualAuditStart`
   each Jan 15 at 8:17 AM (job `annual-audit`, #1157). The two social jobs sign in with the GitHub OIDC values that
-  `claude-run.yml` now hands them (`SOCIAL_OIDC_URL` / `SOCIAL_OIDC_BEARER`; #1125, PR #1149). **Open, high:** the
-  nightly review job stops after opening its PR (no Claude review, no report, marker not moved) while its run shows
-  green, seen Nov 26 and 27 (#1197). A by-hand job,
-  `drive-check`, checks Drive access (#1082). **#983 closed Nov 26**: no Claude scheduled tasks are left.
+  `claude-run.yml` now hands them (`SOCIAL_OIDC_URL` / `SOCIAL_OIDC_BEARER`; #1125, PR #1149). A job whose report is missing or empty now fails; the nightly review's workflow opens the review PR and waits for
+  CodeRabbit before Claude starts (#1197, done in PR #1493; it had stopped after opening its PR while showing green,
+  Nov 26–27). A by-hand job,
+  `drive-check`, checks Drive access (#1082). Added Nov 28–29: `pr-fixer` (started by the merge queue when a PR is
+  stuck, #1472), `hq-newsletter-drafts` (daily 6:14 AM, #1244) and the one-time `focus-videos` (#1214). `help-review`
+  also keeps the sales demo pages and /demo's guided tours in sync (#1452). Jobs now: annual-audit, drive-check,
+  focus-videos, help-review, hq-blog-drafts, hq-newsletter-drafts, hq-social-drafts, hq-social-review, key-cleanup,
+  nightly-review, pr-fixer, unused-functions-review, wiki-update (`ops/claude-jobs/`). **#983 closed Nov 26**: no Claude scheduled tasks are left.
   **Google Drive** for Claude jobs: a keyless service account in metabolichq-staging (`claude-drive`, no project roles), shared
   only the cover-photo folder (read) and Documentation (edit); `scripts/drive.mjs` refuses anything outside them and
   its token goes only to the Claude step (#1082). Each job's report is also printed in its run log (#1082). One-time reminders are `functions/reminders.json` (add one with a PR); `reminderWork` checks every 15
@@ -189,7 +204,23 @@ Circle is **not** part of the app. Status page: **Better Stack** (free plan, own
   action), 7:03 AM workout digest.
 - **Large site files live outside the repo** (#620, Nov 26): the private `site-media` GitHub Release holds the homepage
   demo video (hand-run workflow Site media, #1105); `deploy.yml` downloads and checks each file listed in
-  `ops/site-media.json` before deploying, and stops on a missing or changed one (#1109). 56 workflows.
+  `ops/site-media.json` before deploying, and stops on a missing or changed one (#1109). **72 workflows** on Nov 30
+  (`.github/workflows/`); new by-hand ones: MCP check and MCP probe (#256), Competitor prices (#1332), Demo in Safari
+  (#1280), Two-step sign-in on staging (#877).
+- **AI assistants data** (#256, #1491): server-only `mcpClients`, `mcpCodes`, `mcpTokens`; per space `mcpGrants`
+  (with the last 25 calls), `mcpLog`, `mcpPending`, and `spaces/{sid}.aiAssistants`. Hosting rewrites on the admin
+  host send `/mcp`, `/.well-known/oauth-*` and `/oauth/**` to `mcp`; metabolichq.app/unsubscribe goes to
+  `stackCostUnsubscribe` (#1289).
+- **Other new data (Nov 28–29):** owner-only `hqLeads`, `hqDoNotEmail`, `hqCalcStats`, `ops/hqNewsletter` (#1238,
+  #1244); `ops/releasesView` (#1283); per client the coach checklist (`coachChecklist`), recipes (#356) and check-in
+  voice notes (`users/{uid}/checkinVoice`, #334); per space `config/achievements` (#532), `config/clientChecklist`
+  (#332), `coachReports` (#358); message voice notes under the thread (#334); `groups/{gid}.program` (#863); session
+  start and end on a day's log (#1038).
+- **IDs as repository variables** (his call, Nov 28): `SOCIAL_INSTAGRAM_APP_ID`, `SOCIAL_LINKEDIN_CLIENT_ID` and
+  `YOUTUBE_CLIENT_ID` are variables (IDs aren't secret; the app secrets stay secrets), and `MAILING_ADDRESS` is a
+  variable written into the functions' settings (CHANGELOG 2026-11-28; #1293: he still has to save the Instagram ID).
+- **MetHQ blog edits from the Monitor go through a PR** (#1427): branch protection refuses direct writes to main, so
+  topic and post edits stack on one `hq-blog-edits` PR that the merge queue merges.
 - **MetabolicHQ social media data** (server only, no rule allows them): `socialPosts`, `socialIdeas`, `socialAuth`,
   `socialOAuth`, `socialStats`, `socialDays`, `socialWeeks`, `socialPlans`, `ops/social`; images under `social/` in
   Storage, given to platforms as 2-hour signed links. Four new secrets stored "unset" until their GitHub secrets exist:

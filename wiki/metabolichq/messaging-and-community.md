@@ -1,8 +1,8 @@
 ---
 title: Messaging, community and notifications
 summary: Direct messages, multi-coach chats, photos, community feed, tagging and linking rules, push notifications, Deals
-updated: 2026-11-27
-sources: ["#410", "#1086", "#1110", notes, CHANGELOG, mac-app README, "#420", "#334"]
+updated: 2026-11-30
+sources: ["#410", "#1086", "#1110", notes, CHANGELOG, mac-app README, "#420", "#334", "#533", "#1306", "#1464", CHANGELOG 2026-11-28]
 ---
 
 # Messaging, community and notifications
@@ -17,7 +17,9 @@ sources: ["#410", "#1086", "#1110", notes, CHANGELOG, mac-app README, "#420", "#
 - **Message the group** (v8.79.0, #410 stage B2, PR #1086): head coaches and a group's coaches write once to a whole
   group; each client gets an ordinary direct message from that coach in their own conversation, so replies come back
   one by one and nobody sees who else got it. No rules or server change.
-- Planned: voice notes (#334).
+- **Voice notes** (#334 part 1, PR #1353, Nov 28): a 🎤 in a conversation (hold to record on a phone, click on a
+  computer, up to 2 minutes), playback at 1×/1.5×/2× in the app and the portal's Inbox → Messages (the portal plays,
+  coaches record in the app). Deleted after 72 hours, like photos ("Voice note expired"). No transcripts (#334).
 
 ## Community
 
@@ -29,6 +31,13 @@ sources: ["#410", "#1086", "#1110", notes, CHANGELOG, mac-app README, "#420", "#
   group's coaches and head coaches moderate. A client who leaves loses access and their posts stay. Group feeds have
   no workout posts, welcomes, topics or @mentions.
 - Reactions other than 👏 now make a notice (they were refused by the rules; fixed in #1110).
+- **Engagement badges** (#533, PR #1275, Nov 28): Have your say (polls), Expressive (reactions), Well-rounded
+  (topics posted in), Welcome committee (first comments on new members' posts), Pinned (posts the coach pinned).
+  Each member's top Community badge, or the one they pick on Achievements → Community → Show, sits by their name on
+  posts and comments. Head coaches can turn them off in Space settings → Community. Only Community badges show by a
+  name or on member cards (his rule, Nov 28; #1306).
+- A new client's member card takes their name at first-run setup, so they're listed and @-mentionable at once
+  (#1464, done in PR #1501, Nov 29).
 - Circle is not integrated.
 
 ## Tagging and links

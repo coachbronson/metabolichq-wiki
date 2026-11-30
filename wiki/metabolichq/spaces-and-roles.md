@@ -1,8 +1,8 @@
 ---
 title: Spaces, coaches and roles
 summary: Multi-coach spaces, main coach vs team coaches, client assignment, coach vs client accounts, sign-up
-updated: 2026-11-28
-sources: [notes, "#1135", "#1151", "#1171", "#410", "#1081", "#1086", "#1107", "#1110", "#1112", "#1095", "#1099", "#1033", "#1035", "#1059", "#1073", "#1076", "#1032", mac-app README, CHANGELOG, "#404", "#647", "#652", "#699", "#700", "#701", "#710", "#711", #753, #755, #788, #803, #808, #810, #861, #825]
+updated: 2026-11-30
+sources: [notes, "#1135", "#1151", "#1171", "#410", "#1081", "#1086", "#1107", "#1110", "#1112", "#1095", "#1099", "#1033", "#1035", "#1059", "#1073", "#1076", "#1032", mac-app README, CHANGELOG, "#404", "#647", "#652", "#861", "#332", "#699", "#700", "#701", "#710", "#711", #753, #755, #788, #803, #808, #810, #861, #825]
 ---
 
 # Spaces, coaches and roles
@@ -34,9 +34,19 @@ sources: [notes, "#1135", "#1151", "#1171", "#410", "#1081", "#1086", "#1107", "
   requests, renames the business, sees Finances and Payments and uses the client view (#699).
 - A team-coach invite is made in one step: if two spaces invite the same email at once, the second is told the email
   already has an invite, instead of silently replacing the first (#816 item 10, #825).
-- Planned (medium): **delegated admin roles** the main coach assigns on the Coaches page, so other coaches can help
-  run the space; which permissions an admin gets is still to decide, billing likely staying with the main coach
-  (#861).
+- **Roles stay Main coach / Head coach / Coach** (his calls, Nov 29; #861, done in PR #1448 and PR #1454).
+  **Only the main coach makes or removes head coaches** (security rules; a space with no main coach on record is
+  unchanged). Head coaches invite coaches and can **Remove from team** a coach on the Coaches page; only the main
+  coach removes a head coach; nobody removes the main coach or themself. Removal is server-only: the coach's access
+  ends at once, their clients go back to the head coaches, they come off groups, their record is marked removed;
+  history and sign-in are kept, and a coach who is also a client stays a client. Money (Payments, revenue, payouts)
+  stays main coach only (#861). (Previously any head coach chose other heads; delegated admin roles were planned.)
+- **New-client checklist** (his call, Nov 29; #332, done in PR #1455): a checklist for the coach, one per client,
+  that clients never see. Each space's default list (head coaches edit it in Space settings; it starts with send a
+  welcome message, set their program, set nutrition targets, book the intake call, review their first check-in) is
+  copied to each new client approved from Nov 29. App steps tick themselves; the coach's own steps are ticked by
+  hand. Shown on the client's Overview and Coach Home's Needs your attention (last 60 days). Groups don't get their
+  own list yet (#332, CHANGELOG 2026-11-29).
 
 ## Client groups (#410)
 

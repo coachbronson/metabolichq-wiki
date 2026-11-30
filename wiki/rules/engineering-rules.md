@@ -1,8 +1,8 @@
 ---
 title: Engineering and working rules
 summary: How Claude works on the app and site repos — plan first, branches, blast radius, testing, merging, issues, priorities
-updated: 2026-11-28
-sources: ["#1108", "#1128", "#1133", "#1141", "#1154", "#1157", "#805", "#1197", "mac-app #1126", "mac-app #681", "mac-app #979", "mac-app #983", "mac-app #909", "mac-app #913", "mac-app #919", "mac-app #922", "mac-app #924", "mac-app #932", "mac-app #939", "mac-app #945", "mac-app #946", "mac-app #927", "mac-app #928", notes, mac-app CLAUDE.md, coachbronson-site CLAUDE.md, "mac-app #883", "mac-app #702", "mac-app #704", "mac-app #709", "mac-app #715", "mac-app #617", "coachbronson-site #26", "mac-app #657", "mac-app #660", "mac-app #664", "mac-app #550", "mac-app #671", "mac-app #677", #757, #782, #785, #786, #807, #816, #638, #868, #831, #833, #837, #839, #842, #850, #852, #873, "mac-app #881", #876, #893, #894, #896, #897, #899, #904]
+updated: 2026-11-30
+sources: ["#1472", "#1222", "#1372", "#1366", "#1341", "#1415", "#1240", "#1276", "#1252", "#1280", "#877", "#1163", "#1197", "#1241", "#1108", "#1128", "#1133", "#1141", "#1154", "#1157", "#805", "#1197", "mac-app #1126", "mac-app #681", "mac-app #979", "mac-app #983", "mac-app #909", "mac-app #913", "mac-app #919", "mac-app #922", "mac-app #924", "mac-app #932", "mac-app #939", "mac-app #945", "mac-app #946", "mac-app #927", "mac-app #928", notes, mac-app CLAUDE.md, coachbronson-site CLAUDE.md, "mac-app #883", "mac-app #702", "mac-app #704", "mac-app #709", "mac-app #715", "mac-app #617", "coachbronson-site #26", "mac-app #657", "mac-app #660", "mac-app #664", "mac-app #550", "mac-app #671", "mac-app #677", #757, #782, #785, #786, #807, #816, #638, #868, #831, #833, #837, #839, #842, #850, #852, #873, "mac-app #881", #876, #893, #894, #896, #897, #899, #904]
 ---
 
 # Engineering and working rules
@@ -42,6 +42,29 @@ The repos' own `CLAUDE.md` files are authoritative; this page summarizes them pl
 - **MetabolicHQ is self-contained** (his call, Nov 16): nothing in mac-app links to, calls or shares a service,
   secret, key, account or data with Coach Bronson's own site (mac-app CLAUDE.md, #677).
 - **Low risk** merges once tests pass, without waiting for his review. **Medium/high** waits for his OK.
+- **The merge queue, never by hand** (#1472, Nov 29): `prMergeWork` (Google Cloud, every 5 minutes) merges PRs one at
+  a time, strictly oldest first, bringing each up to date with main itself. It takes PRs marked "Risk: low", PRs
+  labeled `auto-merge` (his OK for medium or high, or the auto-code skill), approved blog and newsletter drafts, and
+  the blog-edits PR; `hold`, `needs-decision`, `needs-revision` and `nightly-review` keep a PR out. A stuck PR (failed
+  check, conflict, or tests not started within 20 minutes) gets one comment and one owner alert per commit, and the
+  Claude job **pr-fixer**, which merges main in, fixes generated files or re-runs an external failure, never changes
+  what a PR does or weakens a test, and adds `hold` after 2 tries. Sessions never call merge or update-branch
+  (mac-app CLAUDE.md, #1472). Since Nov 29 the scheduled promote also restarts a cancelled staging deploy, once per
+  commit (#1472).
+- **The auto-code skill** (`.claude/skills/auto-code/`; his call, Nov 28; #1222, PR #1223): features and enhancements
+  built end to end with little of his time: a mockup and one or two rounds of questions, then one pre-flight round
+  that settles every permission, new outside resource, access and approval (recorded on the issue under "Approvals
+  for this build"). After that its PRs merge at any risk level once checks pass, and it may run workflows and promote
+  to production; it still stops for permissions (IAM, service accounts, keys, secrets, rules widening access) and new
+  outside resources or connections. It reads a change's release stage fresh before any wait or promote (#1341, #1415),
+  re-makes how-to videos right after merge (his call, Nov 29), and a session's check-ins on its own work use the
+  session's own scheduler (`send_later`), deleted when done (his call, Nov 28; #1366).
+- **Follow-on work: finish it in the PR** (his rule, Nov 28; #1372): anything a PR turns up (a bug it causes or
+  reveals, a broken journey, Help, videos or docs that no longer match) is done in that PR. Leftovers and things to
+  watch are PR comments and lines in the issue's resolution note, not new issues; a one-off end-to-end failure with no
+  known cause gets a dated line on the watch list #1365, and a second occurrence its own bug. A new issue only for
+  another area, his decision, or out-of-scope work. (Follow-ups had been opened faster than work closed: 59 opened,
+  40 closed on Nov 28.)
 - High = saved data/migrations, security rules, sign-in/sign-up, payments/Stripe, permissions/IAM/Google Cloud
   settings, keys, secrets, anything affecting every space, anything hard to undo. Try Cloud changes on staging first.
 - Claude may start GitHub Actions workflows on mac-app itself — don't ask him to.
@@ -58,7 +81,7 @@ The repos' own `CLAUDE.md` files are authoritative; this page summarizes them pl
 |---|---|
 | Component (`npm test`, ~4 min) | Every PR; required to merge. Screen changes also get a quick offline look. |
 | Area end-to-end | A change to how a feature works; before merge if it touches saved data or server code |
-| Full end-to-end (~20–25 min) | Nightly, before a major version, before cross-cutting changes |
+| Full end-to-end (~20 min, five parallel jobs, one combined report; #1240) | Nightly, before a major version, before cross-cutting changes |
 | None | Wording, styling, Help or change-log edits |
 | Full functional audit (weeks) | Once a year, or sooner on his ask (e.g. before a sale's due diligence or a major version) |
 
@@ -73,6 +96,15 @@ one issue per finding, and an independent re-check by a separate agent. The Clau
 8:17 AM Eastern) opens the year's issue with a snapshot and asks for his go-ahead; it skips a year when a full audit
 closed in the last six months (#1157, PRs #1158, #1159, #1161). The 2026 audit is #805 (see
 [Acquisition readiness](../metabolichq/acquisition-readiness.md)).
+
+**Writing or fixing a journey** (#1276, PRs #1278 and #1286): run just that one between edits (Run workflow → One
+journey, about 8 minutes; it runs the setup, shared journeys and what `NEEDS` in `e2e/areas.mjs` lists), never as a
+merge's check: run its area (or the full run) once before merging. Runs of the same branch and area cancel the older
+one, the nightly never (#1252); more than 5 area or full runs from one branch in an hour posts a warning.
+**Demo in Safari** (`demo-safari.yml`, by hand, #1280) checks metabolichq.app/demo in WebKit on a desktop and an
+iPhone 13, next to the Public pages check. **Two-step sign-in on staging** (`staging-twostep.yml`, by hand, #877,
+PRs #1479 and #1500) sets up and uses an authenticator app for a test coach in the portal and the app; first full
+pass Nov 29.
 
 Every `test/*.test.mjs` must be in an npm test script: four never ran on PRs until Nov 26, and the guard test
 `test/testlist.test.mjs` now fails on the next one (#1106). The portal area holds 36 journeys and takes about 25
@@ -150,6 +182,8 @@ Every PR with a change a client or coach can see adds a plain one- or two-senten
 bumps `APP_VERSION`), then rebuilds metabolichq.app/releases with `node tools/releases-page.mjs`. Written like Help:
 what changed for the reader, no issue numbers or code. No note for changes nobody sees. A version bump without a
 note, or an out-of-date page, fails `test/releasenotes.test.mjs` (his rule, Nov 22; mac-app CLAUDE.md, #919, #922).
+A note is dated the day its PR merges, in Eastern time, and the test fails any note dated after today (#1163, PR
+#1350; 81 notes were re-dated to their real go-live day).
 
 ## Scheduled jobs
 
@@ -168,10 +202,12 @@ tasks (his rule, #983). mac-app's jobs leave coachbronson-site out; the site has
 Reviews **once a night** (~12:06 AM ET) everything merged since the last review, in one PR. **Two reviewers** (owner's
 call, Nov 20): CodeRabbit, plus Claude's own review of the same diff on the same PR, one report for both, titles
 starting `CodeRabbit:` or `Claude:`. Since Nov 24 Google Cloud starts the pass as a "Claude job" run (`nightlyReviewStart`,
-#983, #986; previously one ongoing Claude session with its own wake-up; mac-app CLAUDE.md still describes that, to be
-updated under #983). coachbronson-site's review now runs from the site's own scheduler (owner's decision, Nov 24, #983;
+#983, #986; previously one ongoing Claude session with its own wake-up). coachbronson-site's review now runs from the site's own scheduler (owner's decision, Nov 24, #983;
 previously part of this pass). It checks this wiki without changing it. A quiet night in mac-app skips only mac-app's steps
-(mac-app CLAUDE.md, #838, #881). Claude fixes easy low-risk findings in one PR; anything risky or unclear becomes a
+(mac-app CLAUDE.md, #838, #881). Since Nov 29 the workflow opens the review PR and waits for CodeRabbit (15 minutes,
+one nudge, 15 more) before Claude starts, and a run whose report is missing or empty, or whose review PR has no report
+comment or an unmoved marker without a reason, fails; the same missing-report check applies to every Claude job
+(#1197, PR #1493). Claude fixes easy low-risk findings in one PR; anything risky or unclear becomes a
 question in the nightly report.
 - Questions the owner OKs are grouped into issues and fixed one PR per fix: confirmed against the code first, a test
   that fails before the fix, a Blast radius section, and a link to the review comment (#751–#757, #816). For #816
@@ -204,6 +240,13 @@ PR, checks run, what's left (link a follow-up issue). Write failures onto the is
 the fix PR is ready (tests pass, checks done), not as a "what's left" item after the merge. It says the issue closes
 when that PR merges and what still waits (his OK, a first real run); a line is added if the merge or a later check
 changes anything. (Previously posted when the PR merged; mac-app #679 and #1122 were the first done this way.)
+
+## Asking him questions
+
+When he asks what questions there are (or there are several), ask them **one at a time in the question picker**, one
+per prompt with 2–4 options, the recommendation first and marked "(Recommended)"; wait for each answer. Questions
+sensible defaults answer aren't asked; say which defaults are used (his rule, Nov 28; mac-app CLAUDE.md, #1241). See
+[Coach Bronson](../people/coach-bronson.md).
 
 ## Naming work
 
