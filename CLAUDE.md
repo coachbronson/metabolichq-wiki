@@ -11,10 +11,11 @@ points to before asking Bronson something the wiki may already answer.
 ## The wiki is a starting point, not the limit
 
 The wiki is where to start, not the only thing to go on. Claude still uses its memory, the conversation, connected
-apps and the source repos to do the work. When Claude finds something the wiki doesn't have (a decision, a file, a
-fact from another source) or that the wiki has wrong, it adds a short line to [`inbox.md`](inbox.md): what it is,
-where it came from (or a link or reference to it), and the date. The nightly update files those lines into the wiki.
-Don't stop work to edit wiki pages mid-task; drop a line in the inbox and keep going.
+apps and the source repos to do the work. **Sessions never write to this wiki** (no page edits, no inbox lines, no
+pushes; Bronson's call, Nov 30, 2026). When Claude finds something the wiki doesn't have or has wrong, it writes it in
+the mac-app change log entry of the PR it's working on (and the issue's "How this was resolved" note), including
+"System documents updated: … (Last reviewed YYYY-MM-DD)". The nightly update reads those and updates the wiki.
+[`inbox.md`](inbox.md) is only for lines Bronson adds himself.
 
 ## Layers
 
@@ -64,10 +65,11 @@ The repo is public on GitHub (repo settings, checked 2026-11-21), so treat every
 ## Nightly update (scheduled task, about 4:41 AM Eastern)
 
 1. Read `log.md` for the last update date.
-2. In `coachbronson/mac-app`: change log entries since then (`node tools/changelog.mjs --since <last update date>`
+2. In `coachbronson/mac-app`: change log entries since then (the main source; their "System documents updated" lines
+   set the dates in `wiki/metabolichq/system-documentation.md`) (`node tools/changelog.mjs --since <last update date>`
    in mac-app; entries are one file each under `changelog/` since Nov 22, `CHANGELOG.md` is only an index), issues closed since then (read each "How this was
    resolved" comment), issues opened or re-prioritized since then. Same for `coachbronson/coachbronson-site` commits.
-3. Process [`inbox.md`](inbox.md): file each line into the right page (with its source) or, if it only points to
+3. Process [`inbox.md`](inbox.md) (Bronson's own lines): file each line into the right page (with its source) or, if it only points to
    something, add the reference to `sources/README.md` or the page it belongs on. Remove each line once filed; leave
    anything unclear under "Open questions" in `log.md`.
 4. Fold changes into the pages (current truth first), then lint.
