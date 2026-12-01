@@ -1,8 +1,8 @@
 ---
 title: coachbronson.com
 summary: The athlete site rebuild, audience, hosting situation, forms/embeds, Resend email capture, blog/newsletter automation, site admin
-updated: 2026-11-25
-sources: ["mac-app #983", "coachbronson-site #41", notes, coachbronson-site README and CLAUDE.md, "coachbronson-site #25", "coachbronson-site #27", "coachbronson-site #28", "coachbronson-site #29", "mac-app #611", "mac-app #613", "mac-app #646", "coachbronson-site #30", "coachbronson-site #32–#39", "mac-app #672–#677", "mac-app #684", "mac-app #694–#696", scripts/split/README.md]
+updated: 2026-12-01
+sources: [mac-app "#570", "mac-app #983", "coachbronson-site #41", notes, coachbronson-site README and CLAUDE.md, "coachbronson-site #25", "coachbronson-site #27", "coachbronson-site #28", "coachbronson-site #29", "mac-app #611", "mac-app #613", "mac-app #646", "coachbronson-site #30", "coachbronson-site #32–#39", "mac-app #672–#677", "mac-app #684", "mac-app #694–#696", scripts/split/README.md]
 ---
 
 # coachbronson.com
@@ -33,8 +33,8 @@ sources: ["mac-app #983", "coachbronson-site #41", notes, coachbronson-site READ
 - **Rebuild to-do** (coachbronson-site #30, `scripts/split/README.md`). Done: own project and deploy, its **own
   Turnstile widget**, and new form snippets sent to the hosting company (coachbronson-site #30 comment). Left: its own
   Resend account (on hold, above) and the mailing list import, its own partner deal images (built-in `DEFAULT_DEALS`
-  for now), GA4 access, the Stripe 1:1 redirect to the new address, and what the /mpt page says once the coach
-  marketplace exists. Search Console (`sc-domain:coachbronson.com`) is now read by
+  for now), GA4 access, the Stripe 1:1 redirect to the new address, and what the /mpt page says now that the coach
+  marketplace exists (metabolichq.app/coaches, mac-app #570). Search Console (`sc-domain:coachbronson.com`) is now read by
   `functions-runtime@coachbronson-site` (notes 2026-11-17).
 - Cut-over in July 2027: add coachbronson.com to Hosting and to sign-in's authorized domains **in the site's own
   project** (README cut-over steps).
@@ -45,8 +45,9 @@ sources: ["mac-app #983", "coachbronson-site #41", notes, coachbronson-site READ
 - Claude Code's built-in privacy plugin is off for this repo (owner's call, #39), as in mac-app.
 - The site's own MPT page (`/mpt`) links out to metabolichq.app's trial checkout; its badge says "Provided by
   MetabolicHQ" (coachbronson-site #28). The Kiltz Health demo page was removed from the site (#38); MetabolicHQ's
-  sales demo pages live on metabolichq.app (see [metabolichq.app site](../metabolichq/marketing-site.md#sales-demo-pages)). What it should say is to be decided once the coach marketplace
-  exists (rebuild to-do). MetabolicHQ's MPT page is metabolichq.app/mpt (see
+  sales demo pages live on metabolichq.app (see [metabolichq.app site](../metabolichq/marketing-site.md#sales-demo-pages)). What it should say was to be decided once the coach marketplace
+  exists (rebuild to-do); it exists since Nov 30 as metabolichq.app/coaches (mac-app #570; see
+  [Coach directory](../metabolichq/coach-directory.md)). MetabolicHQ's MPT page is metabolichq.app/mpt (see
   [metabolichq.app site](../metabolichq/marketing-site.md)).
 
 ## Audience and offers

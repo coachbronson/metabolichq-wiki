@@ -24,13 +24,52 @@ Newest at the top. Each entry: date, what changed, pages touched.
   PR #62 (Nov 29) now calls Friday's posts MPT-trial offer posts. Is that the Friday plan (an MPT offer pillar), so
   the wiki can record it?
 
-- **Function count in the system documents** (lint, Nov 30): the code has 169 Cloud Functions
-  (`ops/function-names.json`); the Detailed System Design's newest count is 167 and it still quotes older ones
-  (148, 160, 164) in places, and the SSP says 120. Same drift as #1166 (open, low). Have the next documents pass
-  bring them to one current count?
+- **Function count in the system documents** (lint, Nov 30; updated Dec 1): the code has 191 Cloud Functions
+  (`ops/function-names.json`); the Detailed System Design's newest count is 186 and it still quotes older ones (148,
+  160, 164, 167) in places, and the SSP says 120. Same drift as #1166 (open, low). Have the next documents pass bring
+  them to one current count?
+
+- **coachbronson.com's MPT page now that the coach directory exists** (Dec 1): the site's rebuild to-do left "what
+  the /mpt page says" until the coach marketplace existed. It's live on metabolichq.app/coaches since Nov 30 (#570,
+  MPT featured first). Should coachbronson.com's /mpt page point people there, or stay as it is?
 
 - **Book draft fixes** (v5): duplicate Sport Specific chapters, three different fat targets, and other edits listed
   on [the book page](wiki/business/new-essentials-book.md). Which fat target is the one he wants?
+
+## 2026-12-01 — Nightly update
+
+Covered mac-app from `29ab20d` to `d3ae520` (70 commits; 69 new change-log entries of Nov 30 – Dec 1, read with
+`tools/changelog.mjs`, plus one entry amended; version 8.128.0 on main, was 8.110.0), the 26 issues closed since Nov
+30 (each "How this was resolved" read; #167, #355 and #267 folded into #1564), the 24 opened (9 still open), label
+changes on open backlog issues (6 roadmap items left by closing), and mac-app CLAUDE.md (sessions never write to the
+wiki, #1528). **coachbronson-site's commits skipped** (not in this job yet, #983). Filed the four inbox lines (Nov
+30; all also in the change log) and rewrote inbox.md's header: only Bronson adds lines now. The system documents'
+"Last reviewed" dates and the newest diagrams were read from Drive.
+
+- New pages: **leads-and-discovery-calls** (#643), **coach-directory** (#570, #1573, #1575), **progress-photos**
+  (#602), **webhooks-and-api** (#174), **client-history-import** (#634, #1564), each with its line in index.
+- spaces-and-roles: the main coach handover (#699), Group Coach (#1502). coach-portal: Leads, Coach directory,
+  Webhooks and API, Imports, the Groups page, name pickers, the Biometrics, Photos and Import history tabs, Calculator
+  leads, roadmap closed items, two-column Space settings, "paused by MetabolicHQ". biometrics-and-signals: tape measure
+  body fat on the Navy BCA, neck and hips gone, Male or Female only, device wording (#1537, #1523).
+  research-and-privacy: photos, the Dec 1 Privacy Policy lines, signed exports. marketing-site: /coaches,
+  /integrations, /developers, lead pages, device wording. ai-assistants: tools version 7 imports, the Integrations
+  page. partner-program: agreement 2026-11-30.1 with clause 8.10, emails say MetabolicHQ. platform-and-brands,
+  mpt-coach, coaching-calls: MetabolicHQ instead of MPT's name in shared text (#1560, #1517), discovery calls.
+  messaging-and-community: pickers, the list fix (#1261). wearables: no device can connect yet. security: new public
+  endpoints, photo access, signed exports, releaseSignal removed. methq-monitor: Releases every 5 seconds, picker
+  fixes.
+- architecture: 191 functions, new scheduled jobs, new data, `EXPORT_SIGNING_KEY`, 73 workflows, `releaseCheck`
+  instead of the release signal workflow (#1521), Claude job emails only when "Needs you: yes" (#1530). versions:
+  8.128.0 and the Nov 30 – Dec 1 timeline, how Releases updates now. engineering-rules: sessions never write to the
+  wiki (#1528), job report emails (#1530). system-documentation: dates (every document 2026-12-01 except the Change
+  plan, 2026-11-30), newest diagrams "(2026-12-01, API on metabolichq.app)" and "(2026-12-01, MCP import review)".
+  roadmap-and-backlog: snapshot 2026-12-01 (88 open, 4 on the roadmap, 25 need a decision). business/coachbronson-site:
+  the marketplace now exists.
+- Lint: no broken links (the only hit is the rulebook's example link) and no pages missing from the index; stale lines
+  fixed (planned progress photos, directory, integrations and import; "Zapier is coming"; managers; the release signal
+  workflow; agreement version). Open questions: function count updated (191 in code, 186 in the DSD); new question on
+  coachbronson.com's MPT page now that the directory exists.
 
 ## 2026-11-30 — Nightly update
 

@@ -1,8 +1,8 @@
 ---
 title: MetabolicHQ, MPT and the brands
 summary: What MetabolicHQ is, how it relates to MPT and Coach Bronson, mission, positioning and branding
-updated: 2026-11-18
-sources: [notes, mac-app README, CHANGELOG, "#618", "#703", "#705", "#706", "#707", Google Drive]
+updated: 2026-12-01
+sources: ["#1560", "#1517", "PR #1606", notes, mac-app README, CHANGELOG, "#618", "#703", "#705", "#706", "#707", Google Drive]
 ---
 
 # MetabolicHQ, MPT and the brands
@@ -53,6 +53,11 @@ coach's, so he sees what they see. Platform-level functions sit under **Platform
   app header under a partner's brand, the installed app's description ("<business> on MetabolicHQ"), partner invites,
   the brand preview and the sales demo pages say so; MPT's own space is unchanged (#703, #705–#707, CHANGELOG
   2026-11-17). (Previously they said "on Metabolic Performance Training".)
+- **Shared text says MetabolicHQ, not MPT's name** (#1560, Nov 30 – Dec 1): partner coach emails and PDFs, MPT Coach's
+  and the call-notes AI prompts, Google Calendar call entries (the call's own space, #1517), the paused-space portal
+  screen, the app's title before a space loads, the fallback for a brand with no business name, and a signed waiver's
+  header ("{business} · MetabolicHQ"). MPT's own space keeps its look and name. The last part, two-step authenticator
+  entries named MetabolicHQ, is PR #1606, on hold for its full end-to-end run (#1560).
 
 ## Related
 

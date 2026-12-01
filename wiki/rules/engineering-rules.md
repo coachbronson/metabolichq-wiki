@@ -1,8 +1,8 @@
 ---
 title: Engineering and working rules
 summary: How Claude works on the app and site repos — plan first, branches, blast radius, testing, merging, issues, priorities
-updated: 2026-11-30
-sources: ["#1472", "#1222", "#1372", "#1366", "#1341", "#1415", "#1240", "#1276", "#1252", "#1280", "#877", "#1163", "#1197", "#1241", "#1108", "#1128", "#1133", "#1141", "#1154", "#1157", "#805", "#1197", "mac-app #1126", "mac-app #681", "mac-app #979", "mac-app #983", "mac-app #909", "mac-app #913", "mac-app #919", "mac-app #922", "mac-app #924", "mac-app #932", "mac-app #939", "mac-app #945", "mac-app #946", "mac-app #927", "mac-app #928", notes, mac-app CLAUDE.md, coachbronson-site CLAUDE.md, "mac-app #883", "mac-app #702", "mac-app #704", "mac-app #709", "mac-app #715", "mac-app #617", "coachbronson-site #26", "mac-app #657", "mac-app #660", "mac-app #664", "mac-app #550", "mac-app #671", "mac-app #677", #757, #782, #785, #786, #807, #816, #638, #868, #831, #833, #837, #839, #842, #850, #852, #873, "mac-app #881", #876, #893, #894, #896, #897, #899, #904]
+updated: 2026-12-01
+sources: ["#1528", "#1530", "#1472", "#1222", "#1372", "#1366", "#1341", "#1415", "#1240", "#1276", "#1252", "#1280", "#877", "#1163", "#1197", "#1241", "#1108", "#1128", "#1133", "#1141", "#1154", "#1157", "#805", "#1197", "mac-app #1126", "mac-app #681", "mac-app #979", "mac-app #983", "mac-app #909", "mac-app #913", "mac-app #919", "mac-app #922", "mac-app #924", "mac-app #932", "mac-app #939", "mac-app #945", "mac-app #946", "mac-app #927", "mac-app #928", notes, mac-app CLAUDE.md, coachbronson-site CLAUDE.md, "mac-app #883", "mac-app #702", "mac-app #704", "mac-app #709", "mac-app #715", "mac-app #617", "coachbronson-site #26", "mac-app #657", "mac-app #660", "mac-app #664", "mac-app #550", "mac-app #671", "mac-app #677", #757, #782, #785, #786, #807, #816, #638, #868, #831, #833, #837, #839, #842, #850, #852, #873, "mac-app #881", #876, #893, #894, #896, #897, #899, #904]
 ---
 
 # Engineering and working rules
@@ -14,8 +14,11 @@ The repos' own `CLAUDE.md` files are authoritative; this page summarizes them pl
 - **Tell him the plan first and wait for his go-ahead** before building or changing things.
 - **Every session starts by adding mac-app, metabolichq-wiki and coachbronson-site** (his rule, Nov 27; #1141
   comments).
-- **Read this wiki's `index.md` first** in every session; both repos' CLAUDE.md say so, and say not to edit the wiki
-  from app or site work (the nightly update picks changes up) (mac-app #617, coachbronson-site #26).
+- **Read this wiki's `index.md` first** in every session; both repos' CLAUDE.md say so (mac-app #617,
+  coachbronson-site #26). **Sessions never write to the wiki** (no edits, no `inbox.md` lines, no pushes; his call,
+  Nov 30): what it should learn goes in the PR's change log entry and the issue's "How this was resolved" note,
+  including "System documents updated: … (Last reviewed YYYY-MM-DD)", and the nightly wiki update files it (#1528,
+  PR #1529). `inbox.md` is only for his own lines.
 - **Check the live code on GitHub (mac-app) first** before mockups or app work; project copies may be stale.
 - **Project the blast radius** of any change before making it — he doesn't want a fix that breaks something else.
 
@@ -195,7 +198,9 @@ after GitHub ran them 6–9 hours late, #927; mac-app CLAUDE.md, #928, #932). Se
 
 Since Nov 24 the same goes for **Claude's work**: every recurring Claude job and one-time reminder runs from
 MetabolicHQ's Google Cloud scheduler (the "Claude job" workflow and `functions/reminders.json`), not Claude scheduled
-tasks (his rule, #983). mac-app's jobs leave coachbronson-site out; the site has its own scheduler (#983).
+tasks (his rule, #983). mac-app's jobs leave coachbronson-site out; the site has its own scheduler (#983). A job's
+report starts with the Eastern time, then "Needs you: yes" or "Needs you: no"; only yes, a failed run or a report
+without the line is emailed (his call, Nov 30, after about 32 reports in 29 hours; #1530).
 
 ## Nightly review (CodeRabbit + Claude)
 

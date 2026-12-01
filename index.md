@@ -1,8 +1,8 @@
 # Index
 
 Start here. One line per page; read the ones that bear on the task. Rules for maintaining the wiki: `CLAUDE.md`.
-The wiki is a starting point: memory, conversation and sources still count. Anything found outside it goes in
-[`inbox.md`](inbox.md) for the nightly update to file.
+The wiki is a starting point: memory, conversation and sources still count. Sessions never write here: what the wiki should learn goes in
+mac-app's change log, which the nightly update reads; [`inbox.md`](inbox.md) is only for Bronson's own lines.
 
 ## MetabolicHQ (the platform and app)
 
@@ -19,13 +19,18 @@ The wiki is a starting point: memory, conversation and sources still count. Anyt
 - [My Daily Focus](wiki/metabolichq/my-daily-focus.md) — the client's daily page of goals, habits and the check-in; his limits; the coach's Goals & habits tab and habit report; habit-streak achievements
 - [Wearables](wiki/metabolichq/wearables.md) — sync status; Open Wearables vs managed service; Oura and Samsung decisions
 - [AI assistants](wiki/metabolichq/ai-assistants.md) — coaches connect Claude/ChatGPT to MetabolicHQ (MCP server): who can, reads, confirmed and held actions, approvals, logs, limits, clause 8.9, the portal's Integrations page
+- [Webhooks and API](wiki/metabolichq/webhooks-and-api.md) — coaches connect Zapier, Make, HubSpot, GoHighLevel: events, keys, limits, clause 8.10, metabolichq.app/developers; health data never leaves
+- [Importing client history](wiki/metabolichq/client-history-import.md) — a returning client's signed export (client's Allow, 2-year receipts) and imports from other apps through AI assistants (review, swap or keep, undo)
 - [MPT Coach](wiki/metabolichq/mpt-coach.md) — the AI coach: access, safety, privacy, limits, model, sources
 - [Coaching calls](wiki/metabolichq/coaching-calls.md) — in-app video, recording/transcripts, AI notes, group calls (recorded with consent, coaches-only notes), scheduling and calendar sync
+- [Leads and discovery calls](wiki/metabolichq/leads-and-discovery-calls.md) — the portal's Leads page, discovery calls with guests, the public booking link and Get in touch page
 - [Messaging and community](wiki/metabolichq/messaging-and-community.md) — DMs and voice notes, multi-coach chats, community and its badges, @ and / linking, push, Deals
+- [Progress photos](wiki/metabolichq/progress-photos.md) — photo sets in the app, only the client and their own assigned coach, compare, comments, reminders
 - [Resources and files](wiki/metabolichq/resources-and-files.md) — resource libraries, worksheets, timed release (incl. drip for existing clients), private shared files
 - [Coach portal](wiki/metabolichq/coach-portal.md) — menus (Today · Coaching · Your business), Help, Security page, Your brand, Groups, Space settings (achievements, checklist), client page and SOAP notes, custom reports, Integrations, Leads, Backlog roadmap, demo data, Costs, Performance, Releases, Social
 - [MetHQ Monitor](wiki/metabolichq/methq-monitor.md) — phone ops view: dashboards, Security, Quality (incl. Claude jobs and reminders), Service status, Releases, "Fix this" Claude menus
 - [Security](wiki/metabolichq/security.md) — security events and sign-in alerts, Security page, code scanning and reviewed exceptions, Turnstile (App Check and lockout deferred), enforced CSP, Google Cloud accounts (no Editor, the account list), open work
+- [Coach directory](wiki/metabolichq/coach-directory.md) — the free public directory at metabolichq.app/coaches: listings on Your brand, MPT featured, the owner's review page
 - [Client add-ons](wiki/metabolichq/client-add-ons.md) — client add-on rules and ideas; planned coach add-ons (marketplace, GLP-1 companion)
 - [Research and privacy](wiki/metabolichq/research-and-privacy.md) — citizen-science opt-in, privacy, data ownership
 - [HIPAA](wiki/metabolichq/hipaa.md) — health-practice integration prospect; HIPAA-ready MetabolicHQ, its plan, cost research and BAA vendors

@@ -1,8 +1,8 @@
 ---
 title: Research opt-in, privacy and data ownership
 summary: Citizen-science research opt-in, privacy policy versioning, data export and ownership, retention rules
-updated: 2026-11-30
-sources: ["#256", "#1306", "#356", "#334", "#1243", "#1238", "#1244", "#925", "#929", notes, public/js/config.js, "#319", #754, #790, #791, "#816", "#817", "#818", "#869", "#865"]
+updated: 2026-12-01
+sources: ["#602", "#634", "#174", "#1564", "PR #1599", "PR #1604", CHANGELOG 2026-11-30, CHANGELOG 2026-12-01, "#256", "#1306", "#356", "#334", "#1243", "#1238", "#1244", "#925", "#929", notes, public/js/config.js, "#319", #754, #790, #791, "#816", "#817", "#818", "#869", "#865"]
 ---
 
 # Research opt-in, privacy and data ownership
@@ -52,14 +52,24 @@ sources: ["#256", "#1306", "#356", "#334", "#1243", "#1238", "#1244", "#925", "#
   Cards saved before are filtered when read (no migration).
 - **Recipes and favorite foods** are the client's own: left out of the coach's data export and never shown to an AI
   assistant (#356). Voice notes (messages and check-ins) are deleted after 72 hours (#334).
+- **Progress photos** (#602): only the client and their own assigned coach; never in research, exports or AI. The
+  research choice's "never shared" list names them; nobody was asked to agree again (his call, Nov 30). See
+  [Progress photos](progress-photos.md).
+- **Privacy Policy, Dec 1** (wording only, `PRIVACY_VERSION` unchanged, no re-agree): coaches can connect their own
+  tools (a CRM or Zapier), which get a client's name, email and when things happen, never health readings, check-in
+  answers or notes (#174, PR #1599); and the 2-year **export receipts** (space, date, a code for the file and a keyed
+  hash of the email) kept so a returning client's history can be brought back, only if they tap Allow (#634, PR
+  #1604). See [Webhooks and API](webhooks-and-api.md) and [Importing client history](client-history-import.md).
 - Saving a research choice in Settings › Privacy & documents no longer adds a stray PAR-Q row (#1243).
 - **Trust page** at metabolichq.app/trust: privacy in brief, AI use, service providers, retention, export, backups
   (#319, #865; see [metabolichq.app site](marketing-site.md#trust-page-metabolichqapptrust-319-done-nov-20)).
 
 ## Data ownership
 
-Coaches own their program and client data; export of client data and/or programming is always available. No import
-tool for now (migration toolkits are a backlog idea, #167).
+Coaches own their program and client data; export of client data and/or programming is always available. Each
+client's file in the export is signed since Nov 30, so a returning client's history can be imported once, with their
+Allow (#634). History from other apps comes in through a coach's AI assistant, held for the coach's review (#1564;
+#167 folded into it). See [Importing client history](client-history-import.md). (Previously no import tool.)
 
 ## Related
 

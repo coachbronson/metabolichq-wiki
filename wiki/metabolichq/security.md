@@ -1,8 +1,8 @@
 ---
 title: Security
 summary: Security events and sign-in alerts (alert-only), Security page, scanning, App Check/Turnstile, enforced Content-Security-Policy, staging account, open work
-updated: 2026-11-30
-sources: ["#1229", "#256", "#1491", "#861", "#1171", "#1173", "#1174", "#1095", "#491", "#1125", "#1111", "#1113", "#1110", "#1033", "#1046", "#1059", "#1073", "#1000", "#1020", "#989", "#952", "#964", "#966", "#940", "#941", "#942", "#928", notes, "#512", "#514", "#515", "#548", "#619", "#624", "#626", "#638", "#550", "#558", "#595", "#322", "#613", "#676", "#678", "#671", "#684", "#690–#693", "#697", "#702", "#704", "#708", "#716", "#717", "#720", "#729", "#730", "#736", "#737", "#740", "#741", CHANGELOG, docs/security, #756, #759, #760, #761, #768, #783, #816, "#817–#830", #853, #854, #855, #866, #867, #870]
+updated: 2026-12-01
+sources: ["#1521", "#570", "#643", "#602", "#174", "#634", "#1575", "#1229", "#256", "#1491", "#861", "#1171", "#1173", "#1174", "#1095", "#491", "#1125", "#1111", "#1113", "#1110", "#1033", "#1046", "#1059", "#1073", "#1000", "#1020", "#989", "#952", "#964", "#966", "#940", "#941", "#942", "#928", notes, "#512", "#514", "#515", "#548", "#619", "#624", "#626", "#638", "#550", "#558", "#595", "#322", "#613", "#676", "#678", "#671", "#684", "#690–#693", "#697", "#702", "#704", "#708", "#716", "#717", "#720", "#729", "#730", "#736", "#737", "#740", "#741", CHANGELOG, docs/security, #756, #759, #760, #761, #768, #783, #816, "#817–#830", #853, #854, #855, #866, #867, #870]
 ---
 
 # Security
@@ -117,10 +117,18 @@ Alert links open the page on a computer and the Monitor tab on a phone (#515, CH
   `spaces/{sid}/resEnroll` (#491) and the group-call recording agreements (#1095). The audit's role-by-role test
   (`test/auditroles.test.mjs`, 13 cases incl. MPT) checks the SSP's roles table and this wiki's
   [Spaces and roles](spaces-and-roles.md) against `firestore.rules`; all pass (#805, PRs #1171, #1189).
-- `releaseSignal` takes status changes only with a GitHub OIDC token from this repository's release-signal workflow
-  on main (no stored secret; #1000). MetabolicHQ social media's `socialJob` takes only the Claude job workflow's
-  OIDC token the same way, so no `SOCIAL_JOB_KEY` exists; `socialJob` and `socialCallback` are reviewed public
+- The public `releaseSignal` endpoint and its workflow were removed on Nov 30 (#1521, PR #1561; previously it took
+  status changes only with the release-signal workflow's GitHub OIDC token, #1000). MetabolicHQ social media's
+  `socialJob` takes only the Claude job workflow's OIDC token, so no `SOCIAL_JOB_KEY` exists; `socialJob` and `socialCallback` are reviewed public
   endpoints (CHANGELOG 2026-11-26).
+- **New public endpoints, Nov 30 – Dec 1** (each reviewed in `scripts/security/allow.json`): `coachesPage` and
+  `coachesPhoto` (the coach directory; no report form since #1575), `leadForms` and `callGuest` (origin check, spam
+  trap, captcha, 5 an hour per address; #643), `progressPhotoUpload` and `progressPhotoGet` (single-use tickets only;
+  #602), and `api` (a space's `mhq_sk_` key, stored only as a fingerprint; #174).
+- **Progress photos** are seen only by the client and their own assigned coach, not head coaches or the owner (#602);
+  photo data is stripped on the phone and again on the server. **Webhooks** refuse private and internal addresses and
+  sign every delivery; no health data leaves (#174). **Client exports are signed** with `EXPORT_SIGNING_KEY`, readable
+  only by the functions' runtime account; an import needs the client's Allow and logs a security event (#634).
 - Team-coach invites are created in one step, so two spaces can't take over the same email's invite; withdrawing
   checks ownership in the same step (#825).
 

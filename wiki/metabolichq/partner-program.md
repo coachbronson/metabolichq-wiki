@@ -1,8 +1,8 @@
 ---
 title: Partner coach program
 summary: Partner tiers and pricing, Premium (MPT Programming) add-on, agreement terms, onboarding, coach payments and packages
-updated: 2026-11-30
-sources: [notes, "#1498", CHANGELOG 2026-11-29, site/index.html, CHANGELOG, "#173", "#517", "#570", "#312", "#313", "#618", "#628", "#633", "#694", "#698", "#706", "#742", "#743", "#746", "#256", public/js/agreement-text.js, public/js/spaces.js, #751, #752, #792–#800, #816, #822, #823, #824, #828, #862]
+updated: 2026-12-01
+sources: ["#174", "#570", "#1560", "PR #1565", "PR #1577", notes, "#1498", CHANGELOG 2026-11-29, site/index.html, CHANGELOG, "#173", "#517", "#570", "#312", "#313", "#618", "#628", "#633", "#694", "#698", "#706", "#742", "#743", "#746", "#256", public/js/agreement-text.js, public/js/spaces.js, #751, #752, #792–#800, #816, #822, #823, #824, #828, #862]
 ---
 
 # Partner coach program
@@ -73,11 +73,16 @@ from his network first, then Instagram/Facebook, a Facebook group later, then ad
 - Only the main coach opens support tickets to MetabolicHQ; free-tier tickets are tagged free tier; replies in the
   portal and by email.
 - Partner agreement must cover the research opt-in, the "Provided by MetabolicHQ" badge and client add-ons (no
-  revenue share). Section 7.5 names the badge (v8.66.3, #618). Agreement version is now **2026-11-29.1**, which adds
+  revenue share). Section 7.5 names the badge (v8.66.3, #618). Agreement version is now **2026-11-30.1**, which adds
+  clause **8.10 "Your integrations"**, agreed once by the main coach or a head coach the first time they make an API
+  key or webhook; nobody re-signs (#174, PR #1577). (Previously 2026-11-29.1, which added
   clause **8.9 "Your AI assistant"**; existing coaches don't re-sign (his call, "add a line, no re-agree"), and a head
   coach agrees to 8.9 when turning AI assistants on. The Google Doc copy in Drive › Documentation matches it (#256
-  part 10, CHANGELOG 2026-11-29; see [AI assistants](ai-assistants.md)). (Previously 2026-11-15.1; coaches who signed
+  part 10, CHANGELOG 2026-11-29; see [AI assistants](ai-assistants.md)). (Before that 2026-11-15.1; coaches who signed
   earlier keep the version they signed.)
+- Platform emails to partner coaches (invite, signed agreement, go-live, billing) sign off "Coach Bronson ·
+  MetabolicHQ", and generated PDFs name MetabolicHQ as Producer; the agreement's legal text still names Metabolic
+  Performance Training and BD Solutions LLC as parties (his to change) (#1560, PR #1565).
 - Planned: a coach add-on clause (month-to-month, cancel anytime, MetabolicHQ owns the modules, coach responsible for
   their own scope with health modules) for the coach add-on marketplace (#633).
 
@@ -103,13 +108,14 @@ from his network first, then Instagram/Facebook, a Facebook group later, then ad
 ## Ideas parked or later
 
 - Custom development tier: his team customizes MetabolicHQ for one business; priced per project.
-- Free coach marketplace / directory (#570); coach sales pages + custom domains (#523).
+- Coach sales pages + custom domains (#523). (The free coach directory, #570, was built Nov 30; see
+  [Coach directory](coach-directory.md).)
 - MetabolicHQ affiliate program (#312) and coach-run affiliates (#313): low priority, needs decision.
 - The MCP server is built and live (#256 closed Nov 29; see [AI assistants](ai-assistants.md)). Its companion **MCP skill toolkit** (#742, medium, needs decision): ready-made
   skills (Agent Skills format, plus a plain-prompt version) so a coach's own AI assistant uses the data the right way:
   basics and house rules, building workouts in MetabolicHQ's entry format, client and cohort dashboards, nutrition
-  analysis, check-in reviews and exports, versioned with the server's tools, is still open. The portal's Integrations page says "Zapier and more are coming"
-  (#1498); CRM/automation integrations (#174).
+  analysis, check-in reviews and exports, versioned with the server's tools, is still open. CRM and automation integrations are built: webhooks and the API (#174, closed Dec 1; see
+  [Webhooks and API](webhooks-and-api.md)).
 - Prospects mentioned: a pitch to Dr. Robert Kiltz (Kiltz Health; demo page metabolichq.app/demos/kiltz/, #694); Dr.
   Philip Ovadia (I Fix Hearts; telehealth clinic Ovadia Heart Health, whose NPs and health coaches coach clinic
   members, I Fix Hearts wellness clients and employer wellness groups), sales call the week of Nov 16, demo page

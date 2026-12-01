@@ -1,8 +1,8 @@
 ---
 title: Coach portal
 summary: The desktop management portal — menus, Platform vs space areas, client management, Backlog/roadmap, Costs, Performance
-updated: 2026-11-30
-sources: ["#1498", "#256", "#1465", "#1297", "#857", "#358", "#532", "#533", "#332", "#863", "#864", "#1238", "#1244", "#1250", CHANGELOG 2026-11-29, "#1130", "#1137", "#1174", "#1177", "#1128", "#157", "#1081", "#1084", "#1086", "#1096", "#1097", "#1098", "#1102", "#1103", "#1107", "#1110", "#1112", "#1115", "#1120", "#410", "#575", "#648", "#710", "#1019", "#1022", "#1033", "#1035", "#1036", "#1065", "#1066", "#1068", "#1069", "#1073", "#1076", "#978", "#988", "#980", "#955", "#959", "#961", "#920", notes, CHANGELOG v2.0, CHANGELOG 2026-11-15, CHANGELOG 2026-11-17, admin/portal.js, "#515", "#623", "#645", "#648", "#652", "#653", "#675", "#683", "#686", "#850", "#851", "#874", "#875", "#878", "#882", "#895", "#898", "#900–#903", "#818", "#697", "#700", "#701", "#710", "#711", #755, #789]
+updated: 2026-12-01
+sources: ["#643", "#570", "#174", "#602", "#634", "#1564", "#1502", "#1537", "#1569", "#1579", "#1560", "#1532", CHANGELOG 2026-11-30, CHANGELOG 2026-12-01, "#1498", "#256", "#1465", "#1297", "#857", "#358", "#532", "#533", "#332", "#863", "#864", "#1238", "#1244", "#1250", CHANGELOG 2026-11-29, "#1130", "#1137", "#1174", "#1177", "#1128", "#157", "#1081", "#1084", "#1086", "#1096", "#1097", "#1098", "#1102", "#1103", "#1107", "#1110", "#1112", "#1115", "#1120", "#410", "#575", "#648", "#710", "#1019", "#1022", "#1033", "#1035", "#1036", "#1065", "#1066", "#1068", "#1069", "#1073", "#1076", "#978", "#988", "#980", "#955", "#959", "#961", "#920", notes, CHANGELOG v2.0, CHANGELOG 2026-11-15, CHANGELOG 2026-11-17, admin/portal.js, "#515", "#623", "#645", "#648", "#652", "#653", "#675", "#683", "#686", "#850", "#851", "#874", "#875", "#878", "#882", "#895", "#898", "#900–#903", "#818", "#697", "#700", "#701", "#710", "#711", #755, #789]
 ---
 
 # Coach portal (v2.0) — admin.metabolichq.app
@@ -21,9 +21,24 @@ sources: ["#1498", "#256", "#1465", "#1297", "#857", "#358", "#532", "#533", "#3
   #1297). Pages that belong together are tabs on one menu item: Programs (Programs, Program calendar, One-on-one
   workouts), Library (Exercise videos, Workout library), Space settings (Space settings, Coaches, Your data) and Help
   & support (Help, Get help, Feedback).
-- **Integrations** (Your business; was "AI assistants" until Nov 30, #1498): coaches' AI assistants, then Google
-  Calendar, wearables and Stripe; see [AI assistants](ai-assistants.md). Things an assistant drafts wait under
+- **Integrations** (Your business; was "AI assistants" until Nov 30, #1498): coaches' AI assistants, then **Webhooks
+  and API** (#174, see [Webhooks and API](webhooks-and-api.md)), then Other connections: Google Calendar, a Wearables
+  card that says device connections are coming and names no device (his call, Nov 30; #1498, PR #1520), and Stripe;
+  see [AI assistants](ai-assistants.md). Imports of clients' history from other apps get their own review page and an
+  **Imports** list here (#1564; see [Importing client history](client-history-import.md)). Things an assistant drafts wait under
   "Waiting for your approval" and show on Coach Home's Needs your attention (#256).
+- **Leads** (Your business, every plan, since Nov 30): people who aren't clients yet, discovery calls, the booking link
+  and Get in touch page (#643; see [Leads and discovery calls](leads-and-discovery-calls.md)).
+- **Your brand → Coach directory**: the coach's public listing; the owner's **Platform → Coach directory** reviews
+  them (#570; see [Coach directory](coach-directory.md)). Your brand also has **Taking over as main coach** for a
+  coach in a handover (#699).
+- **Name pickers:** choosing a client's coaches, New message's To, a conversation's Add a coach, Programs' One client
+  and Program for, and a package's Assign a coach are type-to-complete pickers since Nov 30 (`public/js/namepicker.js`;
+  #1502). The Clients page's Coach filter stays a dropdown by choice.
+- **Space settings** cards sit in two columns on a computer (#1569, PR #1572).
+- A paused or archived partner space's portal screen says "paused by MetabolicHQ" (was "by Metabolic Performance
+  Training"; #1560, PR #1593).
+- Pages that open from a saved copy redraw only after the page's first drawing is done (#1532, PR #1545).
 - **Inbox → Add to backlog** uses dropdowns (Priority, Type, Area, Flag) (#1465).
 - **Platform** (Bronson only): add-ons configuration, Costs, performance, backlog, and other
   platform services.
@@ -93,10 +108,13 @@ sources: ["#1498", "#256", "#1465", "#1297", "#857", "#358", "#532", "#533", "#3
 ## Client groups
 
 **Coaching → Groups** (`admin/portal-groups.js`; rules in [Spaces and roles](spaces-and-roles.md#client-groups-410)):
-- Head coaches make, rename and delete groups and pick each group's coaches and managers; managers add and remove
-  clients (#1035).
-- **My groups** at the top lists the groups a coach coaches or manages, with their role, the client count, and links
-  to Clients and Inbox filtered to that group (v8.77.0, #1076).
+- Head coaches make, rename and delete groups and pick each group's coaches and **Group Coaches** (called managers
+  before Nov 30); Group Coaches add and remove clients (#1035, #1502).
+- **Laid out for a computer since Nov 30** (#1502, PR #1533): the list of groups on the left (chips **All groups** and
+  **Mine**), the open group's settings on the right in sections (Rename, Message the group, Inbox for this group,
+  Clients, Coaches with each one's Group Coach switch, Community feed, which asks for its name before it turns on,
+  Program, Delete group). **My groups** and **See in Clients** are gone (previously My groups listed the groups a coach
+  coaches or manages, v8.77.0, #1076).
 - **Clients** has a Group filter and tick boxes with **Add to group** / **Remove from group**; the Coach column shows
   group coaches as "(via group)"; Clients → Coach still edits only assigned coaches (#1035, #1073).
 - **A client's page** shows their groups with **Change**, and "Coached through: <group> (coaches)" (#1035, #1076).
@@ -147,6 +165,12 @@ sources: ["#1498", "#256", "#1465", "#1297", "#857", "#358", "#532", "#533", "#3
   space's coaches) and CSV. Each coach sees only their own clients. Not in v1: scheduled emails, sharing with clients.
 - Cohort reports open from the hourly saved copy again (a key mismatch since Nov 26; fixed in PR #1128, #410
   follow-up).
+- **Biometrics tab** tells tape measure readings from scale ones (a Measured by column; tape days as round dots); SOAP
+  notes' Fill in current data adds fat mass, waist and waist-to-height (#1537, PR #1549; see
+  [Biometrics and signals](biometrics-and-signals.md)).
+- **Photos tab** (only the client's own coaches) and **Import history** tab (only when an unused signed export matches
+  the client's email): see [Progress photos](progress-photos.md) and
+  [Importing client history](client-history-import.md) (#602, #634).
 - Turn calories on/off per client; set macro targets.
 - Inbox: app suggestions from every space come to Bronson only, with **Approve** (→ new backlog issue) or **Decline**
   (internal reason, archived).
@@ -157,7 +181,8 @@ sources: ["#1498", "#256", "#1465", "#1297", "#857", "#358", "#532", "#533", "#3
 - Interactive roadmap, all drag and drop: month timeline (previous month + next 6), each month in 4 weeks; due date set
   by position; lanes **Features, Operations & Maintenance, Bugs & Fixes, Research & Development**; tiles show full
   titles; tray sortable by date, filter by user-submitted. It opens on today, with the today line about a quarter of
-  the way across; the **Today** button (was "This month") jumps back (#1098). Roadmap tag lives in metadata only.
+  the way across; the **Today** button (was "This month") jumps back (#1098). A closed issue comes off the timeline as
+  soon as the Backlog refreshes (his call, Nov 30; previously it stayed greyed with a ✓; #1579, PR #1580). Roadmap tag lives in metadata only.
 - Dependencies many-to-many; he wants linking to work like Microsoft Project Gantt charts (current version felt
   unintuitive). Change priority from the dashboard.
 - Every card shows its type badge (**Feature**, **O&M**, **Bug**, **R&D**, plus **Security** and/or **Enhancement**
@@ -177,7 +202,8 @@ Finances and Your brand stay the coach's own. **remove** takes it all away (#647
 
 - **Costs** (Platform): real cost sources in three stages — actuals and trends, Google Cloud billing export, then
   projections and budget alerts. Later: cost by space and per user (#467).
-- **Leads** (Platform, owner only, #1238, PR #1279): stack cost calculator sign-ups, the unsubscribed list, weekly
+- **Calculator leads** (Platform, owner only; called Leads until Nov 30, renamed so it isn't confused with coaches'
+  Leads, #643; #1238, PR #1279): stack cost calculator sign-ups, the unsubscribed list, weekly
   and 30-day counts, and Delete (optionally "Never email this address again"). See
   [metabolichq.app site](marketing-site.md).
 - **Email from MetabolicHQ**: coaches can turn off MetabolicHQ's newsletter and announcements (#1244; see

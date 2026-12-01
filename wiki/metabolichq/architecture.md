@@ -1,8 +1,8 @@
 ---
 title: Architecture and infrastructure
 summary: Repos, Firebase/Google Cloud projects, domains, data model, email, services, backups and deploys
-updated: 2026-11-30
-sources: ["#256", "#1491", "#1238", "#1244", "#1472", "#1229", "#1427", "#1293", "#1197", ops/function-names.json, "#1137", "#1143", "#1157", "#1159", "#1125", "#1132", "#1174", "#805", "#983", "#1082", "#1093", "#1101", "#1104", "#1105", "#1109", "#1114", "#1116", "#1117", CHANGELOG 2026-11-26, "#410", "#575", "#603", "#681", "#1022", "#1024", "#996", "#999", "#1000", "#1026", "#1040", "#1042", "#1051", "#1059", "#1064", "#1072", "#960", "#967", "#971", "#975", "#983", "#984", "#986", "#989", "#992", ops/function-endpoints.json, functions/reminders.json, "#950", "#952", "#953", "#955", "#956", "#958", "#962", "#965", "#967", "#915", "#921", "#926", "#928", "#930–#938", "#939", "#943", "#946", "#321", mac-app README, mac-app CLAUDE.md, coachbronson-site CLAUDE.md, CHANGELOG, notes, "#611", "#626", "#514", "coachbronson-site #27", "#567", "#667", "#668", "#672", "#676", "#684", "#695", "#696", "#620", "#724–#739", mac-app .firebaserc, #758, #762–#779, #780, #791, #794, #795, #809, "#815–#849", #829, #831, #833, #874, #878, #882, #893, #895, #898, #900–#903, functions/mail.js, .github/workflows/backup.yml, "#638"]
+updated: 2026-12-01
+sources: ["#570", "#602", "#634", "#643", "#699", "#174", "#1521", "#1530", "#1564", ops/function-names.json, CHANGELOG 2026-11-30, CHANGELOG 2026-12-01, "#256", "#1491", "#1238", "#1244", "#1472", "#1229", "#1427", "#1293", "#1197", ops/function-names.json, "#1137", "#1143", "#1157", "#1159", "#1125", "#1132", "#1174", "#805", "#983", "#1082", "#1093", "#1101", "#1104", "#1105", "#1109", "#1114", "#1116", "#1117", CHANGELOG 2026-11-26, "#410", "#575", "#603", "#681", "#1022", "#1024", "#996", "#999", "#1000", "#1026", "#1040", "#1042", "#1051", "#1059", "#1064", "#1072", "#960", "#967", "#971", "#975", "#983", "#984", "#986", "#989", "#992", ops/function-endpoints.json, functions/reminders.json, "#950", "#952", "#953", "#955", "#956", "#958", "#962", "#965", "#967", "#915", "#921", "#926", "#928", "#930–#938", "#939", "#943", "#946", "#321", mac-app README, mac-app CLAUDE.md, coachbronson-site CLAUDE.md, CHANGELOG, notes, "#611", "#626", "#514", "coachbronson-site #27", "#567", "#667", "#668", "#672", "#676", "#684", "#695", "#696", "#620", "#724–#739", mac-app .firebaserc, #758, #762–#779, #780, #791, #794, #795, #809, "#815–#849", #829, #831, #833, #874, #878, #882, #893, #895, #898, #900–#903, functions/mail.js, .github/workflows/backup.yml, "#638"]
 ---
 
 # Architecture and infrastructure
@@ -79,7 +79,16 @@ Full layout: mac-app `README.md`. Security rules: `firestore.rules`, `storage.ru
 
 ## Server code
 
-- **169 Cloud Functions**: 86 callable, 32 HTTPS, 51 scheduled (`ops/function-names.json`, Nov 30). Added Nov 28–29:
+- **191 Cloud Functions** (`ops/function-names.json`, Dec 1). Added Nov 30 – Dec 1: the coach directory's
+  `coachDirectory`, `coachDirectoryOwner`, `coachDirectoryWork` (hourly at :23) and the public `coachesPage` and
+  `coachesPhoto` (#570); leads' `leads`, and the public `leadForms` and `callGuest` (#643); `mainCoachHandover` (#699);
+  progress photos' `progressPhotos` and the ticket-only public `progressPhotoUpload` and `progressPhotoGet` (#602);
+  history import's `importHistory` and `importCleanup` (daily 4:29 AM) (#634); the AI-assistant import's
+  `importReview`, `importDecide`, `importUndo` (#1564); integrations' `integrations`, the public `api`, and the
+  scheduled `integrationsDeliver` (every minute), `integrationsPickup` (every 5 minutes) and `integrationsCleanup`
+  (3:53 AM) (#174); and `releaseCheck` (every minute, #1521). `releaseSignal` was removed (#1521, PR #1561). The
+  Detailed System Design's newest count is 186 (Drive, read Dec 1). (Previously 169 on Nov 30: 86 callable, 32 HTTPS,
+  51 scheduled.) Added Nov 28–29:
   AI assistants' `mcp` (HTTPS), `mcpAllow`, `mcpDeny`, `mcpApprove`, `mcpReject`, `mcpAskAgain`, `mcpSpaceSwitch`,
   `mcpDisconnect` and the scheduled `mcpCleanup` (#256; see [AI assistants](ai-assistants.md)); the stack cost
   calculator's `stackCostUse`, `stackCostLead`, `stackCostLeads`, `stackCostUnsubscribe`, `stackCostSeries` (#1238);
@@ -169,7 +178,9 @@ Circle is **not** part of the app. Status page: **Better Stack** (free plan, own
   (#1244). `securitySettingsStart` moved to 2:31 AM (was 4:23), before the 2:47 AM scan (#1229). `checkinReminders`
   and `messageWork` also delete voice notes after 72 hours (#334); `releasePromote` also restarts a cancelled staging
   deploy (#1472). Added Nov 26: `socialPublish` and
-  `hqBlogMergeWork` every 10 minutes, `socialStats` 6:21 AM (CHANGELOG 2026-11-26). Added Nov 27: `healthMonthly` 3:23 AM (#1137). The hand-run
+  `hqBlogMergeWork` every 10 minutes, `socialStats` 6:21 AM (CHANGELOG 2026-11-26). Added Nov 27: `healthMonthly` 3:23 AM (#1137). Added Nov 30 – Dec 1: `coachDirectoryWork` hourly at :23 (#570),
+  `importCleanup` 4:29 AM (#634), `integrationsDeliver` every minute, `integrationsPickup` every 5 minutes,
+  `integrationsCleanup` 3:53 AM (#174), `releaseCheck` every minute (#1521). The hand-run
   workflow **Run a scheduled job now** forces any scheduled function through Cloud Scheduler on production or
   staging, since sessions have no Google Cloud access of their own (#1143). #927 and #928 closed Nov 27 (no
   workflow has a `schedule:` line). A start or job that
@@ -192,7 +203,9 @@ Circle is **not** part of the app. Status page: **Better Stack** (free plan, own
   nightly-review, pr-fixer, unused-functions-review, wiki-update (`ops/claude-jobs/`). **#983 closed Nov 26**: no Claude scheduled tasks are left.
   **Google Drive** for Claude jobs: a keyless service account in metabolichq-staging (`claude-drive`, no project roles), shared
   only the cover-photo folder (read) and Documentation (edit); `scripts/drive.mjs` refuses anything outside them and
-  its token goes only to the Claude step (#1082). Each job's report is also printed in its run log (#1082). One-time reminders are `functions/reminders.json` (add one with a PR); `reminderWork` checks every 15
+  its token goes only to the Claude step (#1082). Each job's report is also printed in its run log (#1082). Since Nov 30 a report's second line is "Needs you: yes" or
+  "Needs you: no", and a passed run whose report says no isn't emailed (it stays on the run's page, linked from MetHQ
+  Monitor); failed runs are always emailed (his call, #1530, PR #1531). One-time reminders are `functions/reminders.json` (add one with a PR); `reminderWork` checks every 15
   minutes, emails each due one once, can start a Claude job (started only once, even if the email is retried), and
   records it in `ops/reminders` (#989, #992). On the list: the Dec 2 9:41 AM release watch one-week check (#1005, PR #1152), the Nov 27 9:37 AM Group coaches backfill on production
   (#410, #1072), the Nov 29 key clean-up check (job `key-cleanup`, which
@@ -204,8 +217,10 @@ Circle is **not** part of the app. Status page: **Better Stack** (free plan, own
   action), 7:03 AM workout digest.
 - **Large site files live outside the repo** (#620, Nov 26): the private `site-media` GitHub Release holds the homepage
   demo video (hand-run workflow Site media, #1105); `deploy.yml` downloads and checks each file listed in
-  `ops/site-media.json` before deploying, and stops on a missing or changed one (#1109). **72 workflows** on Nov 30
-  (`.github/workflows/`); new by-hand ones: MCP check and MCP probe (#256), Competitor prices (#1332), Demo in Safari
+  `ops/site-media.json` before deploying, and stops on a missing or changed one (#1109). **73 workflows** on Dec 1
+  (`.github/workflows/`; previously 72 on Nov 30). New Nov 30 – Dec 1, by hand only: **Export signing key**
+  (`export-key.yml`, makes `EXPORT_SIGNING_KEY` without printing it, #634) and **Webhooks and API check**
+  (`integrations-check.yml`, #174); **Release status signal** (`release-signal.yml`) was removed (#1521). Earlier by-hand ones: MCP check and MCP probe (#256), Competitor prices (#1332), Demo in Safari
   (#1280), Two-step sign-in on staging (#877).
 - **AI assistants data** (#256, #1491): server-only `mcpClients`, `mcpCodes`, `mcpTokens`; per space `mcpGrants`
   (with the last 25 calls), `mcpLog`, `mcpPending`, and `spaces/{sid}.aiAssistants`. Hosting rewrites on the admin
@@ -225,9 +240,18 @@ Circle is **not** part of the app. Status page: **Better Stack** (free plan, own
   `socialOAuth`, `socialStats`, `socialDays`, `socialWeeks`, `socialPlans`, `ops/social`; images under `social/` in
   Storage, given to platforms as 2-hour signed links. Four new secrets stored "unset" until their GitHub secrets exist:
   the Instagram app ID and secret and the LinkedIn client ID and secret (CHANGELOG 2026-11-26).
-- **Releases signals:** `release-signal.yml` posts each PR and workflow status change to production's
-  `releaseSignal`, signed in with the run's GitHub OIDC token (no stored secret); the Releases pages reload when
-  `ops/releaseSignal` moves (#1000–#1002, #1070, #1071). See [Versions](versions.md#after-beta-575-done-nov-25).
+- **Releases signals:** the scheduled function `releaseCheck` (production only, every minute; 4 checks a minute,
+  15 seconds apart, while a Releases page is open) reads GitHub with conditional requests using `BACKLOG_GITHUB_TOKEN`
+  and moves `ops/releaseSignal` when something changed (#1521, PRs #1534, #1536, #1561). It replaced the
+  `release-signal.yml` workflow and the public `releaseSignal` endpoint, which ran about 2,500 times a day and helped
+  use up the Actions budget on Nov 30 (#1521, critical, closed Nov 30). See [Versions](versions.md#after-beta-575-done-nov-25).
+- **New data and secrets (Nov 30 – Dec 1)**, all server only: `directoryListings`, `directoryPhotos`,
+  `publicListings`, `directoryReports` (#570); `spaces/{sid}/leads`, `leadSettings`, `bookingLinks`, `leadFormRate`
+  (#643); `handovers/{sid}` (#699); `spaces/{sid}/photoSets/…` and photos under `photos/` in Storage, processed with the
+  `sharp` image library (#602); `exportReceipts`, `spaces/{sid}/importRequests`, Storage `imports/` and the secret
+  **`EXPORT_SIGNING_KEY`** (readable only by the functions' runtime account; #634); `spaces/{sid}/mcpImports` (#1564);
+  API keys, webhooks, their outbox and the integration log (#174). Site Hosting rewrites: `/coaches`, `/contact/**`,
+  `/book/**`, `/call/**` and `/api/v1/**` go to functions (#570, #643, #174).
 - Security jobs: **securityWatch** (every 5 min), **securityLogWatch** (every minute), **geoDbRefresh** (weekly
   country file) (#514; see [Security](security.md)).
 - Daily retry jobs: **coachPayWork** also retries refused coach-site refunds and renewals (#794, #795);

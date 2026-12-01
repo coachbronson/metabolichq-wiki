@@ -1,8 +1,8 @@
 ---
 title: Messaging, community and notifications
 summary: Direct messages, multi-coach chats, photos, community feed, tagging and linking rules, push notifications, Deals
-updated: 2026-11-30
-sources: ["#410", "#1086", "#1110", notes, CHANGELOG, mac-app README, "#420", "#334", "#533", "#1306", "#1464", CHANGELOG 2026-11-28]
+updated: 2026-12-01
+sources: ["#1502", "#1261", "#1585", "#410", "#1086", "#1110", notes, CHANGELOG, mac-app README, "#420", "#334", "#533", "#1306", "#1464", CHANGELOG 2026-11-28]
 ---
 
 # Messaging, community and notifications
@@ -27,7 +27,7 @@ sources: ["#410", "#1086", "#1110", notes, CHANGELOG, mac-app README, "#420", "#
   later). Round 2 ideas (#420): GIFs, media, link previews, scheduled posts, report.
 - **A group's own feed** (v8.82.0, #410 stage C1, PR #1110, Nov 26): head coaches turn on **Own feed** on a group
   with a feed name its clients see (never the group's own name). Community shows **Everyone** and the client's group
-  feeds as a switcher. Only the group's clients, its coaches and managers, and head coaches read and post there; the
+  feeds as a switcher. Only the group's clients, its coaches (Group Coaches among them; #1502), and head coaches read and post there; the
   group's coaches and head coaches moderate. A client who leaves loses access and their posts stay. Group feeds have
   no workout posts, welcomes, topics or @mentions.
 - Reactions other than 👏 now make a notice (they were refused by the rules; fixed in #1110).
@@ -56,6 +56,14 @@ An install popup offers to add the app to the home screen (remembered once insta
 ## Deals
 
 Each space sets up its own Deals (not MPT-only). His affiliate links and discount codes: coachbronson.com/links.
+
+## Recent changes (Nov 30)
+
+- A conversation's **Add a coach** (app and portal) and the portal's **New message → To** are type-to-complete pickers
+  (#1502, PRs #1543, #1547).
+- The Messages list waits for the tab's own change to a conversation before reading it, so a coach no longer shows as
+  "Start a conversation" right after a reply (#1261, PR #1552; the portal's Inbox gets the same fix).
+- On a computer, New message and the privacy line line up with the list (#1585, PR #1587).
 
 ## Related
 

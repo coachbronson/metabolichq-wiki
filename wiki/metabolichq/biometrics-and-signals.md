@@ -1,8 +1,8 @@
 ---
 title: Biometrics, check-ins and signals
 summary: Biometrics metrics, daily check-ins, signals and patterns from combined data, aging rules, AI-on-data rule
-updated: 2026-11-30
-sources: ["#1296", "#1336", "#334", "#1174", "#1150", "#1135", "#1138", "#157", "#1093", notes, "#1013", "#1014", "#1016", "#1017", "#1020", "#1025", "#1026", "#1052", "#1054", CHANGELOG 2026-11-25, CHANGELOG, mac-app README, "#603", "#602", "#629", "#630", "#631", "#644", "#820", "#856", "#859"]
+updated: 2026-12-01
+sources: ["#1537", "PR #1538", "PR #1544", "PR #1549", "PR #1555", "v8.116.0", "v8.120.0", "#1523", CHANGELOG 2026-11-30, "#1296", "#1336", "#334", "#1174", "#1150", "#1135", "#1138", "#157", "#1093", notes, "#1013", "#1014", "#1016", "#1017", "#1020", "#1025", "#1026", "#1052", "#1054", CHANGELOG 2026-11-25, CHANGELOG, mac-app README, "#603", "#602", "#629", "#630", "#631", "#644", "#820", "#856", "#859"]
 ---
 
 # Biometrics, check-ins and signals
@@ -21,8 +21,24 @@ sources: ["#1296", "#1336", "#334", "#1174", "#1150", "#1135", "#1138", "#157", 
   are below (#1016); syncing them from BIA scales is #162.
 - **When was this taken?** on Add data is a dropdown: Not set, fasted and the other times, plus **After waking** and
   **Before bed** (#1054). Fasted-glucose logic still uses only fasted.
-- Planned: progress photos with coach comments (#602, on the roadmap since Nov 25); optional cycle tracking as an
-  add-on (#165).
+- **Body fat from a tape measure** (#1537, closed Nov 30; v8.116.0–8.120.0), for clients with no body-fat scale: Add
+  data → More metrics → "No scale? Use a tape measure ›". Since part 4 (his rules, Nov 30; PR #1555) it uses the
+  **U.S. Navy's current body composition assessment** (Jun 2026 guide): height, **waist at the belly button** (men and
+  women alike) and weight; men 38.69865 − 0.73584·d + 0.03644·w, women 37.844 − 0.61946·d + 0.084955·w (d = height −
+  waist in inches, w = pounds), rounded to a whole percent. "It's an estimate: follow it as a trend." The sheet has a
+  Bodyweight box (filled from the reading or the latest weight). (Previously, from 1:54 PM Nov 30, the older Navy
+  circumference equations with neck and hips; those readings keep their numbers.) **Neck and Hips** are no longer
+  collected or shown; older readings keep them in the data and exports (#1537).
+- New metrics: **Fat mass** and **Waist-to-height** (worked out), each with a tile and chart. Tape readings show
+  "Tape measure" and draw as round dots; **body composition compares the same method only** (tape with tape, scale
+  with scale; on a day with both, the scale counts) in signals, achievements and analytics (#1537, PR #1538).
+- **About me's gender is Female or Male only** (his rule, Nov 30: "There should only be male or female options"),
+  needed by the equations. A saved Non-binary or Prefer not to say is read as not set and the client is asked next
+  time; nobody is locked out (#1537, PR #1544, v8.117.0).
+- The Biometrics screen's Settings line says "Device connections are coming", naming no device (his call, Nov 30;
+  #1523).
+- **Progress photos** (#602, done Dec 1): see [Progress photos](progress-photos.md). Optional cycle tracking as an
+  add-on (#165) is still planned.
 
 ## Check-ins
 

@@ -1,13 +1,16 @@
 ---
 title: Wearables and health-app sync
 summary: Status of wearable/health-app sync — Open Wearables vs managed services, decisions on Oura and Samsung Health
-updated: 2026-11-21
-sources: [notes, CHANGELOG, "#162", "#381", "#816", "#817", "#819", "#821"]
+updated: 2026-12-01
+sources: ["#1498", "#1523", "#1506", notes, CHANGELOG, "#162", "#381", "#816", "#817", "#819", "#821"]
 ---
 
 # Wearables and health-app sync (#162)
 
-**Status:** in development; the landing page lists it as "In development", not syncing.
+**Status:** in development; no device can connect yet (`canConnect()` refuses everyone until the wearables server is
+live). Since Nov 30 (his call) the site, client Help, the Biometrics screen and the portal's Integrations card say
+"device connections are coming" and name no device (#1498, #1523). metabolichq.app/integrations leaves wearables off
+until he decides (#1506).
 
 - Started on **Open Wearables** (open-source, self-hosted on his Google Cloud). Wants its releases checked from its
   GitHub repo, emailed with release notes, and installed only after his approval.

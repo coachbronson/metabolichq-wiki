@@ -1,8 +1,8 @@
 ---
 title: Spaces, coaches and roles
 summary: Multi-coach spaces, main coach vs team coaches, client assignment, coach vs client accounts, sign-up
-updated: 2026-11-30
-sources: [notes, "#1135", "#1151", "#1171", "#410", "#1081", "#1086", "#1107", "#1110", "#1112", "#1095", "#1099", "#1033", "#1035", "#1059", "#1073", "#1076", "#1032", mac-app README, CHANGELOG, "#404", "#647", "#652", "#861", "#332", "#699", "#700", "#701", "#710", "#711", #753, #755, #788, #803, #808, #810, #861, #825]
+updated: 2026-12-01
+sources: [notes, "#699", "#1502", "PR #1525", "PR #1527", "#1135", "#1151", "#1171", "#410", "#1081", "#1086", "#1107", "#1110", "#1112", "#1095", "#1099", "#1033", "#1035", "#1059", "#1073", "#1076", "#1032", mac-app README, CHANGELOG, "#404", "#647", "#652", "#861", "#332", "#699", "#700", "#701", "#710", "#711", #753, #755, #788, #803, #808, #810, #861, #825]
 ---
 
 # Spaces, coaches and roles
@@ -50,15 +50,16 @@ sources: [notes, "#1135", "#1151", "#1171", "#410", "#1081", "#1086", "#1107", "
 
 ## Client groups (#410)
 
-Coach-made groups of clients (e.g. Masters, Competition prep), each with its coaches and managers. **#410 closed
+Coach-made groups of clients (e.g. Masters, Competition prep), each with its coaches and **Group Coaches** (called managers before Nov 30, 2026; the data
+field stays `managers`; #1502). **#410 closed
 Nov 26**: stages A1–A4, B1, B2, B4, C1 and C2 merged (v8.75.0–8.83.0); B3 dropped and B5 skipped (his calls, below;
 #410 "How this was resolved").
-- **Who does what:** head coaches create, rename and delete groups and choose each group's coaches and managers; a
-  group's managers (always some of its coaches) add and remove its clients. A client can be in several groups. Only
+- **Who does what:** head coaches create, rename and delete groups and choose each group's coaches and Group Coaches; a
+  group's Group Coaches (always some of its coaches) add and remove its clients. A client can be in several groups. Only
   coaches see groups (his decisions, Nov 25; v8.75.0, #1035).
 - Limits: 20 coaches and 2,000 clients per group, 200 groups per space (#1035).
 - **Access through a group** (stage A3, v8.76.0, #1073): a group's coaches are its clients' coaches (above). Since a
-  group's managers in effect give coaches access to client data, that's by design: he chose that managers run
+  group's Group Coaches in effect give coaches access to client data, that's by design: he chose that Group Coaches run
   membership (#1073).
 - **How it's kept:** every group change goes through the server callable `groups`, which checks the caller and keeps
   each client's server-only `groupCoaches` field in step; nobody in the app writes groups or that field (stage A2,
@@ -78,7 +79,9 @@ Nov 26**: stages A1–A4, B1, B2, B4, C1 and C2 merged (v8.75.0–8.83.0); B3 dr
   to companies, gyms or teams) (#410).
 - Still to do: run the **Group coaches backfill** on production once A2 is live (reminder Nov 27, 9:37 AM, #1072).
 - "Group program" is now called **Shared program**, so it isn't mixed up with Groups (his call, Nov 25; #1035).
-- Screens: see [Coach portal](coach-portal.md#client-groups).
+- Screens: see [Coach portal](coach-portal.md#client-groups). The Groups page was reorganized for a computer on Nov 30
+  (#1502, high, his call), with type-to-complete name pickers; the data export's groups column is now `group_coaches`
+  (#1502, PR #1540).
 
 ## Business name and main coach
 
@@ -97,9 +100,16 @@ Nov 26**: stages A1–A4, B1, B2, B4, C1 and C2 merged (v8.75.0–8.83.0); B3 dr
   rules; a space with no head coach on record keeps every coach as a head (his request; #1033, PR #1046).
 - **Changing the main coach** (business sold, or something else happens) is not self-service: it needs MetabolicHQ
   support (his decision, Nov 17). Since 8.70.0 Your brand's **Change the main coach** card opens a pre-filled support
-  request (#701; fixed so it stays filled in, #711). The Platform tool MetabolicHQ uses for the switch, with its
-  checklist (agreement, Stripe Connect, billing, the old coach's role and conversations), is #699 (needs decisions,
-  high risk).
+  request (#701; fixed so it stays filled in, #711). **The handover itself** (#699, closed Nov 30; PR #1525
+  v8.113.0, PR #1527 v8.114.0): from the support request, the platform owner (two-step) uses **Change the main
+  coach…**; the incoming coach signs in, signs the agreement and adds a card on Your brand → **Taking over as main
+  coach**. His rules (Nov 30): on each handover he chooses whether the old main coach stays (head coach or coach) or is
+  removed from the team; the old main coach's conversations with clients stay private; paid memberships either
+  **re-join on the new owner's Stripe account** at the same price (refused if the currencies differ; old subscriptions
+  end at their paid period, each paying client is emailed and sees **Re-join** on Membership, first charged when the
+  old one ends) or **the coaches handle it** (nothing changes in Stripe). The partner plan moves to the new owner's
+  card, billed from when the old owner's paid month ends (#699). Not covered by tests: live-mode Stripe (#699 "What's
+  left").
 
 ## Coach accounts vs client accounts
 

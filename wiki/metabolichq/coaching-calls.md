@@ -1,8 +1,8 @@
 ---
 title: Coaching calls and scheduling
 summary: In-app video calls (Daily), scheduling calendar and sync, recording/transcription rules, AI draft notes
-updated: 2026-11-30
-sources: ["#857", "#1491", "#1151", "#1160", "#1177", "#1178", "#410", "#1107", "#1095", notes, CHANGELOG v5.0, #755, #787, #857]
+updated: 2026-12-01
+sources: ["#1517", "#643", "#1560", "#857", "#1491", "#1151", "#1160", "#1177", "#1178", "#410", "#1107", "#1095", notes, CHANGELOG v5.0, #755, #787, #857]
 ---
 
 # Coaching calls (v5.0)
@@ -29,7 +29,11 @@ sources: ["#857", "#1491", "#1151", "#1160", "#1177", "#1178", "#410", "#1107", 
 
 - Coaches start scheduling with a normal calendar: individual dates or a repeating series. No calls-per-month setting.
 - Clients can only reschedule or cancel. Cancellation cutoff set per coach. Lengths 30, 45 or 60 minutes.
-- Calendar sync: a direct Google connection and a subscribe link for any calendar.
+- Calendar sync: a direct Google connection and a subscribe link for any calendar. Entries name the call's own space
+  (its business name), not MPT; the feed's default name is "Coaching calls" (#1517, PR #1554).
+- **Discovery calls** with leads who have no account (a private join link; the lead chooses recording): see
+  [Leads and discovery calls](leads-and-discovery-calls.md) (#643).
+- The one-to-one call-notes AI prompt describes the business as MetabolicHQ, like the group one (#1560, PR #1589).
 - Multi-coach spaces: the client picks their coach. Partner coaches schedule their own clients.
 - Notifications and reminders for scheduling, moves and cancellations.
 - **Group calls** (v8.81.0, #410 stage B4, PR #1107, Nov 26): **Calls → New call** schedules a call for a

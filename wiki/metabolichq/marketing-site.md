@@ -1,8 +1,8 @@
 ---
 title: metabolichq.app site and MPT page
 summary: The coach landing page, MPT page for individuals, branding demo widget, sales demo pages, blog, research and trust pages
-updated: 2026-11-30
-sources: ["#1140", "#1238", "#1249", "#1289", "#1332", "#1355", "#1445", "#1236", "#1280", "#1282", "#1400", "#1452", CHANGELOG 2026-11-29, "#1121", "#1182", "#1185", "#1193", "#1105", "#1109", "#1043", "#1064", "#908", "#917", "#922", "#925", "#320", "#321", notes, site/ in mac-app, CHANGELOG, "#322", "#611", "#618", "#636", "#672", "#692", "#693", "#694", "#698", "#703", "#704", "#743", "#744", "#745", "#747", #781, "#319", "#865", "#866", "#871", site/trust.html]
+updated: 2026-12-01
+sources: ["#570", "#643", "#174", "#1506", "#1523", "#1569", "#1575", "PR #1516", "PR #1522", "PR #1599", CHANGELOG 2026-11-30, CHANGELOG 2026-12-01, "#1140", "#1238", "#1249", "#1289", "#1332", "#1355", "#1445", "#1236", "#1280", "#1282", "#1400", "#1452", CHANGELOG 2026-11-29, "#1121", "#1182", "#1185", "#1193", "#1105", "#1109", "#1043", "#1064", "#908", "#917", "#922", "#925", "#320", "#321", notes, site/ in mac-app, CHANGELOG, "#322", "#611", "#618", "#636", "#672", "#692", "#693", "#694", "#698", "#703", "#704", "#743", "#744", "#745", "#747", #781, "#319", "#865", "#866", "#871", site/trust.html]
 ---
 
 # metabolichq.app site
@@ -12,7 +12,7 @@ sources: ["#1140", "#1238", "#1249", "#1289", "#1332", "#1355", "#1445", "#1236"
   can sign up free now (it's not "prelaunch").
 - Sells Basic and Premium (see [Partner program](partner-program.md)); shows real screens and what's coming.
 - Pages: home, about, compare, research (citizen science, footer menu), security, trust, privacy, terms, releases,
-  `/mpt`, blog. `llms.txt` for AI search.
+  `/mpt`, blog, `/coaches`, `/integrations`, `/developers` (Nov 30 – Dec 1). `llms.txt` for AI search.
 - **Compare** (metabolichq.app/compare) has five products since Nov 22: CoachRx (OPEX Fitness) joined after
   TrueCoach, from coachrx.app and its help centre; "Not advertised" where no public mention was found (#908). The
   home page's compare call-out, FAQ and `llms.txt` name it too.
@@ -37,6 +37,21 @@ sources: ["#1140", "#1238", "#1249", "#1289", "#1332", "#1355", "#1445", "#1236"
   and CoachRx's pricing pages and reports match / differs / couldn't read (#1332, PR #1349; #1355). Compare has a
   callout to the stack cost calculator under the price table (#1445, PR #1446); owner's ask: calculator callouts
   follow the homepage teaser's wording and style.
+- **For individuals** in every menu and footer goes to the coach directory, **metabolichq.app/coaches** (MPT featured
+  first; no public Report a listing since Nov 30, #1575); the home page's "Not a coach?" strip points to it and MPT;
+  a new FAQ "Can clients find me through MetabolicHQ?" (#570, PR #1522). See [Coach directory](coach-directory.md).
+- **metabolichq.app/integrations** (#1506, PR #1516; his rules Nov 30: its own page plus a short Trust link, coaches
+  only, only what works today): AI assistants, Google Calendar, Stripe, and since Dec 1 **Webhooks and API** (Zapier,
+  Make, HubSpot, GoHighLevel). Trust has an "Apps a coach connects" section; an Integrations link is in every footer.
+  Wearables (Oura) are left off (#1506).
+- **metabolichq.app/developers**: the public API docs, with the OpenAPI spec at /openapi.json and the API at
+  /api/v1; a Developers link in every footer. Compare's Zapier row is Included ("Webhooks and API") and its MCP server
+  row Included (#174, PR #1599; #1506). See [Webhooks and API](webhooks-and-api.md).
+- **Lead pages** (#643): each coach's Get in touch page (/contact/{space}), booking link (/book/{name}) and a lead's
+  call (/call/{key}), in the coach's colours, out of search; two columns on a computer (#1569). See
+  [Leads and discovery calls](leads-and-discovery-calls.md).
+- The home page's "What's next" card is "Device connections" (Coming soon), naming no device, and says clients add
+  readings by hand until then (his call, Nov 30; #1523). (Previously "Wearable and health app sync", naming Oura.)
 - Website messaging comes first in the messaging plan: a "Replace your stack" home section (see
   [Content and social](../business/content-and-social.md)).
 
@@ -50,7 +65,7 @@ sources: ["#1140", "#1238", "#1249", "#1289", "#1332", "#1355", "#1445", "#1236"
   hourly from the MetabolicHQ sender with one-click unsubscribe and the postal footer; then the MetabolicHQ newsletter
   (#1238, PR #1285; #1244). Unsubscribe deletes name and answers and keeps the address on a do-not-email list; the
   link is metabolichq.app/unsubscribe (#1289, PR #1330).
-- The owner sees sign-ups on the portal's Platform → Leads; the Monday social review reports the week's uses and
+- The owner sees sign-ups on the portal's Platform → Calculator leads (called Leads until Nov 30, #643); the Monday social review reports the week's uses and
   sign-ups (#1238, PR #1279). Privacy Policy and Trust carry the calculator and newsletter wording (dated Nov 29).
 
 ## Sales demo at metabolichq.app/demo (#1249)
@@ -120,7 +135,8 @@ enforced policy (#704).
   as an individual →" links on the home, About, Compare, Research and Security pages and in the blog open it in the
   same tab; nothing on metabolichq.app links to Coach Bronson's own site (#672, CHANGELOG 2026-11-17). (Previously the
   links went to coachbronson.web.app/mpt/ through the repo variable `COACHBRONSON_URL`, #611; that swap step is gone.)
-- MPT is one coach space like any other, ahead of the coach marketplace (mac-app CLAUDE.md, Nov 16).
+- MPT is one coach space like any other, ahead of the coach marketplace (mac-app CLAUDE.md, Nov 16); the marketplace
+  is the coach directory at metabolichq.app/coaches since Nov 30 (#570).
 - The site end-to-end journey checks these links and that none points at coachbronson.web.app (#672).
 - Footer carries the "Provided by MetabolicHQ" badge (previously "Hosted by", #618; coachbronson-site #28).
 

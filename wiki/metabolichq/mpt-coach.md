@@ -1,8 +1,8 @@
 ---
 title: MPT Coach (AI coach)
 summary: Who gets the AI coach, what it answers, safety rules, privacy, limits, model, sources and paid extras
-updated: 2026-11-30
-sources: [notes, CHANGELOG v8.0, functions/coach/, "#383", "#326", "#254", "#816", "#818", "#834", "#815"]
+updated: 2026-12-01
+sources: ["#1560", notes, CHANGELOG v8.0, functions/coach/, "#383", "#326", "#254", "#816", "#818", "#834", "#815"]
 ---
 
 # MPT Coach (v8.0)
@@ -16,6 +16,9 @@ sources: [notes, CHANGELOG v8.0, functions/coach/, "#383", "#326", "#254", "#816
   to go — from Coach Bronson's material (movement standards, scaling playbook, intensity principles, guided swaps, his
   video transcripts; see `functions/coach/`).
 - Also answers **app help** from the Help content ("Ask MPT Coach" on the Help page).
+- Its prompt calls the app MetabolicHQ ("the AI coach in the member's coaching app on MetabolicHQ, built on Coach
+  Bronson's training (MPT Programming)"), so it fits every space it runs in; scope and safety rules unchanged (#1560,
+  PR #1578). (Previously it said Metabolic Performance Training.)
 - Offers swaps the client confirms with a tap (and "Always swap this").
 
 ## Safety
