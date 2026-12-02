@@ -1,8 +1,8 @@
 ---
 title: Coach portal
 summary: The desktop management portal — menus, Platform vs space areas, client management, Backlog/roadmap, Costs, Performance
-updated: 2026-12-01
-sources: ["#643", "#570", "#174", "#602", "#634", "#1564", "#1502", "#1537", "#1569", "#1579", "#1560", "#1532", CHANGELOG 2026-11-30, CHANGELOG 2026-12-01, "#1498", "#256", "#1465", "#1297", "#857", "#358", "#532", "#533", "#332", "#863", "#864", "#1238", "#1244", "#1250", CHANGELOG 2026-11-29, "#1130", "#1137", "#1174", "#1177", "#1128", "#157", "#1081", "#1084", "#1086", "#1096", "#1097", "#1098", "#1102", "#1103", "#1107", "#1110", "#1112", "#1115", "#1120", "#410", "#575", "#648", "#710", "#1019", "#1022", "#1033", "#1035", "#1036", "#1065", "#1066", "#1068", "#1069", "#1073", "#1076", "#978", "#988", "#980", "#955", "#959", "#961", "#920", notes, CHANGELOG v2.0, CHANGELOG 2026-11-15, CHANGELOG 2026-11-17, admin/portal.js, "#515", "#623", "#645", "#648", "#652", "#653", "#675", "#683", "#686", "#850", "#851", "#874", "#875", "#878", "#882", "#895", "#898", "#900–#903", "#818", "#697", "#700", "#701", "#710", "#711", #755, #789]
+updated: 2026-12-02
+sources: ["#1667", "#1666", "#1650", "#1623", "#1617", "#1625", "#1323", "#1644", "#1619", CHANGELOG 2026-12-02, "#643", "#570", "#174", "#602", "#634", "#1564", "#1502", "#1537", "#1569", "#1579", "#1560", "#1532", CHANGELOG 2026-11-30, CHANGELOG 2026-12-01, "#1498", "#256", "#1465", "#1297", "#857", "#358", "#532", "#533", "#332", "#863", "#864", "#1238", "#1244", "#1250", CHANGELOG 2026-11-29, "#1130", "#1137", "#1174", "#1177", "#1128", "#157", "#1081", "#1084", "#1086", "#1096", "#1097", "#1098", "#1102", "#1103", "#1107", "#1110", "#1112", "#1115", "#1120", "#410", "#575", "#648", "#710", "#1019", "#1022", "#1033", "#1035", "#1036", "#1065", "#1066", "#1068", "#1069", "#1073", "#1076", "#978", "#988", "#980", "#955", "#959", "#961", "#920", notes, CHANGELOG v2.0, CHANGELOG 2026-11-15, CHANGELOG 2026-11-17, admin/portal.js, "#515", "#623", "#645", "#648", "#652", "#653", "#675", "#683", "#686", "#850", "#851", "#874", "#875", "#878", "#882", "#895", "#898", "#900–#903", "#818", "#697", "#700", "#701", "#710", "#711", #755, #789]
 ---
 
 # Coach portal (v2.0) — admin.metabolichq.app
@@ -24,11 +24,17 @@ sources: ["#643", "#570", "#174", "#602", "#634", "#1564", "#1502", "#1537", "#1
 - **Integrations** (Your business; was "AI assistants" until Nov 30, #1498): coaches' AI assistants, then **Webhooks
   and API** (#174, see [Webhooks and API](webhooks-and-api.md)), then Other connections: Google Calendar, a Wearables
   card that says device connections are coming and names no device (his call, Nov 30; #1498, PR #1520), and Stripe;
-  see [AI assistants](ai-assistants.md). Imports of clients' history from other apps get their own review page and an
-  **Imports** list here (#1564; see [Importing client history](client-history-import.md)). Things an assistant drafts wait under
+  see [AI assistants](ai-assistants.md). Imports get their own review page and an **Imports** list here: clients'
+  history (#1564; see [Importing client history](client-history-import.md)) and programs (#1650; see
+  [Program import](program-import.md)). The spreadsheet history import itself is **Client Data Import** on Space
+  settings → Your data since Dec 1 (#1666; previously Integrations → Import from a spreadsheet). Things an assistant drafts wait under
   "Waiting for your approval" and show on Coach Home's Needs your attention (#256).
-- **Leads** (Your business, every plan, since Nov 30): people who aren't clients yet, discovery calls, the booking link
-  and Get in touch page (#643; see [Leads and discovery calls](leads-and-discovery-calls.md)).
+- **Leads & calls** (Your business, since Dec 1, v8.133.0; his rules of Dec 1): one page with tabs **Calendar · Leads**,
+  opening on Leads and reopening the tab used last. Calendar is the old Calls page (the month, + New call, Calendar
+  sync, Hours); Leads is the Leads page: people who aren't clients yet, discovery calls, the booking link and Get in
+  touch page (#643, #1667; see [Leads and discovery calls](leads-and-discovery-calls.md) and
+  [Coaching calls](coaching-calls.md)). A space with calls off has just Leads. (Previously Calls under Coaching and
+  Leads under Your business.)
 - **Your brand → Coach directory**: the coach's public listing; the owner's **Platform → Coach directory** reviews
   them (#570; see [Coach directory](coach-directory.md)). Your brand also has **Taking over as main coach** for a
   coach in a handover (#699).
@@ -45,12 +51,16 @@ sources: ["#643", "#570", "#174", "#602", "#634", "#1564", "#1502", "#1537", "#1
 - **Staging tools** (staging only, owner only): Platform → Maintenance gets a **Staging inbox** (the emails staging
   kept instead of sending, shown in a sandbox) and a **Staging demo data** card (Reset demo data and Staging sign-in
   link links to the workflows); code in `admin/portal-staging.js` (#955, #959, #961).
+- **Programs → Import from a spreadsheet** (and the owner's Platform → Programs for MPT): see
+  [Program import](program-import.md) (#1650).
 - **Releases** (Platform, owner only, two-step): the stages from PR to production side by side, with Promote now,
   Promote all on staging, Hold and Re-run smoke tests in each card's ⋯ menu; the same cards as the Monitor's Releases
   page (`public/js/releaseskit.js`). It updates by itself; Live lists the last 24 hours; the drift check sits by
   Refresh; Being watched has Roll back and It's fine; a Feature switches section and turn-on calendar. No Help
   walkthrough, like the other owner-only pages (#978, #988, #1002, #1004, #1066, #1069; see
-  [Versions](versions.md#after-beta-575-done-nov-25)).
+  [Versions](versions.md#after-beta-575-done-nov-25)). A PR the merge queue holds shows why, with **Retry** in its ⋯
+  menu, which sends it back to the queue and gives the PR fixer two new tries (#1619). A GitHub server error (5xx) is
+  asked once more before it shows red, so red means it failed twice in a row (#1644).
 - **Releases** also shows a banner for each running "Whole-system end-to-end test": a timer, the expected finish as an
   Eastern time (amber once past it), and what started it (PR, nightly or by hand). If GitHub can't be read it says
   "Can't tell whether an end-to-end run is going" instead of hiding the banner (#1084, #1103, owner Nov 26).
@@ -122,7 +132,7 @@ sources: ["#643", "#570", "#174", "#602", "#634", "#1564", "#1502", "#1537", "#1
   Clients has a Group filter too (#1076).
 - The coach data export adds `client-data/groups.csv` (#1035).
 - Each group card has **Message the group** (#1086) and, for head coaches, **Own feed** with its feed name (#1110).
-  **Calls → New call** lists groups for a group call (#1107), in a type-to-search box since Nov 27 (#1177). Resources' **Who sees it** lists groups (#1081).
+  **Leads & calls → Calendar → + New call** (previously Calls, #1667) lists groups for a group call (#1107), in a type-to-search box since Nov 27 (#1177). Resources' **Who sees it** lists groups (#1081).
 - **Cohort reports** has a **Group** menu: the same report for one group's clients, still only the clients the coach
   works with, and the 5-client minimum hides small pools (v8.83.0, #1112). Coaches only; a sponsor summary is #1099.
 - **Space settings → My Daily Focus** (head coaches; previously "Daily check-in"): the space's one custom check-in
@@ -144,7 +154,10 @@ sources: ["#643", "#570", "#174", "#602", "#634", "#1564", "#1502", "#1537", "#1
   An open pending workout has **Approve** at the top too (v8.68.0, #653).
 - Tapping one Approve disables both until it finishes, and the calendar no longer redraws over another page after an
   approve or delete from the menu (#683, from the nightly CodeRabbit review).
-- Pending review workouts come from the [program library import](program-library-import.md).
+- Pending review workouts come from the [program library import](program-library-import.md) and MPT
+  [program imports](program-import.md).
+- Exercises a client added to a day (#1623) are marked **Added by the client**, read-only, in the client's log, the
+  One-on-one calendar, the day's editor and its preview; see [Training](training.md#logging-and-the-workout-screen).
 
 ## Client management
 
@@ -152,8 +165,11 @@ sources: ["#643", "#570", "#174", "#602", "#634", "#1564", "#1502", "#1537", "#1
   [Biometrics and signals](biometrics-and-signals.md)) and Coaching notes.
 - **Goals & habits** tab on a client's page: the habit report (7/30/90-day completion, streaks, a 12-week calendar),
   the coaches' up to 3 goals and their habits (v8.86.0; see [My Daily Focus](my-daily-focus.md), #1174).
-- **The client page has 7 tabs**, with **Needs attention** first and **Mark handled** (recorded in the coach's own
-  name); safety and Needs attention signals stay until handled (#1297, CHANGELOG 2026-11-28).
+- **The client page has 8 tabs** (Photos after Focus & check-ins since #1617), with **Needs attention** first and
+  **Mark handled** (recorded in the coach's own name); safety and Needs attention signals stay until handled (#1297,
+  CHANGELOG 2026-11-28). Tabs have sub-tabs: Focus & check-ins → Check-ins / Goals & habits / Biometrics / Signals;
+  Messages → Files; Training → Progress (#1625). A client's page that answers after the coach has moved on no longer
+  draws over the new page (#1323, PR #1648).
 - **SOAP notes** (#857, PRs #1228 and #1266, Nov 28): coaches write SOAP notes on a client (Subjective, Objective,
   Assessment, Plan; Fill in current data adds weight, body composition and signals). Every AI call-notes draft,
   one-to-one and group, is now a SOAP note; the client summary is unchanged.
@@ -168,7 +184,8 @@ sources: ["#643", "#570", "#174", "#602", "#634", "#1564", "#1502", "#1537", "#1
 - **Biometrics tab** tells tape measure readings from scale ones (a Measured by column; tape days as round dots); SOAP
   notes' Fill in current data adds fat mass, waist and waist-to-height (#1537, PR #1549; see
   [Biometrics and signals](biometrics-and-signals.md)).
-- **Photos tab** (only the client's own coaches) and **Import history** tab (only when an unused signed export matches
+- **Photos tab** on every client, **locked** unless you're their coach (assign yourself to get access; his call Dec 1,
+  #1617; previously hidden from other coaches) and **Import history** tab (only when an unused signed export matches
   the client's email): see [Progress photos](progress-photos.md) and
   [Importing client history](client-history-import.md) (#602, #634).
 - Turn calories on/off per client; set macro targets.

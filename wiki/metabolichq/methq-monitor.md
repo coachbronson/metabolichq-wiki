@@ -1,8 +1,8 @@
 ---
 title: MetHQ Monitor
 summary: Phone-friendly ops view at admin.metabolichq.app/monitor — tabs, Claude action menus, security and quality tiles
-updated: 2026-12-01
-sources: ["#1521", "#1542", "#1553", "#1283", "#1246", "#1244", "#1137", "#1197", "#1079", "#1080", "#1084", "#1103", "#1117", "#1037", "#1043", "#1051", "#1053", "#1058", "#1059", "#1066", "#1069", "#1079", "#977", "#988", notes, admin/monitor/, functions/monitor.js, mac-app CLAUDE.md, "#515", "#673", "#657"]
+updated: 2026-12-02
+sources: ["#1619", "#1644", "#1562", "#1521", "#1542", "#1553", "#1283", "#1246", "#1244", "#1137", "#1197", "#1079", "#1080", "#1084", "#1103", "#1117", "#1037", "#1043", "#1051", "#1053", "#1058", "#1059", "#1066", "#1069", "#1079", "#977", "#988", notes, admin/monitor/, functions/monitor.js, mac-app CLAUDE.md, "#515", "#673", "#657"]
 ---
 
 # MetHQ Monitor — admin.metabolichq.app/monitor/
@@ -37,7 +37,11 @@ desktop. Kept separate from the portal so it needn't mix role-based access into 
   #1103). The Releases views (Monitor and portal) share one GitHub read, refreshed at most every 90 seconds after a
   change, since the owner's token ran out of its 5,000 calls an hour on Nov 28 (#1283, PR #1284). Since Nov 30 the page asks
   every 5 seconds and a run's card changes as soon as Google Cloud's 15-second check (`releaseCheck`) sees it start or
-  finish (#1521, PR #1536).
+  finish (#1521, PR #1536). A held PR shows why it's held, with **Retry** in its ⋯ menu (back to the merge queue, two new
+  tries for the PR fixer) (#1619). A GitHub server error (5xx) is asked once more before it's listed, so a red line
+  means it failed twice in a row (#1644).
+- Typing in the announcement, Suggest a topic and the service status message keeps its place when the page redraws
+  (#1562, PR #1636).
 - Pickers keep their choice while the page loads: redraws wait while a picker is open, and the Backlog's Close sheet
   is drawn once, so Close as duplicate can't go out as Completed; a + New tag name survives a redraw (#1542, PR #1548;
   #1553, PR #1563).

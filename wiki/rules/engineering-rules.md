@@ -1,8 +1,8 @@
 ---
 title: Engineering and working rules
 summary: How Claude works on the app and site repos — plan first, branches, blast radius, testing, merging, issues, priorities
-updated: 2026-12-01
-sources: ["#1528", "#1530", "#1472", "#1222", "#1372", "#1366", "#1341", "#1415", "#1240", "#1276", "#1252", "#1280", "#877", "#1163", "#1197", "#1241", "#1108", "#1128", "#1133", "#1141", "#1154", "#1157", "#805", "#1197", "mac-app #1126", "mac-app #681", "mac-app #979", "mac-app #983", "mac-app #909", "mac-app #913", "mac-app #919", "mac-app #922", "mac-app #924", "mac-app #932", "mac-app #939", "mac-app #945", "mac-app #946", "mac-app #927", "mac-app #928", notes, mac-app CLAUDE.md, coachbronson-site CLAUDE.md, "mac-app #883", "mac-app #702", "mac-app #704", "mac-app #709", "mac-app #715", "mac-app #617", "coachbronson-site #26", "mac-app #657", "mac-app #660", "mac-app #664", "mac-app #550", "mac-app #671", "mac-app #677", #757, #782, #785, #786, #807, #816, #638, #868, #831, #833, #837, #839, #842, #850, #852, #873, "mac-app #881", #876, #893, #894, #896, #897, #899, #904]
+updated: 2026-12-02
+sources: ["#1619", "#1673", "#1287", "#1613", mac-app CLAUDE.md (Dec 1), "#1528", "#1530", "#1472", "#1222", "#1372", "#1366", "#1341", "#1415", "#1240", "#1276", "#1252", "#1280", "#877", "#1163", "#1197", "#1241", "#1108", "#1128", "#1133", "#1141", "#1154", "#1157", "#805", "#1197", "mac-app #1126", "mac-app #681", "mac-app #979", "mac-app #983", "mac-app #909", "mac-app #913", "mac-app #919", "mac-app #922", "mac-app #924", "mac-app #932", "mac-app #939", "mac-app #945", "mac-app #946", "mac-app #927", "mac-app #928", notes, mac-app CLAUDE.md, coachbronson-site CLAUDE.md, "mac-app #883", "mac-app #702", "mac-app #704", "mac-app #709", "mac-app #715", "mac-app #617", "coachbronson-site #26", "mac-app #657", "mac-app #660", "mac-app #664", "mac-app #550", "mac-app #671", "mac-app #677", #757, #782, #785, #786, #807, #816, #638, #868, #831, #833, #837, #839, #842, #850, #852, #873, "mac-app #881", #876, #893, #894, #896, #897, #899, #904]
 ---
 
 # Engineering and working rules
@@ -51,7 +51,10 @@ The repos' own `CLAUDE.md` files are authoritative; this page summarizes them pl
   the blog-edits PR; `hold`, `needs-decision`, `needs-revision` and `nightly-review` keep a PR out. A stuck PR (failed
   check, conflict, or tests not started within 20 minutes) gets one comment and one owner alert per commit, and the
   Claude job **pr-fixer**, which merges main in, fixes generated files or re-runs an external failure, never changes
-  what a PR does or weakens a test, and adds `hold` after 2 tries. Sessions never call merge or update-branch
+  what a PR does or weakens a test. Release-note and other generated-file conflicts are retried without limit; it adds
+  `hold` only after two real tries or for a conflict it shouldn't guess at, with a note saying whether a retry will
+  help; **Retry** on Releases sends a held PR back with two new tries (#1619, Dec 1; previously `hold` after any 2
+  tries). Sessions never call merge or update-branch
   (mac-app CLAUDE.md, #1472). Since Nov 29 the scheduled promote also restarts a cancelled staging deploy, once per
   commit (#1472).
 - **The auto-code skill** (`.claude/skills/auto-code/`; his call, Nov 28; #1222, PR #1223): features and enhancements
@@ -188,6 +191,15 @@ note, or an out-of-date page, fails `test/releasenotes.test.mjs` (his rule, Nov 
 A note is dated the day its PR merges, in Eastern time, and the test fails any note dated after today (#1163, PR
 #1350; 81 notes were re-dated to their real go-live day).
 
+## Never close a bug that isn't fixed (his rule, Dec 1)
+
+An issue or PR that identifies a bug stays open until it's fixed or he has decided how to handle it. Not without his
+decision: closing it as not planned, folding it into the watch list #1365 or another issue, or leaving the bug as a
+"What's left" note. Allowed: a duplicate of an open issue or of one whose fix merged, a fix PR replaced by another with
+the same fix, a bug he decided on (quoted in the note). #1365 is only for one-time failures that were never their own
+issue; once one is an issue it stays open (`needs-decision` if the next step is his) (mac-app CLAUDE.md, PR #1646).
+"Comments and notes are enough" for leftovers never covers a known bug.
+
 ## Scheduled jobs
 
 A new timed job is a **scheduled Cloud Function** (`onSchedule`, `timeZone: 'America/New_York'`, in its area's
@@ -293,7 +305,8 @@ Every backlog issue gets exactly one priority label.
   expected, not a broken key; don't retry it or ask him to look in a console. The same goes for anything GitHub
   refuses the session itself (e.g. creating a release). **When no workflow fits, build it** straight away, without
   handing him manual steps (his rule, Nov 26: "if github actions is the default then you obviously need workflows to
-  go with that"; previously: propose a small read-only one). Run workflow only, the narrowest permissions, inputs
+  go with that"; previously: propose a small read-only one). Example: Artlist files a session can't reach come through
+  Actions → **Fetch media** (url, name), then `git fetch origin fetched-media`; several runs can go at once (#1673). Run workflow only, the narrowest permissions, inputs
   through `env` and checked first, a failed step fails the run, and a check that the result really happened; its own
   PR with a test of those points, medium risk at least, high when it changes Google Cloud settings, saved data or
   secrets (`site-media.yml` is the example). A brand-new workflow can't run from its branch, so it merges (with his

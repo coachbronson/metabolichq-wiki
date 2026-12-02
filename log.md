@@ -24,17 +24,56 @@ Newest at the top. Each entry: date, what changed, pages touched.
   PR #62 (Nov 29) now calls Friday's posts MPT-trial offer posts. Is that the Friday plan (an MPT offer pillar), so
   the wiki can record it?
 
-- **Function count in the system documents** (lint, Nov 30; updated Dec 1): the code has 191 Cloud Functions
-  (`ops/function-names.json`); the Detailed System Design's newest count is 186 and it still quotes older ones (148,
-  160, 164, 167) in places, and the SSP says 120. Same drift as #1166 (open, low). Have the next documents pass bring
+- **Function count in the system documents** (lint, Nov 30; updated Dec 2): the code has 193 Cloud Functions
+  (`ops/function-names.json`); the Detailed System Design's, SSP's and Onboarding Guide's newest count is 186 (the CMP
+  also says 193), the DSD still quotes older ones (148, 160, 164, 167) in places, and the SSP still says 120 once. Same drift as #1166 (open, low). Have the next documents pass bring
   them to one current count?
 
 - **coachbronson.com's MPT page now that the coach directory exists** (Dec 1): the site's rebuild to-do left "what
   the /mpt page says" until the coach marketplace existed. It's live on metabolichq.app/coaches since Nov 30 (#570,
   MPT featured first). Should coachbronson.com's /mpt page point people there, or stay as it is?
 
+- **Sales demo pages** (Dec 1 demo sync, #1452, PR #1627): Ovadia's page says "reports for their HR team come next",
+  CCI's says "Your sales page — Coming" (Leads now gives every coach a Get in touch page and booking link), and CCI
+  shows no badge. Keep those lines, change them, and is a CCI badge planned?
+
+- **Names left as they are after #1560** (closed Dec 1): the partner agreement's legal text and PDF header still say
+  "Metabolic Performance Training (MPT) · BD Solutions LLC", MPT's own default look is used on a device with no space
+  yet, and Help's two-step FAQ tells people who lose both codes to contact Coach Bronson. Change any of them, or keep?
+
 - **Book draft fixes** (v5): duplicate Sport Specific chapters, three different fat targets, and other edits listed
   on [the book page](wiki/business/new-essentials-book.md). Which fat target is the one he wants?
+
+## 2026-12-02 — Nightly update
+
+Covered mac-app from `d3ae520` to `d9a8b55` (49 commits; 48 new change-log entries of Nov 30 – Dec 2, read with
+`tools/changelog.mjs` and the files; version 8.135.1 on main, was 8.128.0), the 31 issues closed since Dec 1 (each
+"How this was resolved" read for the larger ones: #1560, #1564, #1569, #1503, #1650, #1323, #1608, #1613), the 10
+opened (7 still open), label changes (none on older open issues), and mac-app CLAUDE.md (never close a bug that isn't
+fixed, Dec 1). **coachbronson-site's commits skipped** (not in this job yet, #983). inbox.md was empty. The system
+documents' "Last reviewed" dates and diagram names were read from Drive.
+
+- New page: **program-import** (#1650), with its line in index.
+- training: + Add exercise (#1623), every day from ‹ › and Pick a day (#1638, #1642), Length in hours (#1637),
+  tappable links in notes (#1650), coming back to a saving day (#1208). client-history-import: Client Data Import on
+  Your data, the Imported tag, /bring-your-clients, #1564 closed (#1666). coach-portal: Leads & calls (#1667), the
+  Photos tab locked (#1617), 8 client tabs and sub-tabs (#1625), added exercises, program import, Releases Retry and
+  5xx (#1619, #1644), #1323. coaching-calls, leads-and-discovery-calls: the Leads & calls page. progress-photos:
+  compare, pinch, camera crop, locked tab (#1677, #1614, #1617). nutrition: barcode 1080p (#1639), Carbs (t).
+  ai-assistants: tools version 8 program import, `source` on program days. security, platform-and-brands: two-step
+  entries named MetabolicHQ, #1560 closed. marketing-site: /bring-your-clients, /bring-your-programs, the demo sync.
+  messaging-and-community: #1503 closed, the badge fix (#1608). help-and-howto: Settings groups (#1625).
+  spaces-and-roles: the checklist's "Set their program" (#1623). program-library-import: links to program import.
+  acquisition-readiness: the inventory every 30 days (#1659). methq-monitor: Releases Retry, 5xx, typing (#1562).
+- architecture: 193 functions (`importUpload`, `monthlyInventoryStart`), the `monthly-inventory` job, 74 workflows
+  (Fetch media, #1673), the instance alert (#1628). versions: 8.135.1 and Dec 1's releases. engineering-rules: never
+  close a bug that isn't fixed (PR #1646), the PR fixer (#1619), Fetch media. writing-and-brand-rules: no security or
+  privacy hedges in marketing (#1657). system-documentation: Change plan 2026-12-01, DSD and Onboarding Guide
+  2026-12-02, newest data flow diagram "(2026-12-01, program import videos)". roadmap-and-backlog: snapshot 2026-12-02
+  (88 open, 4 on the roadmap, 24 need a decision).
+- Lint: no broken links (the only hit is the rulebook's example link), no pages missing from the index; stale "Calls"
+  page names, "#1564 open", the two-step PR on hold and the 7-tab client page fixed. Open questions: function count
+  updated (193 in code); new: the sales demo pages' lines, and the names #1560 left alone.
 
 ## 2026-12-01 — Nightly update
 

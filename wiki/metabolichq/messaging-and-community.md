@@ -1,8 +1,8 @@
 ---
 title: Messaging, community and notifications
 summary: Direct messages, multi-coach chats, photos, community feed, tagging and linking rules, push notifications, Deals
-updated: 2026-12-01
-sources: ["#1502", "#1261", "#1585", "#410", "#1086", "#1110", notes, CHANGELOG, mac-app README, "#420", "#334", "#533", "#1306", "#1464", CHANGELOG 2026-11-28]
+updated: 2026-12-02
+sources: ["#1503", "#1608", "#1502", "#1261", "#1585", "#410", "#1086", "#1110", notes, CHANGELOG, mac-app README, "#420", "#334", "#533", "#1306", "#1464", CHANGELOG 2026-11-28]
 ---
 
 # Messaging, community and notifications
@@ -29,7 +29,11 @@ sources: ["#1502", "#1261", "#1585", "#410", "#1086", "#1110", notes, CHANGELOG,
   with a feed name its clients see (never the group's own name). Community shows **Everyone** and the client's group
   feeds as a switcher. Only the group's clients, its coaches (Group Coaches among them; #1502), and head coaches read and post there; the
   group's coaches and head coaches moderate. A client who leaves loses access and their posts stay. Group feeds have
-  no workout posts, welcomes, topics or @mentions.
+  no workout posts, welcomes, topics or @mentions. The switcher only appears once a group's Own feed is on; Own feed
+  is one of the group's settings on the Groups page since #1502, which he confirmed fixed "group feeds don't show"
+  (#1503, closed Dec 1). A feed turned on while a client's app is open shows after they go Home or reload (#1503).
+- The badge by a member's name no longer goes missing after they visit Achievements: the member list waits for the
+  member card's own writes, as Messages does (#1608, PR #1634; same Firestore behaviour as #1261).
 - Reactions other than 👏 now make a notice (they were refused by the rules; fixed in #1110).
 - **Engagement badges** (#533, PR #1275, Nov 28): Have your say (polls), Expressive (reactions), Well-rounded
   (topics posted in), Welcome committee (first comments on new members' posts), Pinned (posts the coach pinned).

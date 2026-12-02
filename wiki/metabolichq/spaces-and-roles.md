@@ -1,8 +1,8 @@
 ---
 title: Spaces, coaches and roles
 summary: Multi-coach spaces, main coach vs team coaches, client assignment, coach vs client accounts, sign-up
-updated: 2026-12-01
-sources: [notes, "#699", "#1502", "PR #1525", "PR #1527", "#1135", "#1151", "#1171", "#410", "#1081", "#1086", "#1107", "#1110", "#1112", "#1095", "#1099", "#1033", "#1035", "#1059", "#1073", "#1076", "#1032", mac-app README, CHANGELOG, "#404", "#647", "#652", "#861", "#332", "#699", "#700", "#701", "#710", "#711", #753, #755, #788, #803, #808, #810, #861, #825]
+updated: 2026-12-02
+sources: ["#1623", notes, "#699", "#1502", "PR #1525", "PR #1527", "#1135", "#1151", "#1171", "#410", "#1081", "#1086", "#1107", "#1110", "#1112", "#1095", "#1099", "#1033", "#1035", "#1059", "#1073", "#1076", "#1032", mac-app README, CHANGELOG, "#404", "#647", "#652", "#861", "#332", "#699", "#700", "#701", "#710", "#711", #753, #755, #788, #803, #808, #810, #861, #825]
 ---
 
 # Spaces, coaches and roles
@@ -47,6 +47,8 @@ sources: [notes, "#699", "#1502", "PR #1525", "PR #1527", "#1135", "#1151", "#11
   copied to each new client approved from Nov 29. App steps tick themselves; the coach's own steps are ticked by
   hand. Shown on the client's Overview and Coach Home's Needs your attention (last 60 days). Groups don't get their
   own list yet (#332, CHANGELOG 2026-11-29).
+  For a one-on-one client, "Set their program" ticks only for a workout a coach built, never for the client's own
+  custom workout or added exercises (#1623 part 3, Dec 1; previously any day doc with the client ticked it).
 
 ## Client groups (#410)
 

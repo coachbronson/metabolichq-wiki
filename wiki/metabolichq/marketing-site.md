@@ -1,8 +1,8 @@
 ---
 title: metabolichq.app site and MPT page
 summary: The coach landing page, MPT page for individuals, branding demo widget, sales demo pages, blog, research and trust pages
-updated: 2026-12-01
-sources: ["#570", "#643", "#174", "#1506", "#1523", "#1569", "#1575", "PR #1516", "PR #1522", "PR #1599", CHANGELOG 2026-11-30, CHANGELOG 2026-12-01, "#1140", "#1238", "#1249", "#1289", "#1332", "#1355", "#1445", "#1236", "#1280", "#1282", "#1400", "#1452", CHANGELOG 2026-11-29, "#1121", "#1182", "#1185", "#1193", "#1105", "#1109", "#1043", "#1064", "#908", "#917", "#922", "#925", "#320", "#321", notes, site/ in mac-app, CHANGELOG, "#322", "#611", "#618", "#636", "#672", "#692", "#693", "#694", "#698", "#703", "#704", "#743", "#744", "#745", "#747", #781, "#319", "#865", "#866", "#871", site/trust.html]
+updated: 2026-12-02
+sources: ["#1650", "#1666", "#1564", "PR #1627", "PR #1687", "#570", "#643", "#174", "#1506", "#1523", "#1569", "#1575", "PR #1516", "PR #1522", "PR #1599", CHANGELOG 2026-11-30, CHANGELOG 2026-12-01, "#1140", "#1238", "#1249", "#1289", "#1332", "#1355", "#1445", "#1236", "#1280", "#1282", "#1400", "#1452", CHANGELOG 2026-11-29, "#1121", "#1182", "#1185", "#1193", "#1105", "#1109", "#1043", "#1064", "#908", "#917", "#922", "#925", "#320", "#321", notes, site/ in mac-app, CHANGELOG, "#322", "#611", "#618", "#636", "#672", "#692", "#693", "#694", "#698", "#703", "#704", "#743", "#744", "#745", "#747", #781, "#319", "#865", "#866", "#871", site/trust.html]
 ---
 
 # metabolichq.app site
@@ -12,7 +12,8 @@ sources: ["#570", "#643", "#174", "#1506", "#1523", "#1569", "#1575", "PR #1516"
   can sign up free now (it's not "prelaunch").
 - Sells Basic and Premium (see [Partner program](partner-program.md)); shows real screens and what's coming.
 - Pages: home, about, compare, research (citizen science, footer menu), security, trust, privacy, terms, releases,
-  `/mpt`, blog, `/coaches`, `/integrations`, `/developers` (Nov 30 – Dec 1). `llms.txt` for AI search.
+  `/mpt`, blog, `/coaches`, `/integrations`, `/developers` (Nov 30 – Dec 1), `/bring-your-clients` and
+  `/bring-your-programs` (Dec 1). `llms.txt` for AI search.
 - **Compare** (metabolichq.app/compare) has five products since Nov 22: CoachRx (OPEX Fitness) joined after
   TrueCoach, from coachrx.app and its help centre; "Not advertised" where no public mention was found (#908). The
   home page's compare call-out, FAQ and `llms.txt` name it too.
@@ -46,7 +47,13 @@ sources: ["#570", "#643", "#174", "#1506", "#1523", "#1569", "#1575", "PR #1516"
   Wearables (Oura) are left off (#1506).
 - **metabolichq.app/developers**: the public API docs, with the OpenAPI spec at /openapi.json and the API at
   /api/v1; a Developers link in every footer. Compare's Zapier row is Included ("Webhooks and API") and its MCP server
-  row Included (#174, PR #1599; #1506). See [Webhooks and API](webhooks-and-api.md).
+  row Included (#174, PR #1599; #1506). See [Webhooks and API](webhooks-and-api.md). Its footer has Contact like every
+  page (#174, PR #1687).
+- **Switching guides** (Dec 1), linked from /integrations and the portal Help: **metabolichq.app/bring-your-clients**
+  (bring clients' history over with an AI assistant or Client Data Import; #1564, #1666; see
+  [Importing client history](client-history-import.md)) and **metabolichq.app/bring-your-programs** (the program
+  template column by column, a static download at /program-template.csv, and a ready-made AI prompt with Copy;
+  #1650; see [Program import](program-import.md)). Neither names a competitor.
 - **Lead pages** (#643): each coach's Get in touch page (/contact/{space}), booking link (/book/{name}) and a lead's
   call (/call/{key}), in the coach's colours, out of search; two columns on a computer (#1569). See
   [Leads and discovery calls](leads-and-discovery-calls.md).
@@ -122,6 +129,10 @@ enforced policy (#704).
   waivers are coming (#746, #747). Since #781: no coach card or CCI Certified badge on Home (neither exists yet); the
   packages screen is the real **Choose a package** (What's included, **Continue to payment** to Stripe's checkout);
   the getting-started checklist is marked as example steps.
+- Dec 1 sync: the pages show the client tab bar, the Nutrition screen and the My Daily Focus card; Ovadia's groups and
+  CCI's coach directory now show as live (#1452, PR #1627). Waiting on him: Ovadia's "reports for their HR team come
+  next", CCI's "Your sales page — Coming" (Leads now gives coaches a Get in touch page and booking link), and whether
+  a CCI badge is planned (see the log's Open questions).
 - The daily help-review Claude job keeps these pages in step with the app (#1452; see
   [Help and how-to](help-and-howto.md)).
 - Partners show "on MetabolicHQ" / "Provided by MetabolicHQ", not on MPT (#703). Prospects:

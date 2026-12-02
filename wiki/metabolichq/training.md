@@ -1,8 +1,8 @@
 ---
 title: Training (workouts, programs, swaps)
 summary: Programs, workout logging, swaps and usual swaps, moving workouts, notifications, reports, exercise library
-updated: 2026-11-30
-sources: ["#1148", "#1174", "#1208", "#1212", "#1220", "#970", "#1009", "#1010", "#1017", "#1038", "#1052", "#930", notes, CHANGELOG, mac-app README, "#172", "#478", "#479", "#655", "#847", "#848", "#863", "#864", "#1296", "#1336", "#1451", CHANGELOG 2026-11-29]
+updated: 2026-12-02
+sources: ["#1623", "#1642", "#1638", "#1637", "#1651", "#1650", CHANGELOG 2026-12-01, "#1148", "#1174", "#1208", "#1212", "#1220", "#970", "#1009", "#1010", "#1017", "#1038", "#1052", "#930", notes, CHANGELOG, mac-app README, "#172", "#478", "#479", "#655", "#847", "#848", "#863", "#864", "#1296", "#1336", "#1451", CHANGELOG 2026-11-29]
 ---
 
 # Training
@@ -18,7 +18,8 @@ sources: ["#1148", "#1174", "#1208", "#1212", "#1220", "#970", "#1009", "#1010",
   handout; no videos yet, the handout's pictures come later). At the end of a program, ask if they want something
   more challenging.
 - Every workout has scaling and equipment options, so no minimum equipment or experience level is promised.
-- Program loading and import rules: [Program library import](program-library-import.md).
+- Program loading and import rules: [Program library import](program-library-import.md). Any coach can import a
+  program from the standard spreadsheet template or an AI assistant: [Program import](program-import.md) (#1650, done Dec 2).
 - **Program assignment** (#863, done in PR #1313, Nov 28): coaches assign a program to one client, a group or
   everyone (Programs → Assign, a client's page → Change program, Groups → Assign a program / Change / Stop, and
   "Assign it now?" when a program goes live). A check first shows who switches and from which program; a group's
@@ -41,10 +42,24 @@ sources: ["#1148", "#1174", "#1208", "#1212", "#1220", "#970", "#1009", "#1010",
   the first set, score or tick on today's workout; a **Finish workout** button sits under the day's last card (on a
   past day it closes the day and asks for the time). The wrap-up shows Started and Length (Change start while it
   runs), checked against the session limit; Wrap-up on the card reopens it to edit later. Coaches see the time but
-  don't edit it. Saved sessions hold start and end. (Previously a "Start your workout now?" nudge, Nov 25.)
+  don't edit it. Saved sessions hold start and end. (Previously a "Start your workout now?" nudge, Nov 25.) Length is
+  an hours box and a minutes box either side of a fixed ":", so it takes hours on any phone (#1637, #1651).
 - Cards by type (Warm-up, Strength, Metcon, Accessory, Cool-down), timers (For Time, AMRAP, EMOM, Tabata), session
   timer with a 2.5-hour limit, weight carry-forward, per-side / alternating reps, units from Profile, PR references.
 - Clients can build their own workouts (visible only to them).
+- **+ Add exercise** (#1623, done Dec 1, v8.131.0; his rules of Dec 1): a client adds one exercise to any day they open
+  (today, ahead, past, a rest day, a skipped day): exercise, sets, reps, load, Total or Per side, a note. Added
+  exercises go after every other card, in the order added, on one untitled card (its log key is "Added exercises"),
+  each tagged **Added by you**, logged like any other set, with **Remove** instead of Swap and Skip. One of each
+  exercise a day, at most 20. They're saved in the client's own day doc tagged `added`. They stay on their day when
+  the workout is skipped or moved, and never change the programmed workout. Coaches see them marked **Added by the
+  client**, read-only, in the app and the portal (log, One-on-one calendar, the day's editor and preview); a coach's
+  save, move or delete keeps them, they're never copied, pasted or saved to a program, and a day with only them can
+  be built on but not deleted. The new-client checklist's "Set their program" ticks only for a workout a coach built
+  (CHANGELOG 2026-12-01).
+- **Links in a coach's notes** on a block or an exercise are tappable, with ▶ Watch video for YouTube links played in
+  the app, like the day's instructions; notes on a combined box (e.g. a metcon) now show in the app (#1650 part 4,
+  v8.135.0).
 - A card's **Skip** and **Undo** (e.g. the whole Warm-up) crashed with "reading 'original'" and didn't save until
   8.68.2 fixed it (#655). An end-to-end journey now uses every button, field and display on the workout screen
   (#657 stage 2).
@@ -68,9 +83,11 @@ sources: ["#1148", "#1174", "#1208", "#1212", "#1220", "#970", "#1009", "#1010",
 
 ## Every day opens; Skip this workout
 
-- Every day opens (#970, reported by him as critical Nov 24; PR #1009, Nov 25): a rest day is a card that opens, and a
-  client can pick any day from today through "Show workouts for" (a coach any day). An empty day offers **+ Create
-  custom workout**.
+- Every day opens (#970; #1638, #1642, done Dec 1): ‹ › step one calendar day at a time, rest days included, from a
+  week back through "Show workouts for", greyed at either end; Pick a day reaches any day in that window, past empty
+  days included, so a missed workout is logged on its own date. An empty day offers **+ Add exercise** and **+ Create
+  custom workout** (a custom workout made on a past day is saved on that day). Today opens today, even on a rest day; a
+  coach can open any day. (Previously from today through "Show workouts for" only, #1009.)
 - **Skip this workout** (his addition): skips the whole programmed workout in one tap; the day says "You skipped …"
   with **Bring it back**, the week tags it Skipped, and the client's own workout for that day shows instead. The
   coach's views say "Skipped this day's programmed workout to do their own". Refused once anything that day is
@@ -79,7 +96,8 @@ sources: ["#1148", "#1174", "#1208", "#1212", "#1220", "#970", "#1009", "#1010",
 - The end-of-session wrap-up says the rating, effort and notes are shared with the coach (#1017, #1052).
 - Habit streaks earn achievements under **Habits** (v8.87.0; see [My Daily Focus](my-daily-focus.md), #1174).
 - Leaving Workouts while a swap, skip or Training at change is still saving no longer pulls the client back
-  (#1208, done in PR #1496, Nov 29). Also fixed from the audit (#805): a tap under Reports' "avg"
+  (#1208, done in PR #1496, Nov 29), and coming straight back to a day whose change is still saving shows the
+  change (#1208, PR #1647, Dec 1). Also fixed from the audit (#805): a tap under Reports' "avg"
   label now reaches the week (#1212); the app's unreachable coach workout-edit parts and Program for picker were
   removed, since coaches program in the portal (#1220); Pick a day works on a computer (#1224) (PR #1386).
 

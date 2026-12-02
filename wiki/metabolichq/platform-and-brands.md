@@ -1,8 +1,8 @@
 ---
 title: MetabolicHQ, MPT and the brands
 summary: What MetabolicHQ is, how it relates to MPT and Coach Bronson, mission, positioning and branding
-updated: 2026-12-01
-sources: ["#1560", "#1517", "PR #1606", notes, mac-app README, CHANGELOG, "#618", "#703", "#705", "#706", "#707", Google Drive]
+updated: 2026-12-02
+sources: ["PR #1606", "#1560", "#1517", "PR #1606", notes, mac-app README, CHANGELOG, "#618", "#703", "#705", "#706", "#707", Google Drive]
 ---
 
 # MetabolicHQ, MPT and the brands
@@ -56,8 +56,10 @@ coach's, so he sees what they see. Platform-level functions sit under **Platform
 - **Shared text says MetabolicHQ, not MPT's name** (#1560, Nov 30 – Dec 1): partner coach emails and PDFs, MPT Coach's
   and the call-notes AI prompts, Google Calendar call entries (the call's own space, #1517), the paused-space portal
   screen, the app's title before a space loads, the fallback for a brand with no business name, and a signed waiver's
-  header ("{business} · MetabolicHQ"). MPT's own space keeps its look and name. The last part, two-step authenticator
-  entries named MetabolicHQ, is PR #1606, on hold for its full end-to-end run (#1560).
+  header ("{business} · MetabolicHQ"). MPT's own space keeps its look and name, and new two-step authenticator entries are
+  named MetabolicHQ (his call Nov 30; PR #1606). #1560 closed Dec 1. Left alone on purpose, for him to change if he
+  wants: the partner agreement's legal text and PDF header (it names the parties), MPT's own default look, and Help's
+  two-step FAQ naming Coach Bronson (#1560).
 
 ## Related
 

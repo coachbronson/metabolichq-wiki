@@ -1,8 +1,8 @@
 ---
 title: Acquisition readiness
 summary: How mature MetabolicHQ would look to a buyer (#620), the owner's accepted risks, what's still open, and the code split
-updated: 2026-11-30
-sources: [CHANGELOG 2026-11-29, "#1137", "#1143", "#1145", "#1128", "#1133", "#1153", "#1157", "#1162", "#1190", "#1197", "#927", "#512", "#1105", "#1109", "#1111", "#1113", "#681", "#1005", "#620", "#381", "#558", "#575", "#907", "#909–#916", "#320", "#321", "#921", "#924", "#926", "#928", "#939", "#940", CHANGELOG 2026-11-18, CHANGELOG 2026-11-19, "#718–#741", CHANGELOG 2026-11-20, CHANGELOG 2026-11-21, #750, #758, #762–#780, #805, #809, "#815–#878", "#882", "#895", "#898", "#900–#905", CHANGELOG 2026-11-22]
+updated: 2026-12-02
+sources: ["#1659", CHANGELOG 2026-11-29, "#1137", "#1143", "#1145", "#1128", "#1133", "#1153", "#1157", "#1162", "#1190", "#1197", "#927", "#512", "#1105", "#1109", "#1111", "#1113", "#681", "#1005", "#620", "#381", "#558", "#575", "#907", "#909–#916", "#320", "#321", "#921", "#924", "#926", "#928", "#939", "#940", CHANGELOG 2026-11-18, CHANGELOG 2026-11-19, "#718–#741", CHANGELOG 2026-11-20, CHANGELOG 2026-11-21, #750, #758, #762–#780, #805, #809, "#815–#878", "#882", "#895", "#898", "#900–#905", CHANGELOG 2026-11-22]
 ---
 
 # Acquisition readiness (#620, closed Nov 27)
@@ -175,7 +175,10 @@ answer key is what the system says, not the old `audit-intake` list. Finish line
   (3,009 controls, displays and data-layer calls; 150 Cloud Functions; 141 data paths; 30 role and space pairs; 69
   outside hosts; 34 secrets; 59 workflows; 46 schedules; 21 rules sections; 138 wiki use cases). Code-level checks:
   no findings (PR #1162). Each row's expected result and result: `node tools/audit-results.mjs` (CHANGELOG
-  2026-11-28). (Previously an inventory Sheet was planned.)
+  2026-11-28). (Previously an inventory Sheet was planned.) **Refreshed every 30 days** at 10 PM Eastern from Dec 2,
+  2026 by the Claude job `monthly-inventory` (his ask, Dec 1): it rebuilds the inventory and results, compares them
+  with the saved ones (new, gone, newly untested), checks wiring findings and opens an issue for each real one,
+  commits the record in a low-risk PR and always emails him its report (#1659).
 - **Checks so far** (Nov 27–28, hand-run, read-only workflows): all 46 scheduled jobs fine and all 16 declared
   secrets present on both projects; 130 of 130 staging function calls (refusals and four working calls); 10 of 10
   outside services answer with the right kind of key (staging Stripe test-only, production live; Resend send-only);

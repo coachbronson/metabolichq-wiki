@@ -12,22 +12,23 @@ mac-app's change log, which the nightly update reads; [`inbox.md`](inbox.md) is 
 - [Spaces and roles](wiki/metabolichq/spaces-and-roles.md) — spaces, Main / Head coach / Coach roles and Remove from team, the new-client checklist, client groups (#410, done), who can change the brand, business name and main-coach changes, client assignment, coach vs client accounts, sign-up, demo spaces
 - [Partner program](wiki/metabolichq/partner-program.md) — tiers and pricing, Premium add-on, agreement, client waiver, onboarding, coach payments and packages
 - [MPT memberships](wiki/metabolichq/mpt-membership.md) — $47.99/$450 plan, trial, coupons, launch targets, test accounts, Masters Collective shutdown
-- [Training](wiki/metabolichq/training.md) — programs and program assignment, logging, session times, swaps and usual swaps, moving workouts, notifications, reports, exercise library
+- [Training](wiki/metabolichq/training.md) — programs and program assignment, logging, + Add exercise, session times, swaps and usual swaps, moving workouts, notifications, reports, exercise library
 - [Program library import](wiki/metabolichq/program-library-import.md) — importing his 2017–2018 programming; review-before-publish
+- [Program import](wiki/metabolichq/program-import.md) — any coach imports a program from the standard spreadsheet template or an AI assistant: review, new draft, videos, Undo, /bring-your-programs
 - [Nutrition](wiki/metabolichq/nutrition.md) — macro rules (fat and carbs as limits), calories opt-in, the + add sheet and food log, electrolytes, whole-food %, macro calculator, recipes
 - [Biometrics and signals](wiki/metabolichq/biometrics-and-signals.md) — metrics (incl. phase angle, visceral fat), self check-ins (custom check-in per space, private notes, reminders), signals/patterns (incl. body comp signals), AI-on-device-data rule
 - [My Daily Focus](wiki/metabolichq/my-daily-focus.md) — the client's daily page of goals, habits and the check-in; his limits; the coach's Goals & habits tab and habit report; habit-streak achievements
 - [Wearables](wiki/metabolichq/wearables.md) — sync status; Open Wearables vs managed service; Oura and Samsung decisions
 - [AI assistants](wiki/metabolichq/ai-assistants.md) — coaches connect Claude/ChatGPT to MetabolicHQ (MCP server): who can, reads, confirmed and held actions, approvals, logs, limits, clause 8.9, the portal's Integrations page
 - [Webhooks and API](wiki/metabolichq/webhooks-and-api.md) — coaches connect Zapier, Make, HubSpot, GoHighLevel: events, keys, limits, clause 8.10, metabolichq.app/developers; health data never leaves
-- [Importing client history](wiki/metabolichq/client-history-import.md) — a returning client's signed export (client's Allow, 2-year receipts) and imports from other apps through AI assistants (review, swap or keep, undo)
+- [Importing client history](wiki/metabolichq/client-history-import.md) — a returning client's signed export (client's Allow, 2-year receipts) and imports from other apps through AI assistants or Client Data Import (spreadsheet; review, swap or keep, undo, Imported tag, /bring-your-clients)
 - [MPT Coach](wiki/metabolichq/mpt-coach.md) — the AI coach: access, safety, privacy, limits, model, sources
 - [Coaching calls](wiki/metabolichq/coaching-calls.md) — in-app video, recording/transcripts, AI notes, group calls (recorded with consent, coaches-only notes), scheduling and calendar sync
 - [Leads and discovery calls](wiki/metabolichq/leads-and-discovery-calls.md) — the portal's Leads page, discovery calls with guests, the public booking link and Get in touch page
 - [Messaging and community](wiki/metabolichq/messaging-and-community.md) — DMs and voice notes, multi-coach chats, community and its badges, @ and / linking, push, Deals
 - [Progress photos](wiki/metabolichq/progress-photos.md) — photo sets in the app, only the client and their own assigned coach, compare, comments, reminders
 - [Resources and files](wiki/metabolichq/resources-and-files.md) — resource libraries, worksheets, timed release (incl. drip for existing clients), private shared files
-- [Coach portal](wiki/metabolichq/coach-portal.md) — menus (Today · Coaching · Your business), Help, Security page, Your brand, Groups, Space settings (achievements, checklist), client page and SOAP notes, custom reports, Integrations, Leads, Backlog roadmap, demo data, Costs, Performance, Releases, Social
+- [Coach portal](wiki/metabolichq/coach-portal.md) — menus (Today · Coaching · Your business), Help, Security page, Your brand, Groups, Space settings (achievements, checklist), client page and SOAP notes, custom reports, Integrations, Leads & calls, Backlog roadmap, demo data, Costs, Performance, Releases, Social
 - [MetHQ Monitor](wiki/metabolichq/methq-monitor.md) — phone ops view: dashboards, Security, Quality (incl. Claude jobs and reminders), Service status, Releases, "Fix this" Claude menus
 - [Security](wiki/metabolichq/security.md) — security events and sign-in alerts, Security page, code scanning and reviewed exceptions, Turnstile (App Check and lockout deferred), enforced CSP, Google Cloud accounts (no Editor, the account list), open work
 - [Coach directory](wiki/metabolichq/coach-directory.md) — the free public directory at metabolichq.app/coaches: listings on Your brand, MPT featured, the owner's review page
@@ -37,7 +38,7 @@ mac-app's change log, which the nightly update reads; [`inbox.md`](inbox.md) is 
 - [Help and how-to](wiki/metabolichq/help-and-howto.md) — Help page, How-to videos, What's new, status FAQ, support, review after e2e runs
 - [metabolichq.app site](wiki/metabolichq/marketing-site.md) — coach landing page, stack cost calculator, sales demo at /demo, branding widget, MPT page, Compare, Privacy/Terms, releases page, prospect demo pages (Kiltz, Ovadia, CCI), MetHQ blog
 - [MetabolicHQ content](wiki/metabolichq/methq-content.md) — messaging framework (one claim, five pillars), homepage "Replace your stack", social (founder voice, auto-publishing, weekly review), feature spotlights, the MetabolicHQ newsletter, blog rules and topic queue
-- [Acquisition readiness](wiki/metabolichq/acquisition-readiness.md) — how mature MetabolicHQ looks to a buyer (#620), accepted risks (incl. Nov 22 calls), status by section, the track record, #620 closed at about 3 of 5, splitting the big files, the 2026 full functional audit (#805)
+- [Acquisition readiness](wiki/metabolichq/acquisition-readiness.md) — how mature MetabolicHQ looks to a buyer (#620), accepted risks (incl. Nov 22 calls), status by section, the track record, #620 closed at about 3 of 5, splitting the big files, the 2026 full functional audit (#805) and the inventory refreshed every 30 days
 - [System documentation](wiki/metabolichq/system-documentation.md) — where the SSP, config, change, resource and O&M plans the detailed system design, Engineer Onboarding Guide and Incident Response Procedure live (Google Drive); last-reviewed dates
 - [Roadmap and backlog](wiki/metabolichq/roadmap-and-backlog.md) — where the backlog lives, snapshot of open work, roadmap shape
 
@@ -54,8 +55,8 @@ mac-app's change log, which the nightly update reads; [`inbox.md`](inbox.md) is 
 
 ## Rules
 
-- [Engineering rules](wiki/rules/engineering-rules.md) — plan first, branches, one area per PR, blast radius, the merge queue, the auto-code skill, follow-on work in the PR, testing (a wrong result is never a pass; the yearly full functional audit), type checking, naming work by its issue, opening issues with their labels, release notes, scheduled jobs, outside services, issues, priorities
-- [Writing and brand rules](wiki/rules/writing-and-brand-rules.md) — no "practice", no "fuel" for food, captchas, addresses, senders
+- [Engineering rules](wiki/rules/engineering-rules.md) — plan first, branches, one area per PR, blast radius, the merge queue, the auto-code skill, follow-on work in the PR, never closing a bug that isn't fixed, testing (a wrong result is never a pass; the yearly full functional audit), type checking, naming work by its issue, opening issues with their labels, release notes, scheduled jobs, outside services, issues, priorities
+- [Writing and brand rules](wiki/rules/writing-and-brand-rules.md) — no "practice", no "fuel" for food, no privacy hedges in marketing, captchas, addresses, senders
 - [Programming conventions](wiki/rules/programming-conventions.md) — workout-entry conventions and swap standards
 
 ## People

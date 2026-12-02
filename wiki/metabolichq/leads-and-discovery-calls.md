@@ -1,8 +1,8 @@
 ---
 title: Leads and discovery calls
-summary: The portal's Leads page for people who aren't clients yet, discovery calls with guests, the public booking link and Get in touch page
-updated: 2026-12-01
-sources: ["#643", "PR #1541", "PR #1546", "PR #1551", "PR #1557", "PR #1570", "PR #1602", "v8.119.0", CHANGELOG 2026-11-30, CHANGELOG 2026-12-01]
+summary: The Leads tab of the portal's Leads & calls page for people who aren't clients yet, discovery calls with guests, the public booking link and Get in touch page
+updated: 2026-12-02
+sources: ["#1667", "#643", "PR #1541", "PR #1546", "PR #1551", "PR #1557", "PR #1570", "PR #1602", "v8.119.0", CHANGELOG 2026-11-30, CHANGELOG 2026-12-01]
 ---
 
 # Leads and discovery calls
@@ -21,7 +21,10 @@ hours after its staging pass unless he tapped Promote now.
 - **The booking link is off** until the coach turns it on: 15, 20 or 30 minutes, inside their call hours.
 - Each space gets a hosted **Get in touch** page (name, email, phone, message, spam check).
 
-## The Leads page (portal → Your business → Leads)
+## The Leads tab (portal → Your business → Leads & calls)
+
+- Since Dec 1 Leads and the calls calendar are one page, **Leads & calls**, with tabs Calendar · Leads; it opens on
+  Leads. A space with calls turned off has just Leads, with no Book discovery call (#1667, v8.133.0).
 
 - Head coaches and the main coach see every lead in the space; other coaches see the leads assigned to them. Head
   coaches assign (#643).

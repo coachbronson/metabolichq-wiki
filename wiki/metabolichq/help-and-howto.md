@@ -1,8 +1,8 @@
 ---
 title: Help, how-to videos and support
 summary: The app's Help page, tagged how-to videos, Ask MPT Coach, support tickets, review rules after e2e runs
-updated: 2026-11-30
-sources: ["#1129", "#1168", "#1174", "#1214", "#1085", "#998", "#1036", "#1040", "#972", "#951", "#910", "#918", "#920", "#925", "#320", "#321", notes, mac-app CLAUDE.md, public/js/help.js, e2e/howto/, "#616", "#618", "#645", "#649", "#654", "#655", "#685", "#700", "#701", "#722", "#834", "#872", "#840", "#885", "#1335", "#1407", "#1484", "#1452", CHANGELOG 2026-11-29]
+updated: 2026-12-02
+sources: ["#1625", "#1129", "#1168", "#1174", "#1214", "#1085", "#998", "#1036", "#1040", "#972", "#951", "#910", "#918", "#920", "#925", "#320", "#321", notes, mac-app CLAUDE.md, public/js/help.js, e2e/howto/, "#616", "#618", "#645", "#649", "#654", "#655", "#685", "#700", "#701", "#722", "#834", "#872", "#840", "#885", "#1335", "#1407", "#1484", "#1452", CHANGELOG 2026-11-29]
 ---
 
 # Help, how-to videos and support
@@ -69,6 +69,10 @@ sources: ["#1129", "#1168", "#1174", "#1214", "#1085", "#998", "#1036", "#1040",
   and recipes (PR #1469, #334, #356), and "Did you know?" how-tos for clients and coaches (CHANGELOG 2026-11-29).
 - Help's app tour says Home shows "your coach's deals and discount codes when your coach has added some" (#1168, done
   in PR #1492; previously it said Coach Bronson's deals to every client).
+- **Help review Dec 1** (#1625, 8.131.1): Settings on a phone is a short index of groups (Notifications, Workouts &
+  timer, Nutrition, Units & look, Devices & calendar, Privacy & security) and Help names the group in every Settings
+  path; the portal Help names the client page's sub-tabs. Still to fix in the app: the Settings index's "Units & look"
+  row says "Theme, units and the daily quote", though the daily quote was removed (#1625).
 - **The daily help-review Claude job (7:45 AM) also keeps the sales demo pages in sync** (#1452, PR #1453; owner's
   ask, Nov 29): it checks every page in `site/demos/` (Kiltz, Ovadia, CCI, any new one) against the day's app and
   portal changes (names and screens match today's app; shipped features lose "Coming"; nothing unbuilt shown as live;

@@ -1,8 +1,8 @@
 ---
 title: Security
 summary: Security events and sign-in alerts (alert-only), Security page, scanning, App Check/Turnstile, enforced Content-Security-Policy, staging account, open work
-updated: 2026-12-01
-sources: ["#1521", "#570", "#643", "#602", "#174", "#634", "#1575", "#1229", "#256", "#1491", "#861", "#1171", "#1173", "#1174", "#1095", "#491", "#1125", "#1111", "#1113", "#1110", "#1033", "#1046", "#1059", "#1073", "#1000", "#1020", "#989", "#952", "#964", "#966", "#940", "#941", "#942", "#928", notes, "#512", "#514", "#515", "#548", "#619", "#624", "#626", "#638", "#550", "#558", "#595", "#322", "#613", "#676", "#678", "#671", "#684", "#690–#693", "#697", "#702", "#704", "#708", "#716", "#717", "#720", "#729", "#730", "#736", "#737", "#740", "#741", CHANGELOG, docs/security, #756, #759, #760, #761, #768, #783, #816, "#817–#830", #853, #854, #855, #866, #867, #870]
+updated: 2026-12-02
+sources: ["#1560", "#1521", "#570", "#643", "#602", "#174", "#634", "#1575", "#1229", "#256", "#1491", "#861", "#1171", "#1173", "#1174", "#1095", "#491", "#1125", "#1111", "#1113", "#1110", "#1033", "#1046", "#1059", "#1073", "#1000", "#1020", "#989", "#952", "#964", "#966", "#940", "#941", "#942", "#928", notes, "#512", "#514", "#515", "#548", "#619", "#624", "#626", "#638", "#550", "#558", "#595", "#322", "#613", "#676", "#678", "#671", "#684", "#690–#693", "#697", "#702", "#704", "#708", "#716", "#717", "#720", "#729", "#730", "#736", "#737", "#740", "#741", CHANGELOG, docs/security, #756, #759, #760, #761, #768, #783, #816, "#817–#830", #853, #854, #855, #866, #867, #870]
 ---
 
 # Security
@@ -10,6 +10,9 @@ sources: ["#1521", "#570", "#643", "#602", "#174", "#634", "#1575", "#1229", "#2
 - Two-step sign-in for coaches; staging's two-step is authenticator-app codes only, no text codes (#952). When start-up
   is refused for the owner's email (no account record yet), the app shows the two-step set-up or "Sign in again"
   screen instead of a raw permission error; the rules didn't change (#964, #966).
+- Two-step (TOTP) set-ups are named **MetabolicHQ** in authenticator apps since Dec 1 (his call, Nov 30); entries set
+  up earlier still say "Metabolic Performance Training" and keep working, since the name is only a label (#1560, PR
+  #1606, full end-to-end run 149/149).
 - **#512 closed Nov 26** (nightly scan #513, monitoring stages A and B #514, Security page #515 done). Its two open
   parts are **deferred** (his call, Nov 26: not enough real usage yet to know what normal looks like): automatic
   lockout and Unlock (#514 stage C) in **#1111**, and App Check with Turnstile in **#1113**; both security, priority

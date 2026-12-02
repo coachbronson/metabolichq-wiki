@@ -1,8 +1,8 @@
 ---
 title: AI assistants (MCP server) and Integrations
 summary: Coaches connect their own AI assistant (Claude, ChatGPT) to MetabolicHQ: who can, what it reads, confirmed vs held actions, approvals, logs, limits, the agreement clause, the portal's Integrations page
-updated: 2026-12-01
-sources: ["#1564", "#174", "#1506", "PR #1520", "PR #1583", "PR #1594", "#256", "#1491", "#1498", "#1343", "#1309", "#1506", "#742", "v8.110.0", CHANGELOG 2026-11-28, CHANGELOG 2026-11-29, CHANGELOG 2026-11-30, functions/fn-mcp.js, notes]
+updated: 2026-12-02
+sources: ["#1650", "#1623", "#1667", "#1564", "#174", "#1506", "PR #1520", "PR #1583", "PR #1594", "#256", "#1491", "#1498", "#1343", "#1309", "#1506", "#742", "v8.110.0", CHANGELOG 2026-11-28, CHANGELOG 2026-11-29, CHANGELOG 2026-11-30, functions/fn-mcp.js, notes]
 ---
 
 # AI assistants (MCP server)
@@ -30,6 +30,8 @@ AI coach inside the client app.
 - Clients, a client summary, training log, nutrition (calories only when the client has them on), biometrics,
   check-ins (shared notes only), goals and habits as the client sees them (#1309), program days, the exercise library;
   the backlog for the platform owner only (#256 part 2, tools v1).
+- `program_days` marks each one-on-one row's `source` (coach, built by the client, added by the client), and
+  `training_log` notes when a day's "Added exercises" were the client's own (#1623 part 3, within tools version 7).
 - Tools v3 add free times and calls, groups, resources (never file contents), Community and call notes; a transcript
   only when asked for (#1491 part A). Community is read by Eastern day (#1491, CHANGELOG 2026-11-30).
 - **Calendar reads use MetabolicHQ's own data only**, no Google Calendar or iCal, and every answer says to confirm the
@@ -78,13 +80,16 @@ AI coach inside the client app.
 
 - The portal menu's "AI assistants" (Your business) is now **Integrations**: AI assistants first (updates need no
   download: ChatGPT refreshes the connector, Claude starts a new chat), then **Other connections**: Google Calendar
-  (Calls → Calendar sync), wearables (clients connect them in the app), Stripe payments (#1498, PR #1513, CHANGELOG 2026-11-30). Since Nov 30 a **Webhooks and API** section sits between
+  (Leads & calls → Calendar → Calendar sync), wearables (clients connect them in the app), Stripe payments (#1498, PR #1513, CHANGELOG 2026-11-30). Since Nov 30 a **Webhooks and API** section sits between
   AI assistants and Other connections (#174; see [Webhooks and API](webhooks-and-api.md)), and the Wearables card says
   device connections are coming, naming no device (his call; PR #1520). (Previously a line said "Zapier and more are
   coming".)
 - **Imports (tools version 7, #1564):** a coach's assistant can bring clients' history in from other apps
   (objective data only), always held for the coach's review page on Integrations, with swap or keep for unmatched
   exercises and Undo for 30 days. See [Importing client history](client-history-import.md).
+- **Program imports (tools version 8, #1650, Dec 1):** `program_import_start`, `program_import_add` (300 rows a call),
+  `program_import_preview`, `program_import_submit` bring a whole program in from the standard template as a new
+  draft program, held for the coach's review like history imports. See [Program import](program-import.md).
 - metabolichq.app/integrations lists what connects today (#1506, done Nov 30; see
   [metabolichq.app site](marketing-site.md)). Open: the MCP skill toolkit (#742, needs his decision; see
   [Partner program](partner-program.md)).

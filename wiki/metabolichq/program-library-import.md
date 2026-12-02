@@ -1,8 +1,8 @@
 ---
 title: Program library import (2017–2018 programming)
 summary: How his old programming library is converted into MPT program days, review-before-publish, import rules
-updated: 2026-11-17
-sources: [notes, skill mpt-program-import, CHANGELOG, "#653"]
+updated: 2026-12-02
+sources: [notes, skill mpt-program-import, CHANGELOG, "#653", "#1650"]
 ---
 
 # Program library import
@@ -35,8 +35,10 @@ normalize it (previously ran imports himself). Skill: **`mpt-program-import`**.
 
 **MPT Body Weight Training** and **Machine Masters** are imported as templates, each under its own rule set (not the
 main program's). Ideas under consideration: a workout-instructions field at the start of each day, hyperlinks in the
-exercise field, a reusable workout-sheet template (#267).
+exercise field, a reusable workout-sheet template (#267). Since then: a day's instructions take links, links in
+exercise notes are tappable (#1650 part 4), and the standard program template for every coach is
+[Program import](program-import.md) (#1650, done Dec 2; #267 was folded into #1564 on Nov 30).
 
 ## Related
 
-[Training](training.md)
+[Training](training.md) · [Program import](program-import.md)

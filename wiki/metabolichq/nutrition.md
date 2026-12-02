@@ -1,8 +1,8 @@
 ---
 title: Nutrition (food diary and macros)
 summary: Macro rules, targets, calories opt-in, food diary layout, whole-food %, electrolytes, macro calculator, recipes
-updated: 2026-11-30
-sources: ["#981", CHANGELOG 2026-11-24, notes, CHANGELOG, "#355", "#356", "#335", "#666", "#858", "#1447", "#1296", "v8.101.0", CHANGELOG 2026-11-28, CHANGELOG 2026-11-29]
+updated: 2026-12-02
+sources: ["#1639", "#1653", "#1564", "#981", CHANGELOG 2026-11-24, notes, CHANGELOG, "#355", "#356", "#335", "#666", "#858", "#1447", "#1296", "v8.101.0", CHANGELOG 2026-11-28, CHANGELOG 2026-11-29]
 ---
 
 # Nutrition
@@ -42,6 +42,11 @@ Shipped as major version 4.0. Included in the base membership; partner coaches g
 - "Food diary" is called **Nutrition** in the menu and Help (#1296, CHANGELOG 2026-11-28).
 - ‹ Back from a food returns to the day on screen, however the day was changed (‹ ›, Today, the calendar, Copy day
   to today) (#666 fixed Nov 24 by #981; previously it could land on an earlier day and log the next food there).
+- **Scan** asks the phone for a 1080p camera stream and continuous autofocus (where the phone allows it), so small
+  barcode labels read; no zoom or tap to focus (his call, Dec 1; #1639, PR #1641).
+- Home's Nutrition tile says **Carbs (t)** so it fits on one line (#1653).
+- Imported reported intake (a coach's history import) shows as Imported, read-only, and doesn't count toward food
+  logging streaks (#1564; see [Importing client history](client-history-import.md)).
 - Food data: USDA and FatSecret APIs; 7-day search cache (revisit once usage is known).
 
 ## Whole-food %

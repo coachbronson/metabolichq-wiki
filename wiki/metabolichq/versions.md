@@ -1,18 +1,18 @@
 ---
 title: Versions and release history
 summary: Version scheme, what each major version introduced, current version, release process after beta
-updated: 2026-12-01
-sources: ["v8.128.0", "#1521", CHANGELOG 2026-11-30, CHANGELOG 2026-12-01, "#570", "#602", "#634", "#643", "#699", "#174", "#1537", "#1564", "v8.110.0", "#256", "#1163", "#1421", "#1472", CHANGELOG 2026-11-29, "#1174", "#1183", "#1205", "#1210", "#1213", "#1134", "#1136", "#1138", "#1139", "#1129", "#1163", CHANGELOG 2026-11-27, CHANGELOG 2026-11-28, "#1081", "#1085", "#1086", "#1093", "#1107", "#1110", "#1112", "#410", "#575", "#603", "#681", "#1005", "#1017", "#1020", "#1022", "#1024", "#1025", "#1026", "#1035", "#1052", "#1073", "#1076", "#993", "#996", "#999", "#1004", "#1068", "#1069", CHANGELOG 2026-11-25, CHANGELOG 2026-11-26, "#666", "#681", "#960", "#967", "#971", "#973", "#975", "#976", "#977", "#978", "#979", "#983", CHANGELOG 2026-11-24, "#951", "#956", "#960", "#962", "#964", "#966", "#967", CHANGELOG 2026-11-23, "#919", "#920", "#922", "#925", "#928", "#939", "#946", CHANGELOG 2026-11-22, CHANGELOG, public/js/config.js, notes, "#575", "#320", "#645", "#649", "#653", "#654", "#655", "#681", "#700", "#701", "#722", "#620", #751–#755, #806, CHANGELOG 2026-11-20, CHANGELOG 2026-11-21, "#815–#849", "#865", "#872", "#874", "#878", "#880", "#883", "#891", "#893", "#897", "#902", "#904", "#905"]
+updated: 2026-12-02
+sources: ["#1650", "#1623", "#1564", "#1667", "#1625", public/js/releasenotes.js, CHANGELOG 2026-12-02, "v8.128.0", "#1521", CHANGELOG 2026-11-30, CHANGELOG 2026-12-01, "#570", "#602", "#634", "#643", "#699", "#174", "#1537", "#1564", "v8.110.0", "#256", "#1163", "#1421", "#1472", CHANGELOG 2026-11-29, "#1174", "#1183", "#1205", "#1210", "#1213", "#1134", "#1136", "#1138", "#1139", "#1129", "#1163", CHANGELOG 2026-11-27, CHANGELOG 2026-11-28, "#1081", "#1085", "#1086", "#1093", "#1107", "#1110", "#1112", "#410", "#575", "#603", "#681", "#1005", "#1017", "#1020", "#1022", "#1024", "#1025", "#1026", "#1035", "#1052", "#1073", "#1076", "#993", "#996", "#999", "#1004", "#1068", "#1069", CHANGELOG 2026-11-25, CHANGELOG 2026-11-26, "#666", "#681", "#960", "#967", "#971", "#973", "#975", "#976", "#977", "#978", "#979", "#983", CHANGELOG 2026-11-24, "#951", "#956", "#960", "#962", "#964", "#966", "#967", CHANGELOG 2026-11-23, "#919", "#920", "#922", "#925", "#928", "#939", "#946", CHANGELOG 2026-11-22, CHANGELOG, public/js/config.js, notes, "#575", "#320", "#645", "#649", "#653", "#654", "#655", "#681", "#700", "#701", "#722", "#620", #751–#755, #806, CHANGELOG 2026-11-20, CHANGELOG 2026-11-21, "#815–#849", "#865", "#872", "#874", "#878", "#880", "#883", "#891", "#893", "#897", "#902", "#904", "#905"]
 ---
 
 # Versions and release history
 
 - Shown as **BETA x.y.z** at the bottom of Help and in the portal sidebar (`APP_VERSION` in `public/js/config.js`).
 - Major number = big feature area, middle = new features, last = fixes. Bump with every release.
-- Current on main, 2026-12-01: **8.128.0** (the portal's Import history, #634; `APP_VERSION` in
+- Current on main, 2026-12-02: **8.135.1** (the public guide "Bring your programs over", #1650; `APP_VERSION` in
   `public/js/config.js`).
   Merged is not live: medium- and high-risk changes wait 24 hours on staging, so release notes carry the day each is
-  dated the day its PR merges (#1163). (Previously 8.110.0 on Nov 30; 8.87.0 on Nov 28; 8.83.1 on Nov 27; 8.77.0 on Nov 26; 8.71.1 from
+  dated the day its PR merges (#1163). (Previously 8.128.0 on Dec 1; 8.110.0 on Nov 30; 8.87.0 on Nov 28; 8.83.1 on Nov 27; 8.77.0 on Nov 26; 8.71.1 from
   Nov 23, #951.) The notes dated Dec 1–10 for changes live Nov 25–27 were re-dated (#1163 closed, PR #1350).
 - **Release notes** for people who use it: `public/js/releasenotes.js` (104 notes backfilled from 5.0), shown on
   **What's new** in the app (tap the version at the bottom of Help), in the coach portal (Help → What's new, or the
@@ -112,8 +112,13 @@ A major version gets a full end-to-end test before rollout.
   assistant import (#1564), MetabolicHQ instead of "Metabolic Performance Training" in shared text (#1560), desktop
   layouts (#1569), and the Actions budget fix (#1521) (CHANGELOG 2026-11-30).
 - 2026-12-01: 8.124.0–8.125.0 more than one progress photo set a day (#602); 8.126.0 and 8.128.0 importing a
-  returning client's history, app and portal (#634); metabolichq.app/developers and the API at /api/v1 (#174)
-  (CHANGELOG 2026-12-01).
+  returning client's history, app and portal (#634); metabolichq.app/developers and the API at /api/v1 (#174);
+  8.129.0 the Imported tag in the app and 8.130.0 Client Data Import from a spreadsheet (#1564, #1666); 8.131.0
+  + Add exercise (#1623); 8.131.1 Help matches the new Settings groups (#1625); 8.132.0 program import in the portal,
+  8.134.0 exercise videos in the template, 8.135.0 tappable links in exercise notes and 8.135.1 the public guide
+  (#1650; see [Program import](program-import.md)); 8.133.0 Leads & calls, one portal page (#1667). Also two-step
+  entries named MetabolicHQ (#1560), every day from ‹ › and Pick a day (#1642), progress photo fixes (#1614, #1677)
+  and the barcode scan (#1639) (CHANGELOG 2026-12-01, 2026-12-02).
 - 2026-10-31 → 11-14: desktop layout, backups, achievements, reports, check-ins, video library, then the 2.0–8.x
   releases above, plus spaces (multi-coach), memberships, partner program, Monitor.
 
