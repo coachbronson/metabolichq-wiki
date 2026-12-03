@@ -1,8 +1,8 @@
 ---
 title: MetabolicHQ content and messaging
 summary: MetHQ messaging framework, homepage "Replace your stack" structure, differentiators, social plan, blog rules and topic queue
-updated: 2026-11-30
-sources: ["#1298", "#1484", "#1244", "#1246", "#1405", "#1407", "#1424", notes, "#1125", "#1130", "#1149", "#679", "#1092", "#1101", "#1102", "#1104", "#1114", "#1116", "#1117", "#1120", "#1121", "#1122", "#1123", "#441", "#949", content/blog/posts/, notes (Nov 12–13, 2026), MetabolicHQ homepage messaging preview artifact, mac-app content/blog/DRAFTING.md and blog-topics.md, "#675", "#679"]
+updated: 2026-12-03
+sources: ["#1711", "#1721", "PR #1722", CHANGELOG 2026-12-02, "#1298", "#1484", "#1244", "#1246", "#1405", "#1407", "#1424", notes, "#1125", "#1130", "#1149", "#679", "#1092", "#1101", "#1102", "#1104", "#1114", "#1116", "#1117", "#1120", "#1121", "#1122", "#1123", "#441", "#949", content/blog/posts/, notes (Nov 12–13, 2026), MetabolicHQ homepage messaging preview artifact, mac-app content/blog/DRAFTING.md and blog-topics.md, "#675", "#679"]
 ---
 
 # MetabolicHQ content and messaging
@@ -99,7 +99,12 @@ Footer shows city and state only (address rule).
   rewritten once.
 - LinkedIn calls moved to API version 202610 after 202511 was retired and every call failed; a test now fails once
   the pinned version is 10 months old (CHANGELOG 2026-11-28).
-- Run from the portal's **Platform → Social** (see [Coach portal](coach-portal.md#menu-shape)).
+- **Posts go only to @metabolichq** (#1711, Dec 2): on Dec 2 a Wednesday carousel went out on @coach.bronson,
+  because connecting took the first account Meta shared. Now connecting keeps only @metabolichq (any other account
+  is refused) and every publish first checks which account it posts to and refuses any other with "reconnect", no
+  retry (PR #1712, in production Dec 2). Left for him on #1711 (open): delete that post, reconnect Instagram sharing
+  only @metabolichq, and check the stored Instagram statistics for @coach.bronson's numbers.
+- Run from the portal's **Platform → Content → Social** (since Dec 2, #1721; previously Platform → Social) (see [Coach portal](coach-portal.md#menu-shape)).
 
 ## MetHQ blog (metabolichq.app/blog)
 
@@ -160,8 +165,13 @@ Rules in `mac-app/content/blog/DRAFTING.md`:
 ## MetabolicHQ newsletter (#1244, live Nov 29)
 
 - **Every other Tuesday at about 7 AM Eastern, the first on Dec 8** (the drafting job writes it Dec 2). It goes out only
-  if he approves the issue on the MetHQ Monitor's Content page before that morning (his calls, Nov 28; #1244, PRs
-  #1430, #1432, #1433, #1450).
+  if he approves the issue on the Content page (the portal's Platform → Content → Newsletter, or the MetHQ Monitor's
+  Content page, #1721) before that morning (his calls, Nov 28; #1244, PRs #1430, #1432, #1433, #1450). The first
+  issue's draft (Tue Dec 8) is "the Sunday-night admin hour" (#1244, PR #1694).
+- On the Content page he can **Edit details** (subject, preview, headline; text changes go through Request changes),
+  and an edit takes back the approval; the headline's limit (under 80 characters) is now checked. The newsletter's
+  topic list is edited like the blog's, through the same edits PR (#1721, PR #1722; owner's rule, Dec 2: no one-off
+  pathways).
 - Format follows coachbronson.com's newsletter minus the deals section; rules in `NEWSLETTER.md`.
 - **The list:** stack cost calculator sign-ups who finished the 5-email series, plus active coaches; **never coaches'
   clients**. One unsubscribe stops all MetabolicHQ marketing email; coaches can turn it off in the portal (Email from

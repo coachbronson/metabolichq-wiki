@@ -1,8 +1,8 @@
 ---
 title: metabolichq.app site and MPT page
 summary: The coach landing page, MPT page for individuals, branding demo widget, sales demo pages, blog, research and trust pages
-updated: 2026-12-02
-sources: ["#1650", "#1666", "#1564", "PR #1627", "PR #1687", "#570", "#643", "#174", "#1506", "#1523", "#1569", "#1575", "PR #1516", "PR #1522", "PR #1599", CHANGELOG 2026-11-30, CHANGELOG 2026-12-01, "#1140", "#1238", "#1249", "#1289", "#1332", "#1355", "#1445", "#1236", "#1280", "#1282", "#1400", "#1452", CHANGELOG 2026-11-29, "#1121", "#1182", "#1185", "#1193", "#1105", "#1109", "#1043", "#1064", "#908", "#917", "#922", "#925", "#320", "#321", notes, site/ in mac-app, CHANGELOG, "#322", "#611", "#618", "#636", "#672", "#692", "#693", "#694", "#698", "#703", "#704", "#743", "#744", "#745", "#747", #781, "#319", "#865", "#866", "#871", site/trust.html]
+updated: 2026-12-03
+sources: ["#1660", "PR #1665", "#1724", "#1715", CHANGELOG 2026-12-02, "#1650", "#1666", "#1564", "PR #1627", "PR #1687", "#570", "#643", "#174", "#1506", "#1523", "#1569", "#1575", "PR #1516", "PR #1522", "PR #1599", CHANGELOG 2026-11-30, CHANGELOG 2026-12-01, "#1140", "#1238", "#1249", "#1289", "#1332", "#1355", "#1445", "#1236", "#1280", "#1282", "#1400", "#1452", CHANGELOG 2026-11-29, "#1121", "#1182", "#1185", "#1193", "#1105", "#1109", "#1043", "#1064", "#908", "#917", "#922", "#925", "#320", "#321", notes, site/ in mac-app, CHANGELOG, "#322", "#611", "#618", "#636", "#672", "#692", "#693", "#694", "#698", "#703", "#704", "#743", "#744", "#745", "#747", #781, "#319", "#865", "#866", "#871", site/trust.html]
 ---
 
 # metabolichq.app site
@@ -13,7 +13,8 @@ sources: ["#1650", "#1666", "#1564", "PR #1627", "PR #1687", "#570", "#643", "#1
 - Sells Basic and Premium (see [Partner program](partner-program.md)); shows real screens and what's coming.
 - Pages: home, about, compare, research (citizen science, footer menu), security, trust, privacy, terms, releases,
   `/mpt`, blog, `/coaches`, `/integrations`, `/developers` (Nov 30 – Dec 1), `/bring-your-clients` and
-  `/bring-your-programs` (Dec 1). `llms.txt` for AI search.
+  `/bring-your-programs` (Dec 1), `/switch` (Dec 2). `llms.txt` for AI search. The About page says 30 years in IT (his
+  correction, #1724; see [Coach Bronson](../people/coach-bronson.md)).
 - **Compare** (metabolichq.app/compare) has five products since Nov 22: CoachRx (OPEX Fitness) joined after
   TrueCoach, from coachrx.app and its help centre; "Not advertised" where no public mention was found (#908). The
   home page's compare call-out, FAQ and `llms.txt` name it too.
@@ -39,7 +40,8 @@ sources: ["#1650", "#1666", "#1564", "PR #1627", "PR #1687", "#570", "#643", "#1
   callout to the stack cost calculator under the price table (#1445, PR #1446); owner's ask: calculator callouts
   follow the homepage teaser's wording and style.
 - **For individuals** in every menu and footer goes to the coach directory, **metabolichq.app/coaches** (MPT featured
-  first; no public Report a listing since Nov 30, #1575); the home page's "Not a coach?" strip points to it and MPT;
+  first; no public Report a listing since Nov 30, #1575); the home page's "Not a coach?" strip is about the coach
+  directory only, not MPT (his call, Dec 1: it's for the marketplace; #1660);
   a new FAQ "Can clients find me through MetabolicHQ?" (#570, PR #1522). See [Coach directory](coach-directory.md).
 - **metabolichq.app/integrations** (#1506, PR #1516; his rules Nov 30: its own page plus a short Trust link, coaches
   only, only what works today): AI assistants, Google Calendar, Stripe, and since Dec 1 **Webhooks and API** (Zapier,
@@ -54,8 +56,24 @@ sources: ["#1650", "#1666", "#1564", "PR #1627", "PR #1687", "#570", "#643", "#1
   [Importing client history](client-history-import.md)) and **metabolichq.app/bring-your-programs** (the program
   template column by column, a static download at /program-template.csv, and a ready-made AI prompt with Copy;
   #1650; see [Program import](program-import.md)). Neither names a competitor.
+- **Switching to MetabolicHQ** at **metabolichq.app/switch** (his ask, Dec 1–2: coaches' biggest pain is being unable
+  to leave a platform; #1660, PR #1665): the five tools (AI-assisted client import, manual history import, program
+  import, MCP, API and webhooks), a move in five steps, and as the closing point "we'll never hold your data hostage".
+  His claim: "the only coaching platform we know of that gives you all of it, and lets you do it yourself". No Stripe,
+  Calendar or custom reports on it (his Dec 2 correction). Linked from Home's one "Switching apps?" section, Compare,
+  every Resources menu and footer, and the coach directory page.
+- **Screenshots** (#1660, PR #1665, Dec 2): 19 new ones from the sales demo's build in four made-up brands he picked
+  (Sunset Wellness, Evergreen Health, Kindred Coaching, Northline Performance), and MPT's own look on the MPT page,
+  retaken with `tools/site-shots.mjs`. Progress-photo shots use generated photos of a made-up woman (his ask, Dec 1).
+  Home shows 6 phones and a portal gallery, more feature cards (goals and achievements, "Connect your tools"), a new
+  FAQ on bringing clients over, and Group programs is off "Where MetabolicHQ is going" (it's live). Compare's
+  Resources row is Included.
+- **Marketing copy** (his rules, Dec 1): benefits only; no permission, approval or "what leaves MetabolicHQ" lines
+  (those belong in agreements and documents). /integrations shows "What coaches ask it" and "What coaches automate"
+  instead; /bring-your-clients lost its "Your clients' data" section (his Dec 1 call replaced his Nov 30 rule) (#1660).
 - **Lead pages** (#643): each coach's Get in touch page (/contact/{space}), booking link (/book/{name}) and a lead's
-  call (/call/{key}), in the coach's colours, out of search; two columns on a computer (#1569). See
+  call (/call/{key}), in the coach's colours, out of search; two columns on a computer (#1569). Get in touch and
+  booking ask for email consent with an unticked box (#1715). See
   [Leads and discovery calls](leads-and-discovery-calls.md).
 - The home page's "What's next" card is "Device connections" (Coming soon), naming no device, and says clients add
   readings by hand until then (his call, Nov 30; #1523). (Previously "Wearable and health app sync", naming Oura.)

@@ -1,8 +1,8 @@
 ---
 title: Roadmap and backlog
 summary: Where the backlog lives, priority rules, the current shape of open work, and the member/coach roadmap
-updated: 2026-12-02
-sources: ["#1623", "#1650", "#1564", "#1560", "#1569", "#1503", "#1667", "#1666", "#1659", "#1660", "#1662", "#1663", "#1679", "#1681", "#1686", "#1595", "#1562", "#570", "#643", "#699", "#602", "#174", "#634", "#1537", "#1564", "#1560", "#1569", "#1521", "#1530", "#1575", "#1579", "#167", "#355", "#267", "#1595", "#1582", "#256", "#332", "#334", "#356", "#358", "#532", "#533", "#857", "#861", "#863", "#864", "#1222", "#1240", "#1244", "#1249", "#1296", "#1297", "#1434", "#1447", "#1472", "#1491", "#1498", "#1502", "#1503", "#1506", "#620", "#1174", "#1197", "#1163", "#1173", "#1185", "#1217", "#1153", "#1140", "#1131", "#1214", "#1215", "#1141", "#1154", "#1157", "#157", "#512", "#983", "#1089", "#1090", "#1095", "#1097", "#1099", "#1100", "#1111", "#1113", "#1119", "#1122", "#410", "#575", "#603", "#681", "#970", "#1005", "#1007", "#1010", "#1016", "#1038", "#1079", "#983", GitHub issues in mac-app, notes]
+updated: 2026-12-03
+sources: ["#1690", "#1715", "#1721", "#1705", "#1696", "#1729", "#1727", "#1701", "#1713", "#1724", "#1287", "#1711", "#1714", "#1707", "#1623", "#1650", "#1564", "#1560", "#1569", "#1503", "#1667", "#1666", "#1659", "#1660", "#1662", "#1663", "#1679", "#1681", "#1686", "#1595", "#1562", "#570", "#643", "#699", "#602", "#174", "#634", "#1537", "#1564", "#1560", "#1569", "#1521", "#1530", "#1575", "#1579", "#167", "#355", "#267", "#1595", "#1582", "#256", "#332", "#334", "#356", "#358", "#532", "#533", "#857", "#861", "#863", "#864", "#1222", "#1240", "#1244", "#1249", "#1296", "#1297", "#1434", "#1447", "#1472", "#1491", "#1498", "#1502", "#1503", "#1506", "#620", "#1174", "#1197", "#1163", "#1173", "#1185", "#1217", "#1153", "#1140", "#1131", "#1214", "#1215", "#1141", "#1154", "#1157", "#157", "#512", "#983", "#1089", "#1090", "#1095", "#1097", "#1099", "#1100", "#1111", "#1113", "#1119", "#1122", "#410", "#575", "#603", "#681", "#970", "#1005", "#1007", "#1010", "#1016", "#1038", "#1079", "#983", GitHub issues in mac-app, notes]
 ---
 
 # Roadmap and backlog
@@ -12,38 +12,39 @@ sources: ["#1623", "#1650", "#1564", "#1560", "#1569", "#1503", "#1667", "#1666"
 - Lanes: `lane: features`, `lane: ops`, `lane: bugs`, `lane: rnd`. Other labels: `roadmap`, `needs-decision`,
   `client-request`, `priority: …`.
 
-## Snapshot (2026-12-02)
+## Snapshot (2026-12-03)
 
-88 open `backlog` issues (91 open issues in all): 52 features, 23 ops, 9 R&D, 4 bugs (#162 has two lanes; #678 has
-none); 4 on the roadmap; 24 need a decision. No critical, 1 high, 26 medium, 60 low; #1100 has no priority yet. 31
-issues closed since the Dec 1 update, none of them roadmap items; no open issue's priority or roadmap label changed.
+85 open `backlog` issues (88 open issues in all): 51 features, 23 ops, 10 R&D, 1 bug (#162 has two lanes; #678 has
+none); 4 on the roadmap; 24 need a decision. 1 critical, 1 high, 24 medium, 58 low; #1100 has no priority yet. 17
+issues closed since the Dec 2 update, none of them roadmap items; no open issue's priority or roadmap label changed.
 **Roadmap:** #805, #678, #667, #162.
 
-**Closed since 2026-12-01** (each "How this was resolved" read):
-- **Features:** #1650 program import, five parts ([Program import](program-import.md)) · #1564 importing clients'
-  history from other apps, AI assistants or a spreadsheet, and #1666 Client Data Import on Your data
-  ([Importing client history](client-history-import.md)) · #1623 + Add exercise ([Training](training.md)) · #1667
-  Leads & calls, one portal page ([Coach portal](coach-portal.md)) · #1617 the Photos tab on every client, locked ·
-  #1677 progress photos compare and camera ([Progress photos](progress-photos.md)) · #1560 MetabolicHQ instead of
-  "Metabolic Performance Training" in shared text, last part the two-step name ([Security](security.md)).
-- **Ops:** #1659 is still open (the monthly inventory, first run Dec 2 at 10 PM) · #1619 the PR fixer and Retry on
-  Releases · #1673 Fetch media · #1657 no privacy hedges in marketing ([Writing and brand rules](../rules/writing-and-brand-rules.md))
-  · #1625 Help review Dec 1.
-- **Bugs:** #1637, #1638, #1642 Workouts days and Length · #1651, #1653 layout · #1639 barcode scan · #1208, #1323
-  late loads drawing over a page · #1614 Side by side photos · #1628 instance alert · #1644 Releases red on one GitHub
-  error · #1630 coach app drawn as a client · #1608 Community badge · #1582, #1609, #1611, #1613 end-to-end flakes.
-- **Closed with no new code:** #1569 phone-formatted pages on a computer (nothing left after its three PRs) · #1503
-  group feeds (his call: fixed by the Groups page, #1502).
+**Closed since 2026-12-02** (each "How this was resolved" read for the larger ones):
+- **Features:** #1690 MetabolicHQ 9.0: Integrations ([Versions](versions.md)) · #1715 leads as the coach's email list
+  ([Leads and discovery calls](leads-and-discovery-calls.md)) · #1721 the Content page in the portal and the Monitor
+  ([Coach portal](coach-portal.md), [MetHQ Monitor](methq-monitor.md)) · #1705 no workout posts in Community
+  ([Messaging and community](messaging-and-community.md)) · #1696 the screen stays on during a workout
+  ([Training](training.md)) · #1660 the site's new features, screenshots and /switch
+  ([metabolichq.app site](marketing-site.md)) · #1729 Home's Community heading.
+- **Ops:** #1659 the monthly inventory (first run Dec 2 worked; [Acquisition readiness](acquisition-readiness.md)) ·
+  #1695 six end-to-end jobs ([Engineering rules](../rules/engineering-rules.md)) · #1727 a test's fixed date · #1701
+  Help review Dec 2.
+- **Bugs:** #1713 the merge queue's lagging run lookup · #1686 the name picker after a redraw · #1724 the About page's
+  years in IT · #1562 the announcement journey flake · #1595 PR preview deploy errors and #1287 a page load in the
+  Community journey (both closed by his call, Dec 2: the symptom is handled; a recurrence gets a new bug with its
+  error).
 
-**Waiting on him:** medium- and high-risk changes wait 24 hours on staging unless he taps Promote now · approve the
-first newsletter draft (#1244) · the decision on #1311 · the Roll back drill (#1005). PRs on hold: the name picker fix
-(#1686, PR #1689) and the site's new features and screenshots (#1660, PR #1665).
+**Waiting on him:** #1711 (critical, open): MetabolicHQ's Instagram posted to @coach.bronson on Dec 2. The fix is in
+production (PR #1712); left for him: delete that post, reconnect Instagram sharing only @metabolichq (Platform →
+Content → Social → Connections) so posts go out again, and check the stored Instagram statistics. Also the 9.0
+announcement draft (send or skip, on the Content page), the first newsletter issue (Tue Dec 8, #1244), the decision
+on #1311, the Roll back drill (#1005), and medium- and high-risk changes waiting 24 hours on staging unless he taps
+Promote now.
 
-**New and still open:** #1659 monthly inventory (ops, medium) · #1660 metabolichq.app: new features and more
-screenshots (medium) · #1681 pick up a new app version automatically (medium) · client requests #1662 a client-specific
-welcome message, #1663 compare up to four photo sets by pose, #1679 food units and measures (medium) · #1686 a package
-form's coach picker (bug, low). Older and open: #1595 PR preview deploy error (medium; its fix PR #1596 merged, issue
-still open) · #1562 announcement journey flake (low; PR #1688 in the queue).
+**New and still open:** #1711 Instagram account (bug, critical) · #1714 a coach email add-on: import a list into Leads
+and email leads from the portal (R&D, medium) · #1707 DVIDS video search for the military app (ops, low; first results
+Dec 2). From before: #1681 pick up a new app version automatically (medium) · client requests #1662 a client-specific
+welcome message, #1663 compare up to four photo sets by pose, #1679 food units and measures (medium).
 
 **High priority:** #805 the 2026 full functional audit (see [Acquisition readiness](acquisition-readiness.md)).
 

@@ -1,8 +1,8 @@
 ---
 title: Partner coach program
 summary: Partner tiers and pricing, Premium (MPT Programming) add-on, agreement terms, onboarding, coach payments and packages
-updated: 2026-12-01
-sources: ["#174", "#570", "#1560", "PR #1565", "PR #1577", notes, "#1498", CHANGELOG 2026-11-29, site/index.html, CHANGELOG, "#173", "#517", "#570", "#312", "#313", "#618", "#628", "#633", "#694", "#698", "#706", "#742", "#743", "#746", "#256", public/js/agreement-text.js, public/js/spaces.js, #751, #752, #792–#800, #816, #822, #823, #824, #828, #862]
+updated: 2026-12-03
+sources: ["#1715", "#174", "#570", "#1560", "PR #1565", "PR #1577", notes, "#1498", CHANGELOG 2026-11-29, site/index.html, CHANGELOG, "#173", "#517", "#570", "#312", "#313", "#618", "#628", "#633", "#694", "#698", "#706", "#742", "#743", "#746", "#256", public/js/agreement-text.js, public/js/spaces.js, #751, #752, #792–#800, #816, #822, #823, #824, #828, #862]
 ---
 
 # Partner coach program
@@ -73,7 +73,9 @@ from his network first, then Instagram/Facebook, a Facebook group later, then ad
 - Only the main coach opens support tickets to MetabolicHQ; free-tier tickets are tagged free tier; replies in the
   portal and by email.
 - Partner agreement must cover the research opt-in, the "Provided by MetabolicHQ" badge and client add-ons (no
-  revenue share). Section 7.5 names the badge (v8.66.3, #618). Agreement version is now **2026-11-30.1**, which adds
+  revenue share). Section 7.5 names the badge (v8.66.3, #618). Agreement version is now **2026-12-02.1**: clause 8.9 now names lead
+  details as well as Client Data ("...the Client Data and lead details it reads..."), owner-approved Dec 2; spaces
+  already on AI assistants aren't asked again (#1715, PR #1719). (Previously 2026-11-30.1, which added
   clause **8.10 "Your integrations"**, agreed once by the main coach or a head coach the first time they make an API
   key or webhook; nobody re-signs (#174, PR #1577). (Previously 2026-11-29.1, which added
   clause **8.9 "Your AI assistant"**; existing coaches don't re-sign (his call, "add a line, no re-agree"), and a head

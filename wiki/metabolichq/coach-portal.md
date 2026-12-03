@@ -1,8 +1,8 @@
 ---
 title: Coach portal
 summary: The desktop management portal — menus, Platform vs space areas, client management, Backlog/roadmap, Costs, Performance
-updated: 2026-12-02
-sources: ["#1667", "#1666", "#1650", "#1623", "#1617", "#1625", "#1323", "#1644", "#1619", CHANGELOG 2026-12-02, "#643", "#570", "#174", "#602", "#634", "#1564", "#1502", "#1537", "#1569", "#1579", "#1560", "#1532", CHANGELOG 2026-11-30, CHANGELOG 2026-12-01, "#1498", "#256", "#1465", "#1297", "#857", "#358", "#532", "#533", "#332", "#863", "#864", "#1238", "#1244", "#1250", CHANGELOG 2026-11-29, "#1130", "#1137", "#1174", "#1177", "#1128", "#157", "#1081", "#1084", "#1086", "#1096", "#1097", "#1098", "#1102", "#1103", "#1107", "#1110", "#1112", "#1115", "#1120", "#410", "#575", "#648", "#710", "#1019", "#1022", "#1033", "#1035", "#1036", "#1065", "#1066", "#1068", "#1069", "#1073", "#1076", "#978", "#988", "#980", "#955", "#959", "#961", "#920", notes, CHANGELOG v2.0, CHANGELOG 2026-11-15, CHANGELOG 2026-11-17, admin/portal.js, "#515", "#623", "#645", "#648", "#652", "#653", "#675", "#683", "#686", "#850", "#851", "#874", "#875", "#878", "#882", "#895", "#898", "#900–#903", "#818", "#697", "#700", "#701", "#710", "#711", #755, #789]
+updated: 2026-12-03
+sources: ["#1721", "PR #1726", "#1667", "#1666", "#1650", "#1623", "#1617", "#1625", "#1323", "#1644", "#1619", CHANGELOG 2026-12-02, "#643", "#570", "#174", "#602", "#634", "#1564", "#1502", "#1537", "#1569", "#1579", "#1560", "#1532", CHANGELOG 2026-11-30, CHANGELOG 2026-12-01, "#1498", "#256", "#1465", "#1297", "#857", "#358", "#532", "#533", "#332", "#863", "#864", "#1238", "#1244", "#1250", CHANGELOG 2026-11-29, "#1130", "#1137", "#1174", "#1177", "#1128", "#157", "#1081", "#1084", "#1086", "#1096", "#1097", "#1098", "#1102", "#1103", "#1107", "#1110", "#1112", "#1115", "#1120", "#410", "#575", "#648", "#710", "#1019", "#1022", "#1033", "#1035", "#1036", "#1065", "#1066", "#1068", "#1069", "#1073", "#1076", "#978", "#988", "#980", "#955", "#959", "#961", "#920", notes, CHANGELOG v2.0, CHANGELOG 2026-11-15, CHANGELOG 2026-11-17, admin/portal.js, "#515", "#623", "#645", "#648", "#652", "#653", "#675", "#683", "#686", "#850", "#851", "#874", "#875", "#878", "#882", "#895", "#898", "#900–#903", "#818", "#697", "#700", "#701", "#710", "#711", #755, #789]
 ---
 
 # Coach portal (v2.0) — admin.metabolichq.app
@@ -64,7 +64,15 @@ sources: ["#1667", "#1666", "#1650", "#1623", "#1617", "#1625", "#1323", "#1644"
 - **Releases** also shows a banner for each running "Whole-system end-to-end test": a timer, the expected finish as an
   Eastern time (amber once past it), and what started it (PR, nightly or by hand). If GitHub can't be read it says
   "Can't tell whether an end-to-end run is going" instead of hiding the banner (#1084, #1103, owner Nov 26).
-- **Social** (Platform, owner only, since Nov 26): MetabolicHQ's own Instagram and LinkedIn company page. **Posts**
+- **Content** (Platform, owner only, since Dec 2; #1721, PR #1726): one menu item in Blog's old place, with tabs
+  **Blog**, **Social** and **Newsletter**. Old links to the Blog and Social pages (and the social emails' links) still
+  open their tab. **Newsletter**: each draft with its checks, See the email, **Edit details** (subject under 50,
+  preview under 100, headline under 80 characters; an edit takes back an approval), Request changes, Reject and
+  Approve; the major version announcement (Send or Skip); Coming up and the newsletter's topic list; Sent; and Who gets
+  it. A refused save on the Blog tab keeps what was typed and shows the server's words in the form. Menu tab sets now
+  work in the Platform part of the menu too. The MetHQ Monitor's Content page has the same three tabs (#1721,
+  PR #1731; see [MetHQ Monitor](methq-monitor.md)).
+- **Social** (Platform → Content → Social, owner only, since Nov 26): MetabolicHQ's own Instagram and LinkedIn company page. **Posts**
   (the next two weeks, Looks good / Pause / Resume, New post, Pause all posting, ideas for Claude), **one post**
   (images, captions, Publish now, Reject, Ask Claude to rewrite it), **Connections**, and **Performance** (Instagram
   by funnel stage, the week's plan in plain words, the weekly review's suggestions with Use it / Dismiss) (#1102,

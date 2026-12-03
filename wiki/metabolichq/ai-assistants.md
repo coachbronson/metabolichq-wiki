@@ -1,8 +1,8 @@
 ---
 title: AI assistants (MCP server) and Integrations
 summary: Coaches connect their own AI assistant (Claude, ChatGPT) to MetabolicHQ: who can, what it reads, confirmed vs held actions, approvals, logs, limits, the agreement clause, the portal's Integrations page
-updated: 2026-12-02
-sources: ["#1650", "#1623", "#1667", "#1564", "#174", "#1506", "PR #1520", "PR #1583", "PR #1594", "#256", "#1491", "#1498", "#1343", "#1309", "#1506", "#742", "v8.110.0", CHANGELOG 2026-11-28, CHANGELOG 2026-11-29, CHANGELOG 2026-11-30, functions/fn-mcp.js, notes]
+updated: 2026-12-03
+sources: ["#1715", "PR #1719", "#1650", "#1623", "#1667", "#1564", "#174", "#1506", "PR #1520", "PR #1583", "PR #1594", "#256", "#1491", "#1498", "#1343", "#1309", "#1506", "#742", "v8.110.0", CHANGELOG 2026-11-28, CHANGELOG 2026-11-29, CHANGELOG 2026-11-30, functions/fn-mcp.js, notes]
 ---
 
 # AI assistants (MCP server)
@@ -67,12 +67,17 @@ AI coach inside the client app.
 - Each client read appears in the client's **Who has viewed my data** as the coach's AI assistant (#256 part 8).
 - 60 calls a minute and 2,000 a day per connection; hitting a limit, or 600+ calls in an hour, is a security event
   that's emailed (#256 part 2).
+- **Leads (tools version 9, Dec 2):** a read-only `leads` tool lists the leads that coach can see (head coaches every
+  lead in the space, others their own), with email list status and how they agreed, never notes; logged with no
+  client, shown in Recent activity as "Read your leads" (#1715, PR #1719).
 - Deleting a client deletes their log entries and pending actions (#256 part 1).
 
 ## Agreement and privacy
 
-- Partner Coach Agreement clause 8.9 "Your AI assistant", agreement version 2026-11-29.1. Existing coaches don't
-  re-sign (his call: "add a line, no re-agree"); the head coach agrees when turning it on (#256 part 10).
+- Partner Coach Agreement clause 8.9 "Your AI assistant". Since Dec 2 it reads "...for what is done with the Client
+  Data and lead details it reads..." (owner-approved; clause version 8.9/2026-12-02, agreement version 2026-12-02.1).
+  Spaces that already turned assistants on aren't asked again (#1715, PR #1719). (First added in 2026-11-29.1.)
+  Existing coaches don't re-sign (his call: "add a line, no re-agree"); the head coach agrees when turning it on (#256 part 10).
 - The Privacy Policy's "Your coach" item describes coaches' AI assistants; its version is unchanged, so nobody
   re-agrees (his rule, Nov 28; #256 part 9). See [Research and privacy](research-and-privacy.md).
 

@@ -1,8 +1,8 @@
 ---
 title: My Daily Focus
 summary: The client's daily page of goals, habits and the check-in; habit streaks and achievements; the coach's Goals & habits tab and habit report
-updated: 2026-11-30
-sources: ["#1174", "#1214", "#1215", CHANGELOG 2026-11-28, "v8.85.0", "v8.86.0", "v8.87.0", "#1292", "#1306", "#1434", "#1296", "#334", "v8.99.0", CHANGELOG 2026-11-29]
+updated: 2026-12-03
+sources: ["#1705", "#1174", "#1214", "#1215", CHANGELOG 2026-11-28, "v8.85.0", "v8.86.0", "v8.87.0", "#1292", "#1306", "#1434", "#1296", "#334", "v8.99.0", CHANGELOG 2026-11-29]
 ---
 
 # My Daily Focus (#1174, done Nov 28)
@@ -59,7 +59,7 @@ resolved"). "Goals are the outcome. Habits are the actions." (the Goals & habits
   (#1174, PR #1213).
 - One achievement per habit, named after it, under **Habits** on Achievements: daily habits at 7, 30 and 100 days in
   a row; weekly habits at 4 and 12 weeks in a row on target. Coaches see them on a client's Achievements.
-- Not on the member card or the workout wrap-up shared to Community, because a habit's name is the client's own words.
+- Not on the member card (and the wrap-up no longer posts to Community at all, #1705), because a habit's name is the client's own words.
   Member cards show **Community badges only**; biometrics, nutrition, training and habit badges "stay between the
   client and their coach" (his rule, Nov 28; #1306).
 - **Only coach habits, space defaults and starter ideas earn achievements** (his call, Nov 28; #1215): a habit the

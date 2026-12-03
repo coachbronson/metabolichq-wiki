@@ -1,8 +1,8 @@
 ---
 title: Leads and discovery calls
-summary: The Leads tab of the portal's Leads & calls page for people who aren't clients yet, discovery calls with guests, the public booking link and Get in touch page
-updated: 2026-12-02
-sources: ["#1667", "#643", "PR #1541", "PR #1546", "PR #1551", "PR #1557", "PR #1570", "PR #1602", "v8.119.0", CHANGELOG 2026-11-30, CHANGELOG 2026-12-01]
+summary: The Leads tab of the portal's Leads & calls page for people who aren't clients yet, leads as the coach's email list (consent, Export CSV), discovery calls with guests, the public booking link and Get in touch page
+updated: 2026-12-03
+sources: ["#1715", "#1714", "PR #1717", "PR #1718", "PR #1719", "PR #1723", "v9.2.0", CHANGELOG 2026-12-02, "#1667", "#643", "PR #1541", "PR #1546", "PR #1551", "PR #1557", "PR #1570", "PR #1602", "v8.119.0", CHANGELOG 2026-11-30, CHANGELOG 2026-12-01]
 ---
 
 # Leads and discovery calls
@@ -40,8 +40,28 @@ hours after its staging pass unless he tapped Promote now.
   calls are cancelled without an email; past calls keep no name, email or link (#643).
 - The app's bell has a Leads section ("New enquiry from …"); the Your data zip has `leads.csv` and `leads.json`
   (#643).
+- The Your data zip's `leads.csv` also has `email_list`, `consent_how` and `consent_at` (#1715).
 - The owner's Platform page for stack cost calculator sign-ups is now called **Calculator leads**, so the two aren't
   confused (#643, PR #1551).
+
+## Leads are the coach's email list (#1715, Dec 2)
+
+His view (Dec 2, 2026): leads are collected to build a mailing list, so a coach's leads and their email list are the
+same thing. MetabolicHQ keeps and exports the list; **it never emails it**. Coaches take it to their own CRM or email
+service by Export CSV, [webhooks, the API](webhooks-and-api.md) or their [AI assistant](ai-assistants.md) (#1715,
+done in PR #1717, PR #1718, PR #1719 and PR #1723). Importing a list and emailing leads from the portal, as a paid
+add-on, is an open R&D question (#1714).
+
+- Every lead is **Subscribed** unless marked **Unsubscribed**. Leads from before Dec 2 and leads added in the portal
+  or by the API start Subscribed (his call: the default is Subscribed); no migration (#1715).
+- Each lead keeps how and when they agreed (or unsubscribed), in plain words (#1715).
+- **Leads tab:** a Subscribed or Unsubscribed pill on each row; a lead's panel has an **Email list** block. Marking
+  Subscribed needs a line on how they agreed ("Asked in person at the open day"); Unsubscribed saves at once, with
+  the coach and date. Any coach who can open the lead can change it (#1715, PR #1723, v9.2.0).
+- **Export CSV** in the toolbar: Everyone on your list, Subscribed only, or This tab only, as `leads.csv` (name,
+  email, phone, stage, came_from, email_list, consent_how, consent_at, coach, added). Head coaches get every lead in
+  the space, other coaches their own; never notes, call notes, messages or invite links. A cell can't run as a
+  spreadsheet formula (#1715, PR #1723).
 
 ## Public pages (metabolichq.app)
 
@@ -56,6 +76,10 @@ All in the coach's colours and logo, phone first, kept out of search (noindex, n
 - The forms check the origin, a hidden spam trap, the captcha (Turnstile) and 5 an hour per address (#643).
 - Emails to a lead are only the call's invite, moved, cancelled and the 24-hour and 1-hour reminders, with replies
   going to the coach (#643).
+- Both pages ask for email consent with an **unticked** box above Send / Book the call, in his approved words: "Send
+  me emails from {the business}. I can unsubscribe any time." Ticked → Subscribed, unticked → Unsubscribed, each
+  recorded with how and when; a repeat enquiry that changes the answer changes the status and adds a note (#1715,
+  PR #1717, PR #1718).
 - On a computer the booking and Get in touch pages have a two-column layout (#1569, PR #1570).
 
 ## With the coach directory

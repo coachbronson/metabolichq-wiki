@@ -1,8 +1,8 @@
 ---
 title: Architecture and infrastructure
 summary: Repos, Firebase/Google Cloud projects, domains, data model, email, services, backups and deploys
-updated: 2026-12-02
-sources: ["#1659", "#1673", "#1650", "#1628", CHANGELOG 2026-12-02, "#570", "#602", "#634", "#643", "#699", "#174", "#1521", "#1530", "#1564", ops/function-names.json, CHANGELOG 2026-11-30, CHANGELOG 2026-12-01, "#256", "#1491", "#1238", "#1244", "#1472", "#1229", "#1427", "#1293", "#1197", ops/function-names.json, "#1137", "#1143", "#1157", "#1159", "#1125", "#1132", "#1174", "#805", "#983", "#1082", "#1093", "#1101", "#1104", "#1105", "#1109", "#1114", "#1116", "#1117", CHANGELOG 2026-11-26, "#410", "#575", "#603", "#681", "#1022", "#1024", "#996", "#999", "#1000", "#1026", "#1040", "#1042", "#1051", "#1059", "#1064", "#1072", "#960", "#967", "#971", "#975", "#983", "#984", "#986", "#989", "#992", ops/function-endpoints.json, functions/reminders.json, "#950", "#952", "#953", "#955", "#956", "#958", "#962", "#965", "#967", "#915", "#921", "#926", "#928", "#930–#938", "#939", "#943", "#946", "#321", mac-app README, mac-app CLAUDE.md, coachbronson-site CLAUDE.md, CHANGELOG, notes, "#611", "#626", "#514", "coachbronson-site #27", "#567", "#667", "#668", "#672", "#676", "#684", "#695", "#696", "#620", "#724–#739", mac-app .firebaserc, #758, #762–#779, #780, #791, #794, #795, #809, "#815–#849", #829, #831, #833, #874, #878, #882, #893, #895, #898, #900–#903, functions/mail.js, .github/workflows/backup.yml, "#638"]
+updated: 2026-12-03
+sources: ["#1707", "#1715", "#805", "#1659", "#1673", "#1650", "#1628", CHANGELOG 2026-12-02, "#570", "#602", "#634", "#643", "#699", "#174", "#1521", "#1530", "#1564", ops/function-names.json, CHANGELOG 2026-11-30, CHANGELOG 2026-12-01, "#256", "#1491", "#1238", "#1244", "#1472", "#1229", "#1427", "#1293", "#1197", ops/function-names.json, "#1137", "#1143", "#1157", "#1159", "#1125", "#1132", "#1174", "#805", "#983", "#1082", "#1093", "#1101", "#1104", "#1105", "#1109", "#1114", "#1116", "#1117", CHANGELOG 2026-11-26, "#410", "#575", "#603", "#681", "#1022", "#1024", "#996", "#999", "#1000", "#1026", "#1040", "#1042", "#1051", "#1059", "#1064", "#1072", "#960", "#967", "#971", "#975", "#983", "#984", "#986", "#989", "#992", ops/function-endpoints.json, functions/reminders.json, "#950", "#952", "#953", "#955", "#956", "#958", "#962", "#965", "#967", "#915", "#921", "#926", "#928", "#930–#938", "#939", "#943", "#946", "#321", mac-app README, mac-app CLAUDE.md, coachbronson-site CLAUDE.md, CHANGELOG, notes, "#611", "#626", "#514", "coachbronson-site #27", "#567", "#667", "#668", "#672", "#676", "#684", "#695", "#696", "#620", "#724–#739", mac-app .firebaserc, #758, #762–#779, #780, #791, #794, #795, #809, "#815–#849", #829, #831, #833, #874, #878, #882, #893, #895, #898, #900–#903, functions/mail.js, .github/workflows/backup.yml, "#638"]
 ---
 
 # Architecture and infrastructure
@@ -138,6 +138,7 @@ Full layout: mac-app `README.md`. Security rules: `firestore.rules`, `storage.ru
 Zapier Pro, Resend Free, FatSecret Premier, USDA API, Daily (video, pay-as-you-go, with Daily transcription), Stripe
 (standard rates; Connect Standard for coaches), Google Workspace Business Standard (1 seat), Gemini on Vertex AI
 (MPT Coach), Cloudflare Turnstile (bot protection on the public forms; App Check with Turnstile is deferred, #1113), CodeRabbit, Dependabot.
+DVIDS's free public API, for research only, from a by-hand workflow (#1707, Dec 2).
 Circle is **not** part of the app. Status page: **Better Stack** (free plan, owner's account) at
 `status.metabolichq.app`, checking the app, portal and site every 3 minutes (#321).
 
@@ -224,8 +225,12 @@ Circle is **not** part of the app. Status page: **Better Stack** (free plan, own
   action), 7:03 AM workout digest.
 - **Large site files live outside the repo** (#620, Nov 26): the private `site-media` GitHub Release holds the homepage
   demo video (hand-run workflow Site media, #1105); `deploy.yml` downloads and checks each file listed in
-  `ops/site-media.json` before deploying, and stops on a missing or changed one (#1109). **74 workflows** on Dec 2
-  (`.github/workflows/`; previously 73 on Dec 1). New Dec 1, by hand only: **Fetch media** (`fetch-media.yml`,
+  `ops/site-media.json` before deploying, and stops on a missing or changed one (#1109). **75 workflows** on Dec 3
+  (`.github/workflows/`; previously 74 on Dec 2, 73 on Dec 1). New Dec 2, by hand only: **DVIDS video search**
+  (`dvids-search.yml`, #1707): searches DVIDS (api.dvidshub.net, the U.S. military's public media library) for
+  exercise videos for the military app project, read only, with the owner's key in the GitHub secret
+  `DVIDS_APP_VIDS`; research only, nothing saved to the app. "Two-step sign-in on staging" has a second choice,
+  **coach**: the audit's coach pass through every portal page (#805). New Dec 1, by hand only: **Fetch media** (`fetch-media.yml`,
   downloads Artlist files a session can't reach to the `fetched-media` branch, #1673). New Nov 30 – Dec 1, by hand only: **Export signing key**
   (`export-key.yml`, makes `EXPORT_SIGNING_KEY` without printing it, #634) and **Webhooks and API check**
   (`integrations-check.yml`, #174); **Release status signal** (`release-signal.yml`) was removed (#1521). Earlier by-hand ones: MCP check and MCP probe (#256), Competitor prices (#1332), Demo in Safari
@@ -258,7 +263,8 @@ Circle is **not** part of the app. Status page: **Better Stack** (free plan, own
   (#643); `handovers/{sid}` (#699); `spaces/{sid}/photoSets/…` and photos under `photos/` in Storage, processed with the
   `sharp` image library (#602); `exportReceipts`, `spaces/{sid}/importRequests`, Storage `imports/` and the secret
   **`EXPORT_SIGNING_KEY`** (readable only by the functions' runtime account; #634); `spaces/{sid}/mcpImports` (#1564);
-  API keys, webhooks, their outbox and the integration log (#174). Site Hosting rewrites: `/coaches`, `/contact/**`,
+  API keys, webhooks, their outbox and the integration log (#174). Dec 2: a lead's `emailList` and `consent` (a
+  missing status means Subscribed, so no migration; #1715). Site Hosting rewrites: `/coaches`, `/contact/**`,
   `/book/**`, `/call/**` and `/api/v1/**` go to functions (#570, #643, #174).
 - Security jobs: **securityWatch** (every 5 min), **securityLogWatch** (every minute), **geoDbRefresh** (weekly
   country file) (#514; see [Security](security.md)).

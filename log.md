@@ -41,8 +41,46 @@ Newest at the top. Each entry: date, what changed, pages touched.
   "Metabolic Performance Training (MPT) · BD Solutions LLC", MPT's own default look is used on a device with no space
   yet, and Help's two-step FAQ tells people who lose both codes to contact Coach Bronson. Change any of them, or keep?
 
+- **The military app project** (Dec 2, #1707): the DVIDS video search finds exercise videos "for the military app
+  project", but the wiki has no page on that project. What is it, and should it get a page (once it's in a source the
+  nightly update reads)?
+
+- **DVIDS in the Resource and Configuration plans** (lint, Dec 3): both documents' "Last reviewed" lines (Dec 2) still
+  say the DVIDS video search is "awaiting the owner's OK", though its workflow merged Dec 2 and ran (#1707). Have the
+  next documents pass mark it approved?
+
 - **Book draft fixes** (v5): duplicate Sport Specific chapters, three different fat targets, and other edits listed
   on [the book page](wiki/business/new-essentials-book.md). Which fat target is the one he wants?
+
+## 2026-12-03 — Nightly update
+
+Covered mac-app from `d9a8b55` to `ca5d86f` (33 commits; 32 new change-log entries of Dec 1–3, read with
+`tools/changelog.mjs` and the files; version 9.2.0 on main, was 8.135.1), the 17 issues closed since Dec 2 (the larger
+ones' "How this was resolved" read: #1690, #1595, #1287, #1705, and #1711's status), the 14 opened (3 still open:
+#1711, #1714, #1707), label changes (none on older open issues), and mac-app CLAUDE.md (six end-to-end jobs, about 30
+minutes, #1695). **coachbronson-site's commits skipped** (not in this job yet, #983). inbox.md was empty. The system
+documents' "Last reviewed" dates and the newest diagram were read from Drive.
+
+- versions: **9.0 Integrations** in the majors table, 8.136.0–9.2.0 and the Dec 2–3 timeline (#1690). leads-and-
+  discovery-calls: leads as the coach's email list, the consent box, the Email list block and Export CSV (#1715).
+  webhooks-and-api: `lead.updated` (eight events), `GET /v1/leads`. ai-assistants: tools version 9's `leads` tool,
+  clause 8.9's new words. partner-program: agreement 2026-12-02.1. coach-portal, methq-monitor: the Content page with
+  Blog, Social and Newsletter tabs (#1721). methq-content: posts only to @metabolichq (#1711), Edit details on the
+  newsletter, the first issue's draft. messaging-and-community, my-daily-focus, research-and-privacy: finished
+  workouts no longer post to Community (#1705), Home's Community heading (#1729). training: the screen stays on
+  (#1696). marketing-site: /switch, the new screenshots and copy rules (#1660), the consent box, About's 30 years.
+  people/coach-bronson: 30 years in IT (#1724). help-and-howto: Help review Dec 2 (76 MPT Coach questions) and new
+  Help topics. acquisition-readiness: the audit record on Dec 2, the coach pass, the monthly inventory's first run,
+  real-device testing carried to 2027 (#805, #1659).
+- architecture: 75 workflows (DVIDS video search, #1707), DVIDS as a research-only service, leads' new fields;
+  193 functions (unchanged). engineering-rules: six end-to-end jobs (#1695), the merge queue's branch fallback
+  (#1713). system-documentation: SSP, CMP, Change plan, RMP 2026-12-02; DSD and Onboarding Guide 2026-12-03; newest
+  data flow diagram "2026-12-03". roadmap-and-backlog: snapshot 2026-12-03 (85 open backlog issues, 4 on the roadmap,
+  24 need a decision, #1711 critical). index: versions (majors to 9.0), leads, coach portal lines.
+- Lint: no broken links (the only hit is the rulebook's example link), no pages missing from the index; stale "Platform
+  → Social", five end-to-end jobs, "25 years" and workout posts in Community fixed. Open questions: new ones on the
+  military app project and the DVIDS "awaiting OK" lines; the function count question stands (193 in code, 186 in the
+  DSD, SSP and Onboarding Guide).
 
 ## 2026-12-02 — Nightly update
 

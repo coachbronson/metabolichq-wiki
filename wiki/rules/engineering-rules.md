@@ -1,8 +1,8 @@
 ---
 title: Engineering and working rules
 summary: How Claude works on the app and site repos — plan first, branches, blast radius, testing, merging, issues, priorities
-updated: 2026-12-02
-sources: ["#1619", "#1673", "#1287", "#1613", mac-app CLAUDE.md (Dec 1), "#1528", "#1530", "#1472", "#1222", "#1372", "#1366", "#1341", "#1415", "#1240", "#1276", "#1252", "#1280", "#877", "#1163", "#1197", "#1241", "#1108", "#1128", "#1133", "#1141", "#1154", "#1157", "#805", "#1197", "mac-app #1126", "mac-app #681", "mac-app #979", "mac-app #983", "mac-app #909", "mac-app #913", "mac-app #919", "mac-app #922", "mac-app #924", "mac-app #932", "mac-app #939", "mac-app #945", "mac-app #946", "mac-app #927", "mac-app #928", notes, mac-app CLAUDE.md, coachbronson-site CLAUDE.md, "mac-app #883", "mac-app #702", "mac-app #704", "mac-app #709", "mac-app #715", "mac-app #617", "coachbronson-site #26", "mac-app #657", "mac-app #660", "mac-app #664", "mac-app #550", "mac-app #671", "mac-app #677", #757, #782, #785, #786, #807, #816, #638, #868, #831, #833, #837, #839, #842, #850, #852, #873, "mac-app #881", #876, #893, #894, #896, #897, #899, #904]
+updated: 2026-12-03
+sources: ["#1695", "#1713", mac-app CLAUDE.md, "#1619", "#1673", "#1287", "#1613", mac-app CLAUDE.md (Dec 1), "#1528", "#1530", "#1472", "#1222", "#1372", "#1366", "#1341", "#1415", "#1240", "#1276", "#1252", "#1280", "#877", "#1163", "#1197", "#1241", "#1108", "#1128", "#1133", "#1141", "#1154", "#1157", "#805", "#1197", "mac-app #1126", "mac-app #681", "mac-app #979", "mac-app #983", "mac-app #909", "mac-app #913", "mac-app #919", "mac-app #922", "mac-app #924", "mac-app #932", "mac-app #939", "mac-app #945", "mac-app #946", "mac-app #927", "mac-app #928", notes, mac-app CLAUDE.md, coachbronson-site CLAUDE.md, "mac-app #883", "mac-app #702", "mac-app #704", "mac-app #709", "mac-app #715", "mac-app #617", "coachbronson-site #26", "mac-app #657", "mac-app #660", "mac-app #664", "mac-app #550", "mac-app #671", "mac-app #677", #757, #782, #785, #786, #807, #816, #638, #868, #831, #833, #837, #839, #842, #850, #852, #873, "mac-app #881", #876, #893, #894, #896, #897, #899, #904]
 ---
 
 # Engineering and working rules
@@ -46,7 +46,8 @@ The repos' own `CLAUDE.md` files are authoritative; this page summarizes them pl
   secret, key, account or data with Coach Bronson's own site (mac-app CLAUDE.md, #677).
 - **Low risk** merges once tests pass, without waiting for his review. **Medium/high** waits for his OK.
 - **The merge queue, never by hand** (#1472, Nov 29): `prMergeWork` (Google Cloud, every 5 minutes) merges PRs one at
-  a time, strictly oldest first, bringing each up to date with main itself. It takes PRs marked "Risk: low", PRs
+  a time, strictly oldest first, bringing each up to date with main itself. It finds a PR's test run by commit,
+  falling back to the PR's branch when GitHub's lookup by commit lags (#1713, Dec 2). It takes PRs marked "Risk: low", PRs
   labeled `auto-merge` (his OK for medium or high, or the auto-code skill), approved blog and newsletter drafts, and
   the blog-edits PR; `hold`, `needs-decision`, `needs-revision` and `nightly-review` keep a PR out. A stuck PR (failed
   check, conflict, or tests not started within 20 minutes) gets one comment and one owner alert per commit, and the
@@ -87,7 +88,7 @@ The repos' own `CLAUDE.md` files are authoritative; this page summarizes them pl
 |---|---|
 | Component (`npm test`, ~4 min) | Every PR; required to merge. Screen changes also get a quick offline look. |
 | Area end-to-end | A change to how a feature works; before merge if it touches saved data or server code |
-| Full end-to-end (~20 min, five parallel jobs, one combined report; #1240) | Nightly, before a major version, before cross-cutting changes |
+| Full end-to-end (~30 min, six parallel jobs (signup, training, teams, files, coach, messaging), one combined report; #1240, #1695) | Nightly, before a major version, before cross-cutting changes |
 | None | Wording, styling, Help or change-log edits |
 | Full functional audit (weeks) | Once a year, or sooner on his ask (e.g. before a sale's due diligence or a major version) |
 

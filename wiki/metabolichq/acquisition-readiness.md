@@ -1,8 +1,8 @@
 ---
 title: Acquisition readiness
 summary: How mature MetabolicHQ would look to a buyer (#620), the owner's accepted risks, what's still open, and the code split
-updated: 2026-12-02
-sources: ["#1659", CHANGELOG 2026-11-29, "#1137", "#1143", "#1145", "#1128", "#1133", "#1153", "#1157", "#1162", "#1190", "#1197", "#927", "#512", "#1105", "#1109", "#1111", "#1113", "#681", "#1005", "#620", "#381", "#558", "#575", "#907", "#909–#916", "#320", "#321", "#921", "#924", "#926", "#928", "#939", "#940", CHANGELOG 2026-11-18, CHANGELOG 2026-11-19, "#718–#741", CHANGELOG 2026-11-20, CHANGELOG 2026-11-21, #750, #758, #762–#780, #805, #809, "#815–#878", "#882", "#895", "#898", "#900–#905", CHANGELOG 2026-11-22]
+updated: 2026-12-03
+sources: ["#805", "#1659", "PR #1732", CHANGELOG 2026-12-02, CHANGELOG 2026-12-03, "#1659", CHANGELOG 2026-11-29, "#1137", "#1143", "#1145", "#1128", "#1133", "#1153", "#1157", "#1162", "#1190", "#1197", "#927", "#512", "#1105", "#1109", "#1111", "#1113", "#681", "#1005", "#620", "#381", "#558", "#575", "#907", "#909–#916", "#320", "#321", "#921", "#924", "#926", "#928", "#939", "#940", CHANGELOG 2026-11-18, CHANGELOG 2026-11-19, "#718–#741", CHANGELOG 2026-11-20, CHANGELOG 2026-11-21, #750, #758, #762–#780, #805, #809, "#815–#878", "#882", "#895", "#898", "#900–#905", CHANGELOG 2026-11-22]
 ---
 
 # Acquisition readiness (#620, closed Nov 27)
@@ -179,6 +179,18 @@ answer key is what the system says, not the old `audit-intake` list. Finish line
   2026 by the Claude job `monthly-inventory` (his ask, Dec 1): it rebuilds the inventory and results, compares them
   with the saved ones (new, gone, newly untested), checks wiring findings and opens an issue for each real one,
   commits the record in a low-risk PR and always emails him its report (#1659).
+  The first run (Dec 2, 10 PM, started by Google Cloud) worked end to end: 4,872 → 5,015 rows, 33 new rows not yet
+  tested (32 wiki use cases and the DVIDS workflow), no wiring findings, record merged (PR #1732), report emailed
+  (#1659). The audit Sheet in Drive is not rebuilt by the job.
+- **The record on Dec 2** (#805): every untested row says why; the 138 wiki use-case rows are sorted into explained
+  (reference sections, 64), partial (features whose area has nightly journeys, 56) and not tested (18, each with its
+  reason); the 32 controls left on the gaps list carry their reasons. A **coach pass on staging** (the test coach signed
+  in with two-step, every portal page opened) moved the 15 functions it saw to pass. After it: 4,086 covered by
+  another test, 459 partial, 131 pass, 7 pass with findings (#1163, #1197 among them), 4 findings, 64 explained, 126
+  not tested (CHANGELOG 2026-12-02).
+- **Real-device testing** (layer 7: iOS Safari, Android Chrome, desktop on real hardware) wasn't done in 2026, by his
+  decision on Dec 2; next year's audit carries it over (his phones with a short checklist, or a device-testing service
+  with his OK first) (#805).
 - **Checks so far** (Nov 27–28, hand-run, read-only workflows): all 46 scheduled jobs fine and all 16 declared
   secrets present on both projects; 130 of 130 staging function calls (refusals and four working calls); 10 of 10
   outside services answer with the right kind of key (staging Stripe test-only, production live; Resend send-only);

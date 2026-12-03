@@ -1,8 +1,8 @@
 ---
 title: MetHQ Monitor
 summary: Phone-friendly ops view at admin.metabolichq.app/monitor — tabs, Claude action menus, security and quality tiles
-updated: 2026-12-02
-sources: ["#1619", "#1644", "#1562", "#1521", "#1542", "#1553", "#1283", "#1246", "#1244", "#1137", "#1197", "#1079", "#1080", "#1084", "#1103", "#1117", "#1037", "#1043", "#1051", "#1053", "#1058", "#1059", "#1066", "#1069", "#1079", "#977", "#988", notes, admin/monitor/, functions/monitor.js, mac-app CLAUDE.md, "#515", "#673", "#657"]
+updated: 2026-12-03
+sources: ["#1721", "PR #1731", CHANGELOG 2026-12-03, "#1619", "#1644", "#1562", "#1521", "#1542", "#1553", "#1283", "#1246", "#1244", "#1137", "#1197", "#1079", "#1080", "#1084", "#1103", "#1117", "#1037", "#1043", "#1051", "#1053", "#1058", "#1059", "#1066", "#1069", "#1079", "#977", "#988", notes, admin/monitor/, functions/monitor.js, mac-app CLAUDE.md, "#515", "#673", "#657"]
 ---
 
 # MetHQ Monitor — admin.metabolichq.app/monitor/
@@ -49,6 +49,12 @@ desktop. Kept separate from the portal so it needn't mix role-based access into 
   pass, #1117); Review and Revise run against
   `content/blog/DRAFTING.md`. (Previously also coachbronson.com's newsletter and blog drafts, through that site's
   portal; removed in the split, #673. Those are now reviewed in the site's own portal.)
+- **Content page tabs** (Dec 3; #1721, PR #1731): **Blog**, **Social** and **Newsletter**, as in the portal's Platform →
+  Content, each with its count waiting. Social lists the next two weeks' posts that need a look, with **Looks good**,
+  **Pause** and **Resume** (editing stays in the portal, via Open in the portal). Newsletter has its drafts, checks,
+  **Edit details** (subject, preview, headline), the major version announcement and Coming up. Each tab has its own
+  Suggest a topic: the blog's queue, social's ideas or the newsletter's topic list. The Content tile still counts every
+  draft plus a waiting announcement.
 - **Content → Suggest a topic** sends a topic to the blog queue, social's ideas, or both (#1246; see
   [MetabolicHQ content](methq-content.md)). The Content page is also where he approves each MetabolicHQ newsletter
   issue before it goes out (#1244).

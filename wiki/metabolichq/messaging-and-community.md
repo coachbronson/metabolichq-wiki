@@ -1,8 +1,8 @@
 ---
 title: Messaging, community and notifications
 summary: Direct messages, multi-coach chats, photos, community feed, tagging and linking rules, push notifications, Deals
-updated: 2026-12-02
-sources: ["#1503", "#1608", "#1502", "#1261", "#1585", "#410", "#1086", "#1110", notes, CHANGELOG, mac-app README, "#420", "#334", "#533", "#1306", "#1464", CHANGELOG 2026-11-28]
+updated: 2026-12-03
+sources: ["#1705", "#1729", "v9.1.0", CHANGELOG 2026-12-02, CHANGELOG 2026-12-03, "#1503", "#1608", "#1502", "#1261", "#1585", "#410", "#1086", "#1110", notes, CHANGELOG, mac-app README, "#420", "#334", "#533", "#1306", "#1464", CHANGELOG 2026-11-28]
 ---
 
 # Messaging, community and notifications
@@ -23,6 +23,10 @@ sources: ["#1503", "#1608", "#1502", "#1261", "#1585", "#410", "#1086", "#1110",
 
 ## Community
 
+- **Finished workouts don't post to Community** (his rule, Dec 2; #1705, v9.1.0): the wrap-up shares nothing, so the
+  feed stays for conversation. No automatic posts at all; workout posts already in feeds stay with their kudos and
+  comments. Clients share a win themselves with the post box; an empty feed invites a post (nightly fix, Dec 3).
+- Home's Community tile has the same heading as Biometrics and Nutrition (#1729, Dec 2).
 - Community feed per space; feed topics managed from a **Community** menu in the portal (room for group management
   later). Round 2 ideas (#420): GIFs, media, link previews, scheduled posts, report.
 - **A group's own feed** (v8.82.0, #410 stage C1, PR #1110, Nov 26): head coaches turn on **Own feed** on a group

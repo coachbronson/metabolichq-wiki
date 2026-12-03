@@ -1,8 +1,8 @@
 ---
 title: Training (workouts, programs, swaps)
 summary: Programs, workout logging, swaps and usual swaps, moving workouts, notifications, reports, exercise library
-updated: 2026-12-02
-sources: ["#1623", "#1642", "#1638", "#1637", "#1651", "#1650", CHANGELOG 2026-12-01, "#1148", "#1174", "#1208", "#1212", "#1220", "#970", "#1009", "#1010", "#1017", "#1038", "#1052", "#930", notes, CHANGELOG, mac-app README, "#172", "#478", "#479", "#655", "#847", "#848", "#863", "#864", "#1296", "#1336", "#1451", CHANGELOG 2026-11-29]
+updated: 2026-12-03
+sources: ["#1696", "v8.136.0", "#1623", "#1642", "#1638", "#1637", "#1651", "#1650", CHANGELOG 2026-12-01, "#1148", "#1174", "#1208", "#1212", "#1220", "#970", "#1009", "#1010", "#1017", "#1038", "#1052", "#930", notes, CHANGELOG, mac-app README, "#172", "#478", "#479", "#655", "#847", "#848", "#863", "#864", "#1296", "#1336", "#1451", CHANGELOG 2026-11-29]
 ---
 
 # Training
@@ -44,6 +44,9 @@ sources: ["#1623", "#1642", "#1638", "#1637", "#1651", "#1650", CHANGELOG 2026-1
   runs), checked against the session limit; Wrap-up on the card reopens it to edit later. Coaches see the time but
   don't edit it. Saved sessions hold start and end. (Previously a "Start your workout now?" nudge, Nov 25.) Length is
   an hours box and a minutes box either side of a fixed ":", so it takes hours on any phone (#1637, #1651).
+- **The screen stays on** while a session or the interval timer runs, on any page of the app, with no setting (his
+  rules, Dec 2; #1696, v8.136.0). Where the browser has no screen wake lock (iOS before 16.4; a Home Screen app
+  before iOS 18.4) or refuses one (low battery) nothing changes; a coach viewing a client's day doesn't hold it.
 - Cards by type (Warm-up, Strength, Metcon, Accessory, Cool-down), timers (For Time, AMRAP, EMOM, Tabata), session
   timer with a 2.5-hour limit, weight carry-forward, per-side / alternating reps, units from Profile, PR references.
 - Clients can build their own workouts (visible only to them).

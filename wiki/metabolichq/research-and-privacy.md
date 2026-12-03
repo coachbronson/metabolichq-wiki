@@ -1,8 +1,8 @@
 ---
 title: Research opt-in, privacy and data ownership
 summary: Citizen-science research opt-in, privacy policy versioning, data export and ownership, retention rules
-updated: 2026-12-01
-sources: ["#602", "#634", "#174", "#1564", "PR #1599", "PR #1604", CHANGELOG 2026-11-30, CHANGELOG 2026-12-01, "#256", "#1306", "#356", "#334", "#1243", "#1238", "#1244", "#925", "#929", notes, public/js/config.js, "#319", #754, #790, #791, "#816", "#817", "#818", "#869", "#865"]
+updated: 2026-12-03
+sources: ["#1705", "#602", "#634", "#174", "#1564", "PR #1599", "PR #1604", CHANGELOG 2026-11-30, CHANGELOG 2026-12-01, "#256", "#1306", "#356", "#334", "#1243", "#1238", "#1244", "#925", "#929", notes, public/js/config.js, "#319", #754, #790, #791, "#816", "#817", "#818", "#869", "#865"]
 ---
 
 # Research opt-in, privacy and data ownership
@@ -47,8 +47,8 @@ sources: ["#602", "#634", "#174", "#1564", "PR #1599", "PR #1604", CHANGELOG 202
   `PRIVACY_VERSION` stays and nobody re-agrees (his rule, Nov 28); each read appears in the client's **Who has viewed
   my data** as the coach's AI assistant. See [AI assistants](ai-assistants.md). The policy also carries the stack cost
   calculator and newsletter wording (dated Nov 29; #1238, #1244).
-- **Achievements stay private** (his rules, Nov 28; #1306): member cards and sessions shared to Community carry
-  Community badges only; biometrics, nutrition, training and habit badges "stay between the client and their coach".
+- **Achievements stay private** (his rules, Nov 28; #1306): member cards (and the older workout posts in
+  Community; finished workouts no longer post there since Dec 2, #1705) carry Community badges only; biometrics, nutrition, training and habit badges "stay between the client and their coach".
   Cards saved before are filtered when read (no migration).
 - **Recipes and favorite foods** are the client's own: left out of the coach's data export and never shown to an AI
   assistant (#356). Voice notes (messages and check-ins) are deleted after 72 hours (#334).
