@@ -1,8 +1,8 @@
 ---
 title: Resources and shared files
 summary: Coach resource libraries, / linking and sharing rules, worksheets and timed release, private coach–client files
-updated: 2026-11-30
-sources: ["#1344", "#1370", "#1131", "#1135", "#1081", "#157", notes, CHANGELOG, "#1012", "#1045", "#1060", "#1062", "#156", "#491", "#410", "#431", "#332", "#860"]
+updated: 2026-12-04
+sources: ["#159", "#1344", "#1370", "#1131", "#1135", "#1081", "#157", notes, CHANGELOG, "#1012", "#1045", "#1060", "#1062", "#156", "#491", "#410", "#431", "#332", "#860"]
 ---
 
 # Resources and shared files
@@ -40,6 +40,9 @@ sources: ["#1344", "#1370", "#1131", "#1135", "#1081", "#157", notes, CHANGELOG,
   date-based collections see everything so far; one notice per collection per day; programs kept out ("started
   their program" moved to R&D, #1131). The "added" day is a server-only record (`spaces/{sid}/resEnroll`), deleted
   with the client's account (#491 "How this was resolved").
+- **Getting started collection** (Dec 3, #159, v9.3.0): every space has one, made once (MPT included; new spaces at
+  go-live), five notes opening on a client's days 0, 1, 3, 7 and 14; it replaced the Getting started emails. Edit it
+  like any collection. See [Client journeys](client-journeys.md).
 - **Client view** (a coach's View as a client) shows Resources on Files: every collection in the space, as a client
   added today sees it (timed sections locked, drafts hidden, worksheets read-only) (v8.84.1, #1135, PR #1136; his
   call, Nov 27).

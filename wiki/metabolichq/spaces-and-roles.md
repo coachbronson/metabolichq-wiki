@@ -1,8 +1,8 @@
 ---
 title: Spaces, coaches and roles
 summary: Multi-coach spaces, main coach vs team coaches, client assignment, coach vs client accounts, sign-up
-updated: 2026-12-02
-sources: ["#1623", notes, "#699", "#1502", "PR #1525", "PR #1527", "#1135", "#1151", "#1171", "#410", "#1081", "#1086", "#1107", "#1110", "#1112", "#1095", "#1099", "#1033", "#1035", "#1059", "#1073", "#1076", "#1032", mac-app README, CHANGELOG, "#404", "#647", "#652", "#861", "#332", "#699", "#700", "#701", "#710", "#711", #753, #755, #788, #803, #808, #810, #861, #825]
+updated: 2026-12-04
+sources: ["#159", "#1757", "#1623", notes, "#699", "#1502", "PR #1525", "PR #1527", "#1135", "#1151", "#1171", "#410", "#1081", "#1086", "#1107", "#1110", "#1112", "#1095", "#1099", "#1033", "#1035", "#1059", "#1073", "#1076", "#1032", mac-app README, CHANGELOG, "#404", "#647", "#652", "#861", "#332", "#699", "#700", "#701", "#710", "#711", #753, #755, #788, #803, #808, #810, #861, #825]
 ---
 
 # Spaces, coaches and roles
@@ -132,7 +132,10 @@ Nov 26**: stages A1–A4, B1, B2, B4, C1 and C2 merged (v8.75.0–8.83.0); B3 dr
   security rules read); every path that turns it on or off, subscriptions and one-time packages, now writes both in
   one transaction (#803, #808, #810).
 - A partner space's **Getting started** card belongs to its main coach: only the main coach can close or reopen it
-  (#755, #788).
+  (#755, #788). (That's the coach's card; new clients' first weeks now come from the space's Getting started
+  Resources collection, not emails: [Client journeys](client-journeys.md), #159.)
+- The main coach's own training shows as **You** in the portal's Clients, never counted or billed as a client
+  (#1757; see [Coach portal](coach-portal.md)).
 
 ## Client sign-up
 

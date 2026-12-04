@@ -1,21 +1,21 @@
 ---
 title: Help, how-to videos and support
 summary: The app's Help page, tagged how-to videos, Ask MPT Coach, support tickets, review rules after e2e runs
-updated: 2026-12-03
-sources: ["#1701", "#1696", "#1705", "#1715", "#1721", CHANGELOG 2026-12-02, "#1625", "#1129", "#1168", "#1174", "#1214", "#1085", "#998", "#1036", "#1040", "#972", "#951", "#910", "#918", "#920", "#925", "#320", "#321", notes, mac-app CLAUDE.md, public/js/help.js, e2e/howto/, "#616", "#618", "#645", "#649", "#654", "#655", "#685", "#700", "#701", "#722", "#834", "#872", "#840", "#885", "#1335", "#1407", "#1484", "#1452", CHANGELOG 2026-11-29]
+updated: 2026-12-04
+sources: ["#1757", "#1741", "#159", CHANGELOG 2026-12-03, CHANGELOG 2026-12-04, "#1701", "#1696", "#1705", "#1715", "#1721", CHANGELOG 2026-12-02, "#1625", "#1129", "#1168", "#1174", "#1214", "#1085", "#998", "#1036", "#1040", "#972", "#951", "#910", "#918", "#920", "#925", "#320", "#321", notes, mac-app CLAUDE.md, public/js/help.js, e2e/howto/, "#616", "#618", "#645", "#649", "#654", "#655", "#685", "#700", "#701", "#722", "#834", "#872", "#840", "#885", "#1335", "#1407", "#1484", "#1452", CHANGELOG 2026-11-29]
 ---
 
 # Help, how-to videos and support
 
 - Everything lives on the app's **existing Help page** (no separate support page): Help topics plus how-to videos,
   tagged and searchable by topic/functional area. All spaces may see the MPT/Coach Bronson-branded videos.
-- Version number at the bottom, labeled BETA; "Provided by MetabolicHQ" mark beside it (v8.66.3; previously
+- Version number at the bottom, no longer labeled BETA since 10.0.0 (#1757); "Provided by MetabolicHQ" mark beside it (v8.66.3; previously
   "Hosted by", #618). Under them, links to the **Privacy Policy** and **How your data is handled** (the Trust page,
   metabolichq.app/trust), each in a new tab; new FAQ answers for clients and coaches link the Trust page, and the Help
   journey checks both links and that searching "trust page" finds the FAQ (#319, #872). A **Status** link sits
   beside them, and the FAQ "Is the app down?" (in the app and the portal's Help) points to status.metabolichq.app,
   then your own connection, then Contact support (#321, #918).
-- The version line reads "Version BETA 8.83.1 · What's new" (on main, Nov 27) and opens **What's new**, the release notes grouped by
+- The version line reads "Version 10.0.0 · What's new" (on main, Dec 4; previously "Version BETA x.y.z", #1757) and opens **What's new**, the release notes grouped by
   day; coaches see clients' and coaches' notes with Everything / For clients / For coaches chips. The portal's Help has
   a third tab, **What's new** (#320, #920; see [Versions](versions.md)).
 - **What's new card** (#1036): new features show once on the app's Home (clients) and Coach Home (coaches); See
@@ -76,6 +76,13 @@ sources: ["#1701", "#1696", "#1705", "#1715", "#1721", CHANGELOG 2026-12-02, "#1
 - **Help review Dec 2** (#1701): each feature PR since Dec 1 had already updated its Help and video captions, so Help
   and the videos were unchanged; MPT Coach gets three app-help test questions (76 in all): adding an exercise to a
   day, logging a missed workout from earlier in the week, and watching a video linked in the coach's instructions.
+- **Help review Dec 3** (#1741, 9.2.1): two Community FAQ answers still said finished workouts are shared
+  automatically; they now say only what you post shows, and only your coach sees your workouts. MPT Coach reads the
+  same FAQ; its app-help test questions are now 78 (a workout that didn't show in Community, the screen staying on)
+  (CHANGELOG 2026-12-03).
+- New Help topics Dec 3–4: Milestones and welcome back (clients) and the coach walkthrough Client journeys
+  (#159); Import workouts for one person (#1757 part 1); Your own training in the portal (You) (#1757 part 2);
+  benchmarks in Build your own reports (#1747); the `metcon_title` column in Fill in the program template (#1748).
 - New Help since: "Does my screen stay on during a workout?" (#1696), Community's "Why didn't my workout show up in
   Community?" (#1705), the Leads email list and Export CSV steps and a new "Your email list" step in the Leads video
   (#1715), and a portal Help topic for Content, owner only (#1721).

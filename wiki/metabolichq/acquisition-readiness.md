@@ -1,8 +1,8 @@
 ---
 title: Acquisition readiness
 summary: How mature MetabolicHQ would look to a buyer (#620), the owner's accepted risks, what's still open, and the code split
-updated: 2026-12-03
-sources: ["#805", "#1659", "PR #1732", CHANGELOG 2026-12-02, CHANGELOG 2026-12-03, "#1659", CHANGELOG 2026-11-29, "#1137", "#1143", "#1145", "#1128", "#1133", "#1153", "#1157", "#1162", "#1190", "#1197", "#927", "#512", "#1105", "#1109", "#1111", "#1113", "#681", "#1005", "#620", "#381", "#558", "#575", "#907", "#909–#916", "#320", "#321", "#921", "#924", "#926", "#928", "#939", "#940", CHANGELOG 2026-11-18, CHANGELOG 2026-11-19, "#718–#741", CHANGELOG 2026-11-20, CHANGELOG 2026-11-21, #750, #758, #762–#780, #805, #809, "#815–#878", "#882", "#895", "#898", "#900–#905", CHANGELOG 2026-11-22]
+updated: 2026-12-04
+sources: ["#1737", "#805", "#1659", "PR #1732", CHANGELOG 2026-12-02, CHANGELOG 2026-12-03, "#1659", CHANGELOG 2026-11-29, "#1137", "#1143", "#1145", "#1128", "#1133", "#1153", "#1157", "#1162", "#1190", "#1197", "#927", "#512", "#1105", "#1109", "#1111", "#1113", "#681", "#1005", "#620", "#381", "#558", "#575", "#907", "#909–#916", "#320", "#321", "#921", "#924", "#926", "#928", "#939", "#940", CHANGELOG 2026-11-18, CHANGELOG 2026-11-19, "#718–#741", CHANGELOG 2026-11-20, CHANGELOG 2026-11-21, #750, #758, #762–#780, #805, #809, "#815–#878", "#882", "#895", "#898", "#900–#905", CHANGELOG 2026-11-22]
 ---
 
 # Acquisition readiness (#620, closed Nov 27)
@@ -74,7 +74,8 @@ sources: ["#805", "#1659", "PR #1732", CHANGELOG 2026-12-02, CHANGELOG 2026-12-0
   [System documentation](system-documentation.md)), the `cohortCache` review (#916: reads only the last 200 days of
   workout logs, warns past 5 minutes). Also: the change log is one file per entry (#939), and scheduled jobs run in
   Google Cloud (#928, closed Nov 27 with #927; no workflow has a `schedule:` line). **Keep the repo lean is
-  complete** (Nov 27): end-to-end results are on each run's page and its 30-day artifact, and the 12 `e2e-results*`
+  complete** (Nov 27): end-to-end results are on each run's page and its artifact (screenshots only for runs that didn't pass, 14 days
+  nightly, 3 days otherwise; #1737), and the 12 `e2e-results*`
   branches are deleted (#1128, #1133). Next: the full functional audit (#805, below).
 
 ## Splitting the big files (§5)

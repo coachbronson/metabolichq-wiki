@@ -1,8 +1,8 @@
 ---
 title: Program import
-summary: Coaches bring a whole workout program in from the standard spreadsheet template or an AI assistant; review, new draft program, videos, Undo; the public guide
-updated: 2026-12-02
-sources: ["#1650", "PR #1655", "PR #1656", "PR #1676", "PR #1682", "PR #1683", "v8.132.0", "v8.134.0", "v8.135.0", "v8.135.1", CHANGELOG 2026-12-01]
+summary: Coaches bring a whole workout program in from the standard spreadsheet template or an AI assistant; as a new draft program or one person's one-on-one workouts; review, videos, Undo; the public guide
+updated: 2026-12-04
+sources: ["#1748", "#1757", "PR #1758", "v9.5.0", CHANGELOG 2026-12-03, "#1650", "PR #1655", "PR #1656", "PR #1676", "PR #1682", "PR #1683", "v8.132.0", "v8.134.0", "v8.135.0", "v8.135.1", CHANGELOG 2026-12-01]
 ---
 
 # Program import (#1650, done Dec 2)
@@ -13,9 +13,12 @@ or through their AI assistant. Built in five parts on Dec 1; open in production 
 
 ## The template
 
-- One CSV for a whole program, the Build form's columns, one row per box: `week, day, workout, section, format, score,
-  exercise, sets, reps, load, notes, benchmark, instructions`, plus an optional last column `video` (14 columns)
-  (#1650, PR #1655, PR #1676).
+- One CSV for a whole program, the Build form's columns, one row per box: `week, day, workout, metcon_title, section,
+  format, score, exercise, sets, reps, load, notes, benchmark, instructions`, plus an optional last column `video`
+  (15 columns) (#1650, PR #1655, PR #1676; `metcon_title` added Dec 3, #1748; previously 14 columns).
+- **Workout name vs metcon title** (his rules, Dec 3; #1748): `workout` is the day's name ("Test day"); `metcon_title`
+  (right after it, up to 120 characters) is a card's own title ("Fran") and becomes the card's name on import; a row
+  with its own title starts its own card. Files made before it import as before (they're read by header).
 - Days are **Week 1–52 + Day 1–7**, not dates; a day with no rows is a rest day; example rows at Week 0 are skipped.
   Each row is checked and problems are listed with their row numbers. Up to 15 lines in a combined box ("• " lines),
   up to 60 rows a day (#1650).
@@ -34,13 +37,20 @@ or through their AI assistant. Built in five parts on Dec 1; open in production 
 - **The review page**: a weeks × days grid with rest days, each workout's rows, **Needs a look** (exercises not in the
   library: swap for one, or keep the name), **Left out** with reasons, **Videos** (New / Already yours: **Keep mine**
   by default, or Replace), then **Import** or **Reject** (#1650).
-- An import **always makes a new draft program** and never changes an existing one. MPT imports (only Coach Bronson's)
+- **Who is it for?** (9.5.0, #1757 part 1, PR #1758): **A new program**, or **One person's one-on-one workouts** from
+  a start date (Week 1 Day 1 on it; no self-start). Head coaches pick any active client, other coaches their own
+  clients; the main coach also sees **You (your own training)** (see [Coach portal](coach-portal.md)). A client on a
+  shared program gets the workouts **alongside** it (the default) or is made **one-on-one**. Days that already have a
+  one-on-one workout for the person are listed first and replaced, keeping rows the person added themselves. No
+  program is made and no Send update is queued. Undo (30 days) restores the replaced days and the client's track.
+  In MPT only Coach Bronson's imports set MPT videos. AI assistants still import programs only (#1757).
+- A program import **always makes a new draft program** and never changes an existing one. MPT imports (only Coach Bronson's)
   arrive as a draft MPT program with its workouts in **Pending review** (#1650).
 - **Undo for 30 days**, all or nothing, only while nothing has changed since; it takes off videos it added and brings
   back any it replaced. Unreviewed imports expire after 7 days. Program imports are listed with history imports on
   Integrations → Imports. Program import batches hold no client data (#1650).
 - Help: "Fill in the program template", "Import a program from a spreadsheet", "Import a program with your AI
-  assistant" (#1650).
+  assistant" (#1650), "Import workouts for one person" (#1757).
 
 ## Public guide
 

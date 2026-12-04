@@ -1,8 +1,8 @@
 ---
 title: System documentation
 summary: Where the enterprise system documents live (SSP, config, change, resource, O&M, detailed design) and what each covers
-updated: 2026-12-03
-sources: [Drive › Documentation (each document's "Last reviewed" line, read Dec 3), CHANGELOG 2026-12-03, "#1715", "#1707", "#1695", "#1705", "#1696", "#1721", CHANGELOG 2026-11-30, CHANGELOG 2026-12-01, CHANGELOG 2026-12-02, "#1650", "#1623", "#1666", "#1659", "#1619", "#1673", "#174", "#570", "#602", "#634", "#643", "#699", "#1502", "#1521", "#1537", "#1564", "#332", "#1491", "#256", "#1244", "#1238", "#1197", "#1452", "#877", "#861", "#1038", "#358", "#532", "#356", "#334", "#863", "#1276", "#1283", "#1229", "#1249", "#1174", "#1157", "#805", "#1137", "#1095", "#491", "#1141", "#1166", "#1170", "#410", "#575", "#603", "#1022", "#1024", "#1033", "#681", "#960", "#983", "#975", "#985", "#950", "#952", "#955", "#956", "#958", "#962", "#638", "#620", "#868", "#876", "#893", "#907", "#909", "#321", "#924", "#926", "#928", "#558", "#940", "#946", mac-app CLAUDE.md, notes]
+updated: 2026-12-04
+sources: [Drive › Documentation (each document's "Last reviewed" line, read Dec 4), CHANGELOG 2026-12-04, "#159", "#1747", "#1757", CHANGELOG 2026-12-03, "#1715", "#1707", "#1695", "#1705", "#1696", "#1721", CHANGELOG 2026-11-30, CHANGELOG 2026-12-01, CHANGELOG 2026-12-02, "#1650", "#1623", "#1666", "#1659", "#1619", "#1673", "#174", "#570", "#602", "#634", "#643", "#699", "#1502", "#1521", "#1537", "#1564", "#332", "#1491", "#256", "#1244", "#1238", "#1197", "#1452", "#877", "#861", "#1038", "#358", "#532", "#356", "#334", "#863", "#1276", "#1283", "#1229", "#1249", "#1174", "#1157", "#805", "#1137", "#1095", "#491", "#1141", "#1166", "#1170", "#410", "#575", "#603", "#1022", "#1024", "#1033", "#681", "#960", "#983", "#975", "#985", "#950", "#952", "#955", "#956", "#958", "#962", "#638", "#620", "#868", "#876", "#893", "#907", "#909", "#321", "#924", "#926", "#928", "#558", "#940", "#946", mac-app CLAUDE.md, notes]
 ---
 
 # System documentation
@@ -13,15 +13,15 @@ auditor or new engineer, and support [Acquisition readiness](acquisition-readine
 
 | Document | Covers | Last reviewed |
 |---|---|---|
-| [System Security Plan (SSP)](https://docs.google.com/document/d/11Abg3dJ8m-4QIg2aODJgqDUM-k6K6zne81bPWv6iTn8/edit) | System boundary, data types (incl. health data), roles and access, controls in place, open risks R1–R11 and planned controls | 2026-12-02 |
-| [Configuration management plan](https://docs.google.com/document/d/1WzqvXqVJLVnC-whtHIc--gdAC4A7-U-4Va4esy3RmR8/edit) | What's under config control (in the repo and outside it), baselines, how config changes are made and recorded, drift detection (incl. the Live config report, #943) | 2026-12-02 |
-| [Change management plan](https://docs.google.com/document/d/1MleX6QdFwW8xEamny3fBqo6RUiC6vHS1OeIqmkGvVpw/edit) | Branch-per-change, blast radius, risk levels and approval, testing levels, staging gate, rollback, release notes | 2026-12-02 |
+| [System Security Plan (SSP)](https://docs.google.com/document/d/11Abg3dJ8m-4QIg2aODJgqDUM-k6K6zne81bPWv6iTn8/edit) | System boundary, data types (incl. health data), roles and access, controls in place, open risks R1–R11 and planned controls | 2026-12-03 |
+| [Configuration management plan](https://docs.google.com/document/d/1WzqvXqVJLVnC-whtHIc--gdAC4A7-U-4Va4esy3RmR8/edit) | What's under config control (in the repo and outside it), baselines, how config changes are made and recorded, drift detection (incl. the Live config report, #943) | 2026-12-03 |
+| [Change management plan](https://docs.google.com/document/d/1MleX6QdFwW8xEamny3fBqo6RUiC6vHS1OeIqmkGvVpw/edit) | Branch-per-change, blast radius, risk levels and approval, testing levels, staging gate, rollback, release notes | 2026-12-04 |
 | [Resource management plan](https://docs.google.com/document/d/1VkLBUxfWAS74H-Tx2WidTGa6DH9dc_eZcOxDugwZDds/edit) | Google Cloud/Firebase resources, GitHub, third-party services and license inventory, secret names, capacity | 2026-12-02 |
-| [O&M plan](https://docs.google.com/document/d/1-2ESI-k1sJ5RJNdUI09OGitxvIzKxUE2r3mt1tkLLmA/edit) | Monitoring and alerts, scheduled jobs, backup and restore, maintenance, incident procedure, support | 2026-12-01 |
-| [Detailed System Design](https://docs.google.com/document/d/1vo86_tCDzbLNYM0QKQHw83O2UjKKd5eKNC39IV0eYbM/edit) | Components, data flows, ports and protocols, interconnections; Mermaid source of the diagrams in its appendix | 2026-12-03 |
-| [Engineer Onboarding Guide](https://docs.google.com/document/d/1ol4vmKjGY6vXOsT53uxVDttHOjrYc1kDsz5fGo8H6hQ/edit) | What the system is, where the code lives (the code map), setup, running and testing, making a change, releasing and undoing, day-to-day operations, a first week | 2026-12-03 |
-| [Incident Response Procedure](https://docs.google.com/document/d/1QV6o_kHS-Q5uoEu_t8KbAMZbFCFbztmzL5H5i3T6txs/edit) | Roles and contacts, severity levels and response times, status-page and coach email templates, personal-data incident steps, write-up, incident log (mac-app issues labeled `incident`), quarterly practice | 2026-12-01 |
-| Component diagram · Data flow diagram | Rendered PNGs in [Drive › Documentation](https://drive.google.com/drive/folders/12gDgMAQDVP8vYBttR0YmZtInsewirAEP): "MetabolicHQ component diagram (2026-12-01, API on metabolichq.app)" and "MetabolicHQ data flow diagram 2026-12-03" are the newest; the Dec 1 data flow renders (MCP import, MCP import review, import from a spreadsheet, program import, program import videos), the other Dec 1 component render (coach's tools), the Nov 30 "release signal removed" pair, the Nov 29 "newsletter" pair and older PNGs are superseded (Drive › Documentation, read Dec 3). Re-render from the Mermaid source in the Detailed System Design at the next diagram change | 2026-12-03 |
+| [O&M plan](https://docs.google.com/document/d/1-2ESI-k1sJ5RJNdUI09OGitxvIzKxUE2r3mt1tkLLmA/edit) | Monitoring and alerts, scheduled jobs, backup and restore, maintenance, incident procedure, support | 2026-12-03 |
+| [Detailed System Design](https://docs.google.com/document/d/1vo86_tCDzbLNYM0QKQHw83O2UjKKd5eKNC39IV0eYbM/edit) | Components, data flows, ports and protocols, interconnections; Mermaid source of the diagrams in its appendix | 2026-12-04 |
+| [Engineer Onboarding Guide](https://docs.google.com/document/d/1ol4vmKjGY6vXOsT53uxVDttHOjrYc1kDsz5fGo8H6hQ/edit) | What the system is, where the code lives (the code map), setup, running and testing, making a change, releasing and undoing, day-to-day operations, a first week | 2026-12-04 |
+| [Incident Response Procedure](https://docs.google.com/document/d/1QV6o_kHS-Q5uoEu_t8KbAMZbFCFbztmzL5H5i3T6txs/edit) | Roles and contacts, severity levels and response times, status-page and coach email templates, personal-data incident steps, write-up, incident log (mac-app issues labeled `incident`), quarterly practice | 2026-12-03 |
+| Component diagram · Data flow diagram | Rendered PNGs in [Drive › Documentation](https://drive.google.com/drive/folders/12gDgMAQDVP8vYBttR0YmZtInsewirAEP): "MetabolicHQ component diagram (2026-12-01, API on metabolichq.app)" and "MetabolicHQ data flow diagram (2026-12-03, client journeys)" are the newest; the earlier "data flow diagram 2026-12-03" (Content page), the Dec 1 data flow renders (MCP import, MCP import review, import from a spreadsheet, program import, program import videos), the other Dec 1 component render (coach's tools), the Nov 30 "release signal removed" pair, the Nov 29 "newsletter" pair and older PNGs are superseded (Drive › Documentation, read Dec 3). Re-render from the Mermaid source in the Detailed System Design at the next diagram change | 2026-12-03 |
 
 ## Keeping them current
 
@@ -111,6 +111,13 @@ auditor or new engineer, and support [Acquisition readiness](acquisition-readine
   jobs (#1695; Change plan, Onboarding Guide), the staging coach pass (#805; CMP), Community without workout posts
   (#1705; DSD), the screen kept on (#1696; Onboarding Guide), and the Content page (#1721; DSD, Onboarding Guide, Dec 3,
   with a new data flow diagram). The O&M plan (Dec 1) and Incident Response Procedure (Dec 1) were unchanged.
+- Dec 3–4, from the change log's "System documents updated" lines and each document's own "Last reviewed" line
+  (Drive, read Dec 4): client journeys (#159; SSP, DSD, O&M, CMP, Onboarding Guide, Incident Response Procedure's
+  Turn off now step, a new data flow diagram "(2026-12-03, client journeys)"), benchmarks in custom reports (#1747;
+  SSP, DSD), program import for one person (#1757 part 1; SSP, DSD), You in the portal (#1757 part 2; DSD and
+  Onboarding Guide, Dec 4) and version 10.0 (#1757 part 3; Change plan, Dec 4). The Resource plan is unchanged (Dec 2;
+  still "awaiting the owner's OK" for DVIDS). The newest function counts in the documents: 193 (CMP) and 186 (DSD)
+  against 194 in the code (`clientJourneys` added, `ops/function-names.json`).
 - Since Nov 30 sessions write these dates in their change log entries; the nightly update copies them here (#1528).
 - The documents table in mac-app CLAUDE.md now also names the Engineer Onboarding Guide (code layout, setup, how to
   run and test) and the Incident Response Procedure (incident steps, with the O&M plan) (#907, #924).

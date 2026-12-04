@@ -1,8 +1,8 @@
 ---
 title: Engineering and working rules
 summary: How Claude works on the app and site repos — plan first, branches, blast radius, testing, merging, issues, priorities
-updated: 2026-12-03
-sources: ["#1695", "#1713", mac-app CLAUDE.md, "#1619", "#1673", "#1287", "#1613", mac-app CLAUDE.md (Dec 1), "#1528", "#1530", "#1472", "#1222", "#1372", "#1366", "#1341", "#1415", "#1240", "#1276", "#1252", "#1280", "#877", "#1163", "#1197", "#1241", "#1108", "#1128", "#1133", "#1141", "#1154", "#1157", "#805", "#1197", "mac-app #1126", "mac-app #681", "mac-app #979", "mac-app #983", "mac-app #909", "mac-app #913", "mac-app #919", "mac-app #922", "mac-app #924", "mac-app #932", "mac-app #939", "mac-app #945", "mac-app #946", "mac-app #927", "mac-app #928", notes, mac-app CLAUDE.md, coachbronson-site CLAUDE.md, "mac-app #883", "mac-app #702", "mac-app #704", "mac-app #709", "mac-app #715", "mac-app #617", "coachbronson-site #26", "mac-app #657", "mac-app #660", "mac-app #664", "mac-app #550", "mac-app #671", "mac-app #677", #757, #782, #785, #786, #807, #816, #638, #868, #831, #833, #837, #839, #842, #850, #852, #873, "mac-app #881", #876, #893, #894, #896, #897, #899, #904]
+updated: 2026-12-04
+sources: ["#1737", "PR #1738", CHANGELOG 2026-12-03, "#1695", "#1713", mac-app CLAUDE.md, "#1619", "#1673", "#1287", "#1613", mac-app CLAUDE.md (Dec 1), "#1528", "#1530", "#1472", "#1222", "#1372", "#1366", "#1341", "#1415", "#1240", "#1276", "#1252", "#1280", "#877", "#1163", "#1197", "#1241", "#1108", "#1128", "#1133", "#1141", "#1154", "#1157", "#805", "#1197", "mac-app #1126", "mac-app #681", "mac-app #979", "mac-app #983", "mac-app #909", "mac-app #913", "mac-app #919", "mac-app #922", "mac-app #924", "mac-app #932", "mac-app #939", "mac-app #945", "mac-app #946", "mac-app #927", "mac-app #928", notes, mac-app CLAUDE.md, coachbronson-site CLAUDE.md, "mac-app #883", "mac-app #702", "mac-app #704", "mac-app #709", "mac-app #715", "mac-app #617", "coachbronson-site #26", "mac-app #657", "mac-app #660", "mac-app #664", "mac-app #550", "mac-app #671", "mac-app #677", #757, #782, #785, #786, #807, #816, #638, #868, #831, #833, #837, #839, #842, #850, #852, #873, "mac-app #881", #876, #893, #894, #896, #897, #899, #904]
 ---
 
 # Engineering and working rules
@@ -157,7 +157,10 @@ on Nov 16, 2026: no journey ever tapped it.)
   workflow waits until 00:01 UTC, since journeys read "today" all through the run. The nightly run never waits
   (#899, #904). Steps read a confirmation toast only after waiting for it (#894).
 - The end-to-end report is on the run's own page (Summary); the report, findings, screenshots and server errors are
-  in the run's 30-day `e2e-full-results` artifact, and nothing is pushed to the repo (`contents: read`). The
+  in the run's `e2e-full-results` artifact: a run that fails or is stopped keeps everything (report, findings,
+  screenshots, server errors), a passing run only its text report; kept 14 days for the nightly run and 3 days for
+  every other run; the per-job `e2e-shard-*` results 1 day (#1737, PR #1738, Dec 3, after Actions storage hit its
+  2 GB limit; previously every run kept everything for 30 days), and nothing is pushed to the repo (`contents: read`). The
   nightly email's "Full report" link opens the run page. The 12 old `e2e-results*` branches were deleted Nov 27 by a
   one-time hand-run workflow (#620 "keep the repo lean", #1128, #1133). (Previously the report was pushed to shared
   `e2e-results*` branches, with retries when runs finished together, #782.) After a reload, the runner waits for the app's first page before tapping a menu (#807).

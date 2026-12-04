@@ -1,8 +1,8 @@
 ---
 title: Architecture and infrastructure
 summary: Repos, Firebase/Google Cloud projects, domains, data model, email, services, backups and deploys
-updated: 2026-12-03
-sources: ["#1707", "#1715", "#805", "#1659", "#1673", "#1650", "#1628", CHANGELOG 2026-12-02, "#570", "#602", "#634", "#643", "#699", "#174", "#1521", "#1530", "#1564", ops/function-names.json, CHANGELOG 2026-11-30, CHANGELOG 2026-12-01, "#256", "#1491", "#1238", "#1244", "#1472", "#1229", "#1427", "#1293", "#1197", ops/function-names.json, "#1137", "#1143", "#1157", "#1159", "#1125", "#1132", "#1174", "#805", "#983", "#1082", "#1093", "#1101", "#1104", "#1105", "#1109", "#1114", "#1116", "#1117", CHANGELOG 2026-11-26, "#410", "#575", "#603", "#681", "#1022", "#1024", "#996", "#999", "#1000", "#1026", "#1040", "#1042", "#1051", "#1059", "#1064", "#1072", "#960", "#967", "#971", "#975", "#983", "#984", "#986", "#989", "#992", ops/function-endpoints.json, functions/reminders.json, "#950", "#952", "#953", "#955", "#956", "#958", "#962", "#965", "#967", "#915", "#921", "#926", "#928", "#930–#938", "#939", "#943", "#946", "#321", mac-app README, mac-app CLAUDE.md, coachbronson-site CLAUDE.md, CHANGELOG, notes, "#611", "#626", "#514", "coachbronson-site #27", "#567", "#667", "#668", "#672", "#676", "#684", "#695", "#696", "#620", "#724–#739", mac-app .firebaserc, #758, #762–#779, #780, #791, #794, #795, #809, "#815–#849", #829, #831, #833, #874, #878, #882, #893, #895, #898, #900–#903, functions/mail.js, .github/workflows/backup.yml, "#638"]
+updated: 2026-12-04
+sources: ["#159", "#1757", CHANGELOG 2026-12-03, "#1707", "#1715", "#805", "#1659", "#1673", "#1650", "#1628", CHANGELOG 2026-12-02, "#570", "#602", "#634", "#643", "#699", "#174", "#1521", "#1530", "#1564", ops/function-names.json, CHANGELOG 2026-11-30, CHANGELOG 2026-12-01, "#256", "#1491", "#1238", "#1244", "#1472", "#1229", "#1427", "#1293", "#1197", ops/function-names.json, "#1137", "#1143", "#1157", "#1159", "#1125", "#1132", "#1174", "#805", "#983", "#1082", "#1093", "#1101", "#1104", "#1105", "#1109", "#1114", "#1116", "#1117", CHANGELOG 2026-11-26, "#410", "#575", "#603", "#681", "#1022", "#1024", "#996", "#999", "#1000", "#1026", "#1040", "#1042", "#1051", "#1059", "#1064", "#1072", "#960", "#967", "#971", "#975", "#983", "#984", "#986", "#989", "#992", ops/function-endpoints.json, functions/reminders.json, "#950", "#952", "#953", "#955", "#956", "#958", "#962", "#965", "#967", "#915", "#921", "#926", "#928", "#930–#938", "#939", "#943", "#946", "#321", mac-app README, mac-app CLAUDE.md, coachbronson-site CLAUDE.md, CHANGELOG, notes, "#611", "#626", "#514", "coachbronson-site #27", "#567", "#667", "#668", "#672", "#676", "#684", "#695", "#696", "#620", "#724–#739", mac-app .firebaserc, #758, #762–#779, #780, #791, #794, #795, #809, "#815–#849", #829, #831, #833, #874, #878, #882, #893, #895, #898, #900–#903, functions/mail.js, .github/workflows/backup.yml, "#638"]
 ---
 
 # Architecture and infrastructure
@@ -79,7 +79,11 @@ Full layout: mac-app `README.md`. Security rules: `firestore.rules`, `storage.ru
 
 ## Server code
 
-- **193 Cloud Functions** (`ops/function-names.json`, Dec 2). Added Dec 1: `importUpload` (spreadsheet uploads for
+- **194 Cloud Functions** (`ops/function-names.json`, Dec 4). Added Dec 3: `clientJourneys`, daily at 10:23 AM, the
+  client journeys job (#159; see [Client journeys](client-journeys.md)); `clientStartEmails` keeps its name and 9:13 AM
+  schedule but sends no emails any more and no longer has the `RESEND_API_KEY` secret (#159, PR #1744); program import
+  for one person adds the module `functions/programperson.js`, not a function (#1757). (Previously 193 on Dec 2.)
+  Added Dec 1: `importUpload` (spreadsheet uploads for
   history and program imports, #1564, #1650) and `monthlyInventoryStart` (#1659); program imports reuse `importReview`,
   `importDecide` and `importUndo` (#1650). (Previously 191 on Dec 1.) Added Nov 30 – Dec 1: the coach directory's
   `coachDirectory`, `coachDirectoryOwner`, `coachDirectoryWork` (hourly at :23) and the public `coachesPage` and
@@ -89,7 +93,7 @@ Full layout: mac-app `README.md`. Security rules: `firestore.rules`, `storage.ru
   `importReview`, `importDecide`, `importUndo` (#1564); integrations' `integrations`, the public `api`, and the
   scheduled `integrationsDeliver` (every minute), `integrationsPickup` (every 5 minutes) and `integrationsCleanup`
   (3:53 AM) (#174); and `releaseCheck` (every minute, #1521). `releaseSignal` was removed (#1521, PR #1561). The
-  Detailed System Design's newest count is 186 (Drive, read Dec 2). (Previously 169 on Nov 30: 86 callable, 32 HTTPS,
+  Detailed System Design's newest count is 186 and the CMP's 193 (Drive, read Dec 4). (Previously 169 on Nov 30: 86 callable, 32 HTTPS,
   51 scheduled.) Added Nov 28–29:
   AI assistants' `mcp` (HTTPS), `mcpAllow`, `mcpDeny`, `mcpApprove`, `mcpReject`, `mcpAskAgain`, `mcpSpaceSwitch`,
   `mcpDisconnect` and the scheduled `mcpCleanup` (#256; see [AI assistants](ai-assistants.md)); the stack cost
@@ -184,7 +188,7 @@ Circle is **not** part of the app. Status page: **Better Stack** (free plan, own
   `hqBlogMergeWork` every 10 minutes, `socialStats` 6:21 AM (CHANGELOG 2026-11-26). Added Nov 27: `healthMonthly` 3:23 AM (#1137). Added Nov 30 – Dec 1: `coachDirectoryWork` hourly at :23 (#570),
   `importCleanup` 4:29 AM (#634), `integrationsDeliver` every minute, `integrationsPickup` every 5 minutes,
   `integrationsCleanup` 3:53 AM (#174), `releaseCheck` every minute (#1521). Added Dec 1: `monthlyInventoryStart`
-  (#1659, below). The Performance watch's "Instances near the ceiling" alert counts only busy (active) instances, so
+  (#1659, below). Added Dec 3: `clientJourneys` 10:23 AM (#159). The Performance watch's "Instances near the ceiling" alert counts only busy (active) instances, so
   single-instance jobs like `integrationsPickup` no longer set it off; don't raise their maxInstances on it (#1628).
   The hand-run
   workflow **Run a scheduled job now** forces any scheduled function through Cloud Scheduler on production or

@@ -24,10 +24,16 @@ Newest at the top. Each entry: date, what changed, pages touched.
   PR #62 (Nov 29) now calls Friday's posts MPT-trial offer posts. Is that the Friday plan (an MPT offer pillar), so
   the wiki can record it?
 
-- **Function count in the system documents** (lint, Nov 30; updated Dec 2): the code has 193 Cloud Functions
-  (`ops/function-names.json`); the Detailed System Design's, SSP's and Onboarding Guide's newest count is 186 (the CMP
-  also says 193), the DSD still quotes older ones (148, 160, 164, 167) in places, and the SSP still says 120 once. Same drift as #1166 (open, low). Have the next documents pass bring
-  them to one current count?
+- **Function count in the system documents** (lint, Nov 30; updated Dec 4): the code has 194 Cloud Functions
+  (`ops/function-names.json`, `clientJourneys` added Dec 3); the CMP's newest count is 193, the Detailed System
+  Design's 186 (it also still quotes 148, 160, 164 and 167 in places), and the SSP still says 120 once. Same drift as
+  #1166 (open, low). Have the next documents pass bring them to one current count?
+
+- **End-to-end artifact retention in the Configuration plan** (lint, Dec 4): #1737 (PR #1738, Dec 3) changed how long
+  `e2e-full.yml` keeps results (screenshots only for runs that didn't pass; 14 days nightly, 3 days otherwise) and
+  deleted about 18 GB of old artifacts with your OK; its change log says "System documents updated: none", and the
+  CMP's Dec 3 review line covers only client journeys. Should the next documents pass add the retention to the CMP
+  (and the O&M plan)?
 
 - **coachbronson.com's MPT page now that the coach directory exists** (Dec 1): the site's rebuild to-do left "what
   the /mpt page says" until the coach marketplace existed. It's live on metabolichq.app/coaches since Nov 30 (#570,
@@ -51,6 +57,34 @@ Newest at the top. Each entry: date, what changed, pages touched.
 
 - **Book draft fixes** (v5): duplicate Sport Specific chapters, three different fat targets, and other edits listed
   on [the book page](wiki/business/new-essentials-book.md). Which fat target is the one he wants?
+
+## 2026-12-04 — Nightly update
+
+Covered mac-app from `ca5d86f` to `fe649b5` (16 commits; 16 new change-log entries of Dec 3–4, read from the files;
+version 10.0.0 on main, was 9.2.0), the 12 issues closed since Dec 3 ("How this was resolved" read for #159, #1757,
+#1753; #152, #153 and #158 closed by him as not planned with no comment), the 2 opened and still open (#1764, #1745),
+label changes (none on older open issues), and mac-app CLAUDE.md and README.md (unchanged). **coachbronson-site's
+commits skipped** (not in this job yet, #983). inbox.md was empty. The system documents' "Last reviewed" lines and
+the newest diagram were read from Drive.
+
+- New page: **client-journeys** (#159: milestones, re-engagement and welcome back in the app, the Getting started
+  collection in place of the Getting started emails, Space settings → Client journeys, Inbox → Milestones, the
+  `journeys` switch), with its line in index.
+- versions: **10.0 out of beta** in the majors table, no BETA label, 9.2.1–10.0.0 in the timeline, `journeys` as the
+  first feature switch (#1757, #159). help-and-howto: the version line without BETA, Help review Dec 3 (#1741), new
+  Help topics. coach-portal: You in Clients (#1757 part 2), benchmarks in custom reports (#1747), Client journeys
+  settings and Inbox → Milestones (#159). program-import: 15 columns with `metcon_title` (#1748) and import for one
+  person (#1757 part 1). program-library-import: weeks 9–55 (280 days through Nov 27, 2027) as Pending review and the
+  solo rules (#1753). resources-and-files, spaces-and-roles: the Getting started collection and You.
+- architecture: 194 functions (`clientJourneys` 10:23 AM; `clientStartEmails` sends no emails, #159).
+  engineering-rules, acquisition-readiness: end-to-end screenshots kept only for runs that didn't pass, 14 or 3 days
+  (#1737). system-documentation: SSP, CMP, O&M, Incident Response Procedure 2026-12-03; Change plan, DSD, Onboarding
+  Guide 2026-12-04; newest data flow diagram "(2026-12-03, client journeys)". roadmap-and-backlog: snapshot
+  2026-12-04 (83 open backlog issues, 4 on the roadmap, 24 need a decision, #1711 critical), #158's "cohort trend
+  analysis, Coming soon" line marked not planned. index: versions, program import, coach portal, client journeys.
+- Lint: no broken links (the only hit is the rulebook's example link), no pages missing from the index; stale "BETA"
+  lines and the 30-day end-to-end artifact fixed. Open questions: the function count updated (194 in code); new one on
+  the end-to-end retention in the CMP; the DVIDS "awaiting OK" lines still stand in the RMP and CMP.
 
 ## 2026-12-03 — Nightly update
 

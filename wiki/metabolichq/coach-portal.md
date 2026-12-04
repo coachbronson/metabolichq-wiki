@@ -1,8 +1,8 @@
 ---
 title: Coach portal
 summary: The desktop management portal — menus, Platform vs space areas, client management, Backlog/roadmap, Costs, Performance
-updated: 2026-12-03
-sources: ["#1721", "PR #1726", "#1667", "#1666", "#1650", "#1623", "#1617", "#1625", "#1323", "#1644", "#1619", CHANGELOG 2026-12-02, "#643", "#570", "#174", "#602", "#634", "#1564", "#1502", "#1537", "#1569", "#1579", "#1560", "#1532", CHANGELOG 2026-11-30, CHANGELOG 2026-12-01, "#1498", "#256", "#1465", "#1297", "#857", "#358", "#532", "#533", "#332", "#863", "#864", "#1238", "#1244", "#1250", CHANGELOG 2026-11-29, "#1130", "#1137", "#1174", "#1177", "#1128", "#157", "#1081", "#1084", "#1086", "#1096", "#1097", "#1098", "#1102", "#1103", "#1107", "#1110", "#1112", "#1115", "#1120", "#410", "#575", "#648", "#710", "#1019", "#1022", "#1033", "#1035", "#1036", "#1065", "#1066", "#1068", "#1069", "#1073", "#1076", "#978", "#988", "#980", "#955", "#959", "#961", "#920", notes, CHANGELOG v2.0, CHANGELOG 2026-11-15, CHANGELOG 2026-11-17, admin/portal.js, "#515", "#623", "#645", "#648", "#652", "#653", "#675", "#683", "#686", "#850", "#851", "#874", "#875", "#878", "#882", "#895", "#898", "#900–#903", "#818", "#697", "#700", "#701", "#710", "#711", #755, #789]
+updated: 2026-12-04
+sources: ["#159", "#1747", "#1757", "PR #1743", "PR #1759", "PR #1762", CHANGELOG 2026-12-03, CHANGELOG 2026-12-04, "#1721", "PR #1726", "#1667", "#1666", "#1650", "#1623", "#1617", "#1625", "#1323", "#1644", "#1619", CHANGELOG 2026-12-02, "#643", "#570", "#174", "#602", "#634", "#1564", "#1502", "#1537", "#1569", "#1579", "#1560", "#1532", CHANGELOG 2026-11-30, CHANGELOG 2026-12-01, "#1498", "#256", "#1465", "#1297", "#857", "#358", "#532", "#533", "#332", "#863", "#864", "#1238", "#1244", "#1250", CHANGELOG 2026-11-29, "#1130", "#1137", "#1174", "#1177", "#1128", "#157", "#1081", "#1084", "#1086", "#1096", "#1097", "#1098", "#1102", "#1103", "#1107", "#1110", "#1112", "#1115", "#1120", "#410", "#575", "#648", "#710", "#1019", "#1022", "#1033", "#1035", "#1036", "#1065", "#1066", "#1068", "#1069", "#1073", "#1076", "#978", "#988", "#980", "#955", "#959", "#961", "#920", notes, CHANGELOG v2.0, CHANGELOG 2026-11-15, CHANGELOG 2026-11-17, admin/portal.js, "#515", "#623", "#645", "#648", "#652", "#653", "#675", "#683", "#686", "#850", "#851", "#874", "#875", "#878", "#882", "#895", "#898", "#900–#903", "#818", "#697", "#700", "#701", "#710", "#711", #755, #789]
 ---
 
 # Coach portal (v2.0) — admin.metabolichq.app
@@ -151,6 +151,11 @@ sources: ["#1721", "PR #1726", "#1667", "#1666", "#1650", "#1623", "#1617", "#16
   benchmarks, check-in streak, biometric or nutrition target days; 1–5 levels; icon picker; a "Clients see"
   preview). Clients see them first under "From your coach" on Achievements, never on member cards or in Community.
 - **Space settings → Community** can turn off the Community badges (#533).
+- **Space settings → Client journeys** (#159, PR #1743): Milestones and Re-engagement, each with an on/off switch
+  and its words (the milestone line, the day 7 and day 14 nudges; up to 160 characters, `{first}` for the first
+  name, Back to the default wording), a **Clients see** preview, and **Edit in Resources ›** for the Getting started
+  collection. Head coaches change it; other coaches read it. **Inbox → Milestones** lists the app's journey notices
+  with **Send a note**, **Mark handled** and **Reopen**. See [Client journeys](client-journeys.md).
 
 ## Program calendar and one-on-one workouts
 
@@ -181,12 +186,23 @@ sources: ["#1721", "PR #1726", "#1667", "#1666", "#1650", "#1623", "#1617", "#16
 - **SOAP notes** (#857, PRs #1228 and #1266, Nov 28): coaches write SOAP notes on a client (Subjective, Objective,
   Assessment, Plan; Fill in current data adds weight, body composition and signals). Every AI call-notes draft,
   one-to-one and group, is now a SOAP note; the client summary is unchanged.
+- **You in Clients** (9.6.0, #1757 part 2, PR #1759): the space's main coach shows first in Clients as **You**,
+  tagged Your own training (not a client, their program, last 30 days' workouts, last check-in). You's page has
+  Overview, Training, Nutrition and Focus & check-ins for their own numbers from View as a client, **Change
+  program**, and **One-on-one workouts** with Build a workout and Import from a spreadsheet; no admin (status,
+  Message, Pause, Archive, Delete, notes, photos, the client-permission box on targets, PR #1762). You is never a
+  client: not billed or counted, not in groups, Assign to everyone, the checklist, Signals for clients, reports or
+  exports. Team coaches have no You: they train by signing up as a client (tagged Coach).
 - **New-client checklist** on the client's Overview and Coach Home's Needs your attention; head coaches edit the
   space's default list in Space settings (#332; see [Spaces and roles](spaces-and-roles.md)).
 - **Reports** has **Cohort reports** and **Custom reports** tabs (#358, PR #1420, Nov 29). Custom: up to 8 metrics
   (training, check-ins, biometrics, nutrition in grams; calories only for clients who show them), everyone, a group or
   up to 50 clients, up to a year by day, week or month; table or line chart; save (up to 30 per coach, shared with the
   space's coaches) and CSV. Each coach sees only their own clients. Not in v1: scheduled emails, sharing with clients.
+  **Benchmarks under Training** (9.4.0, #1747; his rules, Dec 3): counts of benchmarks and named metcons done and their
+  PRs (PRs judged on the whole history), and a Benchmark scores dropdown with Add: each added benchmark is a removable
+  chip, counts toward the 8, and gives a column of the client's best result in the period with Rx or Scaled ("3:42
+  Rx", the same in the CSV). On the chart faster times sit higher and Scaled points are hollow.
 - Cohort reports open from the hourly saved copy again (a key mismatch since Nov 26; fixed in PR #1128, #410
   follow-up).
 - **Biometrics tab** tells tape measure readings from scale ones (a Measured by column; tape days as round dots); SOAP

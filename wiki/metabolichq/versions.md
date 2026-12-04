@@ -1,18 +1,21 @@
 ---
 title: Versions and release history
 summary: Version scheme, what each major version introduced, current version, release process after beta
-updated: 2026-12-03
-sources: ["#1690", "#1696", "#1705", "#1715", "v9.2.0", CHANGELOG 2026-12-03, "#1650", "#1623", "#1564", "#1667", "#1625", public/js/releasenotes.js, CHANGELOG 2026-12-02, "v8.128.0", "#1521", CHANGELOG 2026-11-30, CHANGELOG 2026-12-01, "#570", "#602", "#634", "#643", "#699", "#174", "#1537", "#1564", "v8.110.0", "#256", "#1163", "#1421", "#1472", CHANGELOG 2026-11-29, "#1174", "#1183", "#1205", "#1210", "#1213", "#1134", "#1136", "#1138", "#1139", "#1129", "#1163", CHANGELOG 2026-11-27, CHANGELOG 2026-11-28, "#1081", "#1085", "#1086", "#1093", "#1107", "#1110", "#1112", "#410", "#575", "#603", "#681", "#1005", "#1017", "#1020", "#1022", "#1024", "#1025", "#1026", "#1035", "#1052", "#1073", "#1076", "#993", "#996", "#999", "#1004", "#1068", "#1069", CHANGELOG 2026-11-25, CHANGELOG 2026-11-26, "#666", "#681", "#960", "#967", "#971", "#973", "#975", "#976", "#977", "#978", "#979", "#983", CHANGELOG 2026-11-24, "#951", "#956", "#960", "#962", "#964", "#966", "#967", CHANGELOG 2026-11-23, "#919", "#920", "#922", "#925", "#928", "#939", "#946", CHANGELOG 2026-11-22, CHANGELOG, public/js/config.js, notes, "#575", "#320", "#645", "#649", "#653", "#654", "#655", "#681", "#700", "#701", "#722", "#620", #751–#755, #806, CHANGELOG 2026-11-20, CHANGELOG 2026-11-21, "#815–#849", "#865", "#872", "#874", "#878", "#880", "#883", "#891", "#893", "#897", "#902", "#904", "#905"]
+updated: 2026-12-04
+sources: ["#1757", "#159", "#1747", "#1748", "#1741", "v10.0.0", CHANGELOG 2026-12-04, "#1690", "#1696", "#1705", "#1715", "v9.2.0", CHANGELOG 2026-12-03, "#1650", "#1623", "#1564", "#1667", "#1625", public/js/releasenotes.js, CHANGELOG 2026-12-02, "v8.128.0", "#1521", CHANGELOG 2026-11-30, CHANGELOG 2026-12-01, "#570", "#602", "#634", "#643", "#699", "#174", "#1537", "#1564", "v8.110.0", "#256", "#1163", "#1421", "#1472", CHANGELOG 2026-11-29, "#1174", "#1183", "#1205", "#1210", "#1213", "#1134", "#1136", "#1138", "#1139", "#1129", "#1163", CHANGELOG 2026-11-27, CHANGELOG 2026-11-28, "#1081", "#1085", "#1086", "#1093", "#1107", "#1110", "#1112", "#410", "#575", "#603", "#681", "#1005", "#1017", "#1020", "#1022", "#1024", "#1025", "#1026", "#1035", "#1052", "#1073", "#1076", "#993", "#996", "#999", "#1004", "#1068", "#1069", CHANGELOG 2026-11-25, CHANGELOG 2026-11-26, "#666", "#681", "#960", "#967", "#971", "#973", "#975", "#976", "#977", "#978", "#979", "#983", CHANGELOG 2026-11-24, "#951", "#956", "#960", "#962", "#964", "#966", "#967", CHANGELOG 2026-11-23, "#919", "#920", "#922", "#925", "#928", "#939", "#946", CHANGELOG 2026-11-22, CHANGELOG, public/js/config.js, notes, "#575", "#320", "#645", "#649", "#653", "#654", "#655", "#681", "#700", "#701", "#722", "#620", #751–#755, #806, CHANGELOG 2026-11-20, CHANGELOG 2026-11-21, "#815–#849", "#865", "#872", "#874", "#878", "#880", "#883", "#891", "#893", "#897", "#902", "#904", "#905"]
 ---
 
 # Versions and release history
 
-- Shown as **BETA x.y.z** at the bottom of Help and in the portal sidebar (`APP_VERSION` in `public/js/config.js`).
+- Shown as **Version x.y.z** at the bottom of Help and in the portal sidebar (`APP_VERSION` in `public/js/config.js`).
+  **Out of beta since 10.0.0** (Dec 4, 2026; #1757): no BETA label and no stage setting any more (`APP_STAGE`
+  removed). (Previously shown as "BETA x.y.z".)
 - Major number = big feature area, middle = new features, last = fixes. Bump with every release.
-- Current on main, 2026-12-03: **9.2.0** (Leads as the coach's email list, #1715; `APP_VERSION` in
-  `public/js/config.js`).
+- Current on main, 2026-12-04: **10.0.0** (MetabolicHQ out of beta, #1757; `APP_VERSION` in
+  `public/js/config.js`). Merged Dec 4 and on staging; medium risk, so it goes live 24 hours after its staging run
+  passes unless promoted sooner (#1757 "How this was resolved").
   Merged is not live: medium- and high-risk changes wait 24 hours on staging, so release notes carry the day each is
-  dated the day its PR merges (#1163). (Previously 8.135.1 on Dec 2; 8.128.0 on Dec 1; 8.110.0 on Nov 30; 8.87.0 on Nov 28; 8.83.1 on Nov 27; 8.77.0 on Nov 26; 8.71.1 from
+  dated the day its PR merges (#1163). (Previously 9.2.0 on Dec 3; 8.135.1 on Dec 2; 8.128.0 on Dec 1; 8.110.0 on Nov 30; 8.87.0 on Nov 28; 8.83.1 on Nov 27; 8.77.0 on Nov 26; 8.71.1 from
   Nov 23, #951.) The notes dated Dec 1–10 for changes live Nov 25–27 were re-dated (#1163 closed, PR #1350).
 - **Release notes** for people who use it: `public/js/releasenotes.js` (104 notes backfilled from 5.0), shown on
   **What's new** in the app (tap the version at the bottom of Help), in the coach portal (Help → What's new, or the
@@ -33,6 +36,7 @@ sources: ["#1690", "#1696", "#1705", "#1715", "v9.2.0", CHANGELOG 2026-12-03, "#
 | 7.0 | Signals from combinations of a client's numbers |
 | 8.0 | MPT Coach (AI coach) |
 | 9.0 | Integrations: coaches' AI assistants, webhooks and API (Dec 2, 2026; #1690) |
+| 10.0 | Out of beta (Dec 4, 2026; #1757), shipped with import for one person (9.5.0) and You in the portal (9.6.0) |
 
 A major version gets a full end-to-end test before rollout.
 
@@ -127,7 +131,14 @@ A major version gets a full end-to-end test before rollout.
   `GET /v1/leads` and the assistant's `leads` tool). Also the site's new screenshots and /switch (#1660), the
   Content page in the portal (#1721) and Instagram posting only to @metabolichq (#1711) (CHANGELOG 2026-12-02).
 - 2026-12-03: the MetHQ Monitor's Content page gets Blog, Social and Newsletter tabs (#1721); the nightly review's
-  fixes (empty Community feed wording, the screen kept on on a day with no cards) (CHANGELOG 2026-12-03).
+  fixes (empty Community feed wording, the screen kept on on a day with no cards) (CHANGELOG 2026-12-03). Then
+  9.2.1 the Help review's Community answers (#1741); client journeys on behind the feature switch `journeys`, with
+  9.3.0 the Getting started collection in place of the Getting started emails (#159; see
+  [Client journeys](client-journeys.md)); 9.4.0 benchmarks in custom reports (#1747); the program template's
+  `metcon_title` column (#1748); 9.5.0 program import for one person (#1757 part 1) (CHANGELOG 2026-12-03).
+- 2026-12-04: 9.6.0 **You**, the main coach's own training, first in the portal's Clients (#1757 part 2);
+  **10.0.0 out of beta** (#1757 part 3; full run 163 of 163); the 10.0 announcement draft waits on the Monitor's
+  Content page for him to send or skip (CHANGELOG 2026-12-04).
 - 2026-10-31 → 11-14: desktop layout, backups, achievements, reports, check-ins, video library, then the 2.0–8.x
   releases above, plus spaces (multi-coach), memberships, partner program, Monitor.
 
@@ -199,7 +210,8 @@ Re-run smoke tests (#988).
 **Feature switches** (#1022, closed Nov 25; merged with his OK, medium risk). His spec (Nov 25): only for feature
 issues; a feature is on at deploy unless he uses its switch; just a turn-on date and an instant off; no staged
 rollout, because MPT is a working coach space, not a test space (this replaced #575's MPT-first rollout).
-- The switches are listed in `functions/features.json` (none yet; each feature PR that wants one adds it). Screens
+- The switches are listed in `functions/features.json`; each feature PR that wants one adds it. The first is
+  `journeys` (Client journeys, Dec 3; #159; see [Client journeys](client-journeys.md)). (Previously none.) Screens
   check `API.featureOn(key)`.
 - In Releases, each switch's ⋯ menu: **Set a date** (Eastern, 9:00 AM by default, his choice), **Turn off now**,
   **Turn on now**; plus a turn-on calendar.
