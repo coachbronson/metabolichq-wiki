@@ -1,8 +1,8 @@
 ---
 title: Coach portal
 summary: The desktop management portal — menus, Platform vs space areas, client management, Backlog/roadmap, Costs, Performance
-updated: 2026-12-04
-sources: ["#159", "#1747", "#1757", "PR #1743", "PR #1759", "PR #1762", CHANGELOG 2026-12-03, CHANGELOG 2026-12-04, "#1721", "PR #1726", "#1667", "#1666", "#1650", "#1623", "#1617", "#1625", "#1323", "#1644", "#1619", CHANGELOG 2026-12-02, "#643", "#570", "#174", "#602", "#634", "#1564", "#1502", "#1537", "#1569", "#1579", "#1560", "#1532", CHANGELOG 2026-11-30, CHANGELOG 2026-12-01, "#1498", "#256", "#1465", "#1297", "#857", "#358", "#532", "#533", "#332", "#863", "#864", "#1238", "#1244", "#1250", CHANGELOG 2026-11-29, "#1130", "#1137", "#1174", "#1177", "#1128", "#157", "#1081", "#1084", "#1086", "#1096", "#1097", "#1098", "#1102", "#1103", "#1107", "#1110", "#1112", "#1115", "#1120", "#410", "#575", "#648", "#710", "#1019", "#1022", "#1033", "#1035", "#1036", "#1065", "#1066", "#1068", "#1069", "#1073", "#1076", "#978", "#988", "#980", "#955", "#959", "#961", "#920", notes, CHANGELOG v2.0, CHANGELOG 2026-11-15, CHANGELOG 2026-11-17, admin/portal.js, "#515", "#623", "#645", "#648", "#652", "#653", "#675", "#683", "#686", "#850", "#851", "#874", "#875", "#878", "#882", "#895", "#898", "#900–#903", "#818", "#697", "#700", "#701", "#710", "#711", #755, #789]
+updated: 2026-12-05
+sources: ["#1767", "PR #1769", "PR #1774", "v10.1.0", "#1778", CHANGELOG 2026-12-05, "#159", "#1747", "#1757", "PR #1743", "PR #1759", "PR #1762", CHANGELOG 2026-12-03, CHANGELOG 2026-12-04, "#1721", "PR #1726", "#1667", "#1666", "#1650", "#1623", "#1617", "#1625", "#1323", "#1644", "#1619", CHANGELOG 2026-12-02, "#643", "#570", "#174", "#602", "#634", "#1564", "#1502", "#1537", "#1569", "#1579", "#1560", "#1532", CHANGELOG 2026-11-30, CHANGELOG 2026-12-01, "#1498", "#256", "#1465", "#1297", "#857", "#358", "#532", "#533", "#332", "#863", "#864", "#1238", "#1244", "#1250", CHANGELOG 2026-11-29, "#1130", "#1137", "#1174", "#1177", "#1128", "#157", "#1081", "#1084", "#1086", "#1096", "#1097", "#1098", "#1102", "#1103", "#1107", "#1110", "#1112", "#1115", "#1120", "#410", "#575", "#648", "#710", "#1019", "#1022", "#1033", "#1035", "#1036", "#1065", "#1066", "#1068", "#1069", "#1073", "#1076", "#978", "#988", "#980", "#955", "#959", "#961", "#920", notes, CHANGELOG v2.0, CHANGELOG 2026-11-15, CHANGELOG 2026-11-17, admin/portal.js, "#515", "#623", "#645", "#648", "#652", "#653", "#675", "#683", "#686", "#850", "#851", "#874", "#875", "#878", "#882", "#895", "#898", "#900–#903", "#818", "#697", "#700", "#701", "#710", "#711", #755, #789]
 ---
 
 # Coach portal (v2.0) — admin.metabolichq.app
@@ -19,14 +19,15 @@ sources: ["#159", "#1747", "#1757", "PR #1743", "PR #1759", "PR #1762", CHANGELO
   #1324, #1348, #1388, Nov 28). Inbox opens where the work is, with one badge count. Clients has + Invite clients,
   a ⋯ row menu and "No membership yet"; Delete is only on a client's Account tab (#1297; owner's calls recorded on
   #1297). Pages that belong together are tabs on one menu item: Programs (Programs, Program calendar, One-on-one
-  workouts), Library (Exercise videos, Workout library), Space settings (Space settings, Coaches, Your data) and Help
+  workouts), Library (Exercise videos, Exercises, Workout library), Space settings (Space settings, Coaches, Your data) and Help
   & support (Help, Get help, Feedback).
 - **Integrations** (Your business; was "AI assistants" until Nov 30, #1498): coaches' AI assistants, then **Webhooks
   and API** (#174, see [Webhooks and API](webhooks-and-api.md)), then Other connections: Google Calendar, a Wearables
   card that says device connections are coming and names no device (his call, Nov 30; #1498, PR #1520), and Stripe;
   see [AI assistants](ai-assistants.md). Imports get their own review page and an **Imports** list here: clients'
-  history (#1564; see [Importing client history](client-history-import.md)) and programs (#1650; see
-  [Program import](program-import.md)). The spreadsheet history import itself is **Client Data Import** on Space
+  history only (#1564; see [Importing client history](client-history-import.md)), with a link to Programs; program
+  imports and their Undo are in **Programs → Import from a spreadsheet → Your program imports** (#1778, Dec 4;
+  previously listed here too; see [Program import](program-import.md)). The spreadsheet history import itself is **Client Data Import** on Space
   settings → Your data since Dec 1 (#1666; previously Integrations → Import from a spreadsheet). Things an assistant drafts wait under
   "Waiting for your approval" and show on Coach Home's Needs your attention (#256).
 - **Leads & calls** (Your business, since Dec 1, v8.133.0; his rules of Dec 1): one page with tabs **Calendar · Leads**,
@@ -76,7 +77,7 @@ sources: ["#159", "#1747", "#1757", "PR #1743", "PR #1759", "PR #1762", CHANGELO
   (the next two weeks, Looks good / Pause / Resume, New post, Pause all posting, ideas for Claude), **one post**
   (images, captions, Publish now, Reject, Ask Claude to rewrite it), **Connections**, and **Performance** (Instagram
   by funnel stage, the week's plan in plain words, the weekly review's suggestions with Use it / Dismiss) (#1102,
-  #1115, #1120; see [MetabolicHQ content](methq-content.md#social)). Instagram connects through Facebook Login for
+  #1115, #1120; see [MetabolicHQ content](methq-content.md#social-metabolichq-accounts)). Instagram connects through Facebook Login for
   Business ("Unified login"), since Meta stopped offering Instagram login to new apps in late Oct 2026 (CHANGELOG
   2026-11-27). The Blog editor's Social link opens it again
   (#1097 closed).
@@ -171,6 +172,25 @@ sources: ["#159", "#1747", "#1757", "PR #1743", "PR #1759", "PR #1762", CHANGELO
   [program imports](program-import.md).
 - Exercises a client added to a day (#1623) are marked **Added by the client**, read-only, in the client's log, the
   One-on-one calendar, the day's editor and its preview; see [Training](training.md#logging-and-the-workout-screen).
+
+## Exercise library
+
+- **Exercises** (#1767 parts 1–2, PRs #1769 and #1774, 10.1.0, Dec 4): partner spaces have an Exercises page under
+  Coaching → Library, beside Exercise videos and Workout library (MPT's own item points to the Platform page).
+  **Add an exercise**: name, category, other names, an optional YouTube link (into the space's own videos); the whole
+  library is checked first and close names show as "Did you mean …" with **Add anyway**; a name or other name already
+  there is never added twice. **All exercises**: every exercise the space sees, A to Z, with search, category and
+  source filters, its video and who added it (Built in, Master list, or the day and coach). The space's main coach and
+  head coaches **Edit** (a rename keeps the old name as another name) and **Remove** their space's own exercises;
+  other coaches see the list, and the server refuses them (#1767).
+- **The owner's Platform → Exercise library & videos** keeps its playlist, transcripts, counts and Match these videos
+  cards, plus the same Add an exercise and All exercises over the master list, and **Added by spaces**: what partner
+  spaces added (space, who and when, uses, own video), with **Promote** to the master list or **Merge into** a master
+  or built-in exercise. A partner's own video stays in their space (#1767).
+- Edits go only through the server (`exerciseChange`, `exerciseReview`); the security rules were narrowed so a
+  browser can only create a space's exercises, and each change is logged (#1767 part 1). Imports can add a new
+  exercise too ([Program import](program-import.md)). Not yet: how-to videos for these pages, and a ▶ link in All
+  exercises (#1767 "How this was resolved").
 
 ## Client management
 

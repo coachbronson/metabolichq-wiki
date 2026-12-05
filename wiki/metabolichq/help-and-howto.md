@@ -1,8 +1,8 @@
 ---
 title: Help, how-to videos and support
 summary: The app's Help page, tagged how-to videos, Ask MPT Coach, support tickets, review rules after e2e runs
-updated: 2026-12-04
-sources: ["#1757", "#1741", "#159", CHANGELOG 2026-12-03, CHANGELOG 2026-12-04, "#1701", "#1696", "#1705", "#1715", "#1721", CHANGELOG 2026-12-02, "#1625", "#1129", "#1168", "#1174", "#1214", "#1085", "#998", "#1036", "#1040", "#972", "#951", "#910", "#918", "#920", "#925", "#320", "#321", notes, mac-app CLAUDE.md, public/js/help.js, e2e/howto/, "#616", "#618", "#645", "#649", "#654", "#655", "#685", "#700", "#701", "#722", "#834", "#872", "#840", "#885", "#1335", "#1407", "#1484", "#1452", CHANGELOG 2026-11-29]
+updated: 2026-12-05
+sources: ["#1780", "#1767", "#1784", "#1783", "#1778", "#1764", "#1772", CHANGELOG 2026-12-04, "#1757", "#1741", "#159", CHANGELOG 2026-12-03, CHANGELOG 2026-12-04, "#1701", "#1696", "#1705", "#1715", "#1721", CHANGELOG 2026-12-02, "#1625", "#1129", "#1168", "#1174", "#1214", "#1085", "#998", "#1036", "#1040", "#972", "#951", "#910", "#918", "#920", "#925", "#320", "#321", notes, mac-app CLAUDE.md, public/js/help.js, e2e/howto/, "#616", "#618", "#645", "#649", "#654", "#655", "#685", "#700", "#701", "#722", "#834", "#872", "#840", "#885", "#1335", "#1407", "#1484", "#1452", CHANGELOG 2026-11-29]
 ---
 
 # Help, how-to videos and support
@@ -86,11 +86,18 @@ sources: ["#1757", "#1741", "#159", CHANGELOG 2026-12-03, CHANGELOG 2026-12-04, 
 - New Help since: "Does my screen stay on during a workout?" (#1696), Community's "Why didn't my workout show up in
   Community?" (#1705), the Leads email list and Export CSV steps and a new "Your email list" step in the Leads video
   (#1715), and a portal Help topic for Content, owner only (#1721).
-- **The daily help-review Claude job (7:45 AM) also keeps the sales demo pages in sync** (#1452, PR #1453; owner's
-  ask, Nov 29): it checks every page in `site/demos/` (Kiltz, Ovadia, CCI, any new one) against the day's app and
-  portal changes (names and screens match today's app; shipped features lose "Coming"; nothing unbuilt shown as live;
-  prospect claims and pricing left to him), fixes drift in its own site-area PR (`demo-sync/<date>`) merged on passing
-  tests, and says what changed or "Demo pages: up to date" in its report.
+- **The daily help-review Claude job (7:45 AM) also keeps the interactive demo in sync** (#1452, PR #1453; narrowed
+  to /demo by his call, Dec 4, #1780, PR #1782): it checks only metabolichq.app/demo's guided tours
+  (`site/demo/tours.js`) and page text (`site/demo/index.html`) against the day's app and portal changes, fixes drift
+  in its own demo-sync PR touching only those files, and reports "Demo: up to date". (Previously it also checked the
+  one-prospect pages in `site/demos/`, deleted Dec 4.)
+- **Help review Dec 4** (CHANGELOG 2026-12-04): Help was already current; MPT Coach got two app-help test questions
+  (the "3 months in!" milestone card and turning it off; where the Getting started notes are, in Files), 80 in all;
+  the app tour video's Home caption now says new things come first, like a milestone card.
+- New Help since: Deselect all and the program's workout kept apart from a one-on-one (#1784, #1783); the Exercises
+  page walkthroughs (Add an exercise to your library; Your exercise list: edit, rename or remove; Exercises spaces
+  added: promote or merge, owner only) (#1767); the import topics' Swap for a new exercise, where program imports'
+  Undo is, the template's `#` guide rows and `metcon_score` (#1767, #1778, #1764, #1772).
 - **"Did you know?" tips** (#1407, PRs #1440 and #1443): the Monday coach digest ends with one coach tip a week,
   skipping what the space already uses; clients' Home gets a Did you know? card, one tip a week, with Show me / Got
   it. Since his rule of Nov 29 they are **how-tos for less-used functions** (15 for clients, 14 portal ones for

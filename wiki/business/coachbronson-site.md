@@ -1,8 +1,8 @@
 ---
 title: coachbronson.com
 summary: The athlete site rebuild, audience, hosting situation, forms/embeds, Resend email capture, blog/newsletter automation, site admin
-updated: 2026-12-01
-sources: [mac-app "#570", "mac-app #983", "coachbronson-site #41", notes, coachbronson-site README and CLAUDE.md, "coachbronson-site #25", "coachbronson-site #27", "coachbronson-site #28", "coachbronson-site #29", "mac-app #611", "mac-app #613", "mac-app #646", "coachbronson-site #30", "coachbronson-site #32–#39", "mac-app #672–#677", "mac-app #684", "mac-app #694–#696", scripts/split/README.md]
+updated: 2026-12-05
+sources: ["mac-app #1780", mac-app "#570", "mac-app #983", "coachbronson-site #41", notes, coachbronson-site README and CLAUDE.md, "coachbronson-site #25", "coachbronson-site #27", "coachbronson-site #28", "coachbronson-site #29", "mac-app #611", "mac-app #613", "mac-app #646", "coachbronson-site #30", "coachbronson-site #32–#39", "mac-app #672–#677", "mac-app #684", "mac-app #694–#696", scripts/split/README.md]
 ---
 
 # coachbronson.com
@@ -45,7 +45,8 @@ sources: [mac-app "#570", "mac-app #983", "coachbronson-site #41", notes, coachb
 - Claude Code's built-in privacy plugin is off for this repo (owner's call, #39), as in mac-app.
 - The site's own MPT page (`/mpt`) links out to metabolichq.app's trial checkout; its badge says "Provided by
   MetabolicHQ" (coachbronson-site #28). The Kiltz Health demo page was removed from the site (#38); MetabolicHQ's
-  sales demo pages live on metabolichq.app (see [metabolichq.app site](../metabolichq/marketing-site.md#sales-demo-pages)). What it should say was to be decided once the coach marketplace
+  one-prospect sales demo pages were deleted Dec 4 for the interactive demo at metabolichq.app/demo (mac-app #1780; see
+  [metabolichq.app site](../metabolichq/marketing-site.md#sales-demo-pages-deleted-dec-4)). What it should say was to be decided once the coach marketplace
   exists (rebuild to-do); it exists since Nov 30 as metabolichq.app/coaches (mac-app #570; see
   [Coach directory](../metabolichq/coach-directory.md)). MetabolicHQ's MPT page is metabolichq.app/mpt (see
   [metabolichq.app site](../metabolichq/marketing-site.md)).

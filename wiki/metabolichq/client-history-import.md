@@ -1,8 +1,8 @@
 ---
 title: Importing client history
 summary: Bringing a returning client's history back from a signed MetabolicHQ export (#634), and clients' history from other apps through AI assistants or a spreadsheet, Client Data Import (#1564, #1666)
-updated: 2026-12-02
-sources: ["#634", "#1564", "#167", "#355", "#267", "#1666", "PR #1612", "PR #1616", "PR #1622", "PR #1668", "PR #1669", "v8.129.0", "v8.130.0", "PR #1591", "PR #1592", "PR #1603", "PR #1604", "PR #1605", "PR #1583", "PR #1594", "v8.126.0", "v8.128.0", CHANGELOG 2026-11-30, CHANGELOG 2026-12-01]
+updated: 2026-12-05
+sources: ["#1767", "#1778", CHANGELOG 2026-12-04, "#634", "#1564", "#167", "#355", "#267", "#1666", "PR #1612", "PR #1616", "PR #1622", "PR #1668", "PR #1669", "v8.129.0", "v8.130.0", "PR #1591", "PR #1592", "PR #1603", "PR #1604", "PR #1605", "PR #1583", "PR #1594", "v8.126.0", "v8.128.0", CHANGELOG 2026-11-30, CHANGELOG 2026-12-01]
 ---
 
 # Importing client history
@@ -40,8 +40,10 @@ without a new request; receipts are kept **2 years** (#634).
 - AI assistant tools version 7 adds `import_start`, `import_add`, `import_preview`, `import_submit`; existing clients
   only. An import is **always held for the coach's review** (never Always allow) (#1564).
 - The coach's **review page** on Integrations: counts per client, exercises with no exact library match to **Swap for**
-  one in the library or **Keep the name** (added to the space's own exercises, not the shared list), Reject or Import,
-  then **Undo for 30 days** (#1564, PR #1594).
+  one in the library, **Swap for a new exercise** (+ Add "…" to the library and use it, with a category; added on
+  approval with the file's name as another name, and left in the library by Undo; 10.2.0, #1767 part 3) or **Keep
+  the name** (added to the space's own exercises; in the MPT space a kept name stays on the log only, while a new
+  exercise goes to the master list, #1767), Reject or Import, then **Undo for 30 days** (#1564, PR #1594).
 - Adds and never overwrites. Imported history counts toward **trends, PRs and averages, never streaks or
   achievements**, and shows "Imported · <source>" on the client's page (#1564).
 - **Client Data Import** (spreadsheet, for coaches without an AI assistant; #1564 part 4a, v8.130.0; moved and renamed
@@ -49,8 +51,8 @@ without a new request; receipts are kept **2 years** (#634).
   spreadsheet). Download the template (one CSV per kind: training, PRs, biometrics, check-ins, reported intake; dates
   YYYY-MM-DD, a unit beside every load, weight, waist and glucose), upload, pick the existing client for each name
   (never matched by email; leave out anyone not in MetabolicHQ yet), then the same review, Import and 30-day Undo.
-  Works whether or not AI assistants are on. Uploads and their Undo are under Imports on Your data; Integrations still
-  lists every import (#1564, #1666).
+  Works whether or not AI assistants are on. Uploads and their Undo are under Imports on Your data; Integrations'
+  Imports list is clients' history only, with a link to Programs for program imports (#1564, #1666, #1778).
 - **In the client app** (part 3, v8.129.0): imported history is tagged **Imported** everywhere it's listed (Training
   History, Workouts, Reports, Biometrics, check-ins, food diary, and the coach's views). Imported workouts, readings
   and reported intake are read-only to the client ("ask your coach"), who can still add food that day. They count in

@@ -1,8 +1,8 @@
 ---
 title: Partner coach program
 summary: Partner tiers and pricing, Premium (MPT Programming) add-on, agreement terms, onboarding, coach payments and packages
-updated: 2026-12-03
-sources: ["#1715", "#174", "#570", "#1560", "PR #1565", "PR #1577", notes, "#1498", CHANGELOG 2026-11-29, site/index.html, CHANGELOG, "#173", "#517", "#570", "#312", "#313", "#618", "#628", "#633", "#694", "#698", "#706", "#742", "#743", "#746", "#256", public/js/agreement-text.js, public/js/spaces.js, #751, #752, #792–#800, #816, #822, #823, #824, #828, #862]
+updated: 2026-12-05
+sources: ["#1780", "#1715", "#174", "#570", "#1560", "PR #1565", "PR #1577", notes, "#1498", CHANGELOG 2026-11-29, site/index.html, CHANGELOG, "#173", "#517", "#570", "#312", "#313", "#618", "#628", "#633", "#694", "#698", "#706", "#742", "#743", "#746", "#256", public/js/agreement-text.js, public/js/spaces.js, #751, #752, #792–#800, #816, #822, #823, #824, #828, #862]
 ---
 
 # Partner coach program
@@ -118,12 +118,13 @@ from his network first, then Instagram/Facebook, a Facebook group later, then ad
   basics and house rules, building workouts in MetabolicHQ's entry format, client and cohort dashboards, nutrition
   analysis, check-in reviews and exports, versioned with the server's tools, is still open. CRM and automation integrations are built: webhooks and the API (#174, closed Dec 1; see
   [Webhooks and API](webhooks-and-api.md)).
-- Prospects mentioned: a pitch to Dr. Robert Kiltz (Kiltz Health; demo page metabolichq.app/demos/kiltz/, #694); Dr.
+- Prospects mentioned (their demo pages under metabolichq.app/demos/ were deleted Dec 4 for the interactive demo at
+  /demo, which their links now open; #1780): a pitch to Dr. Robert Kiltz (Kiltz Health; demo page, #694); Dr.
   Philip Ovadia (I Fix Hearts; telehealth clinic Ovadia Heart Health, whose NPs and health coaches coach clinic
   members, I Fix Hearts wellness clients and employer wellness groups), sales call the week of Nov 16, demo page
-  metabolichq.app/demos/ovadia/ (notes 2026-11-17, #698); **Carnivore Coach International** (Coach Peter; one
+  (notes 2026-11-17, #698); **Carnivore Coach International** (Coach Peter; one
   certification course on Thinkific, Facebook and Skool support groups), demo the week of Nov 23, demo page
-  metabolichq.app/demos/cci/ (#743). He's weighing hosting CCI's certified coaches on a CCI-branded portal vs an
+  (#743). He's weighing hosting CCI's certified coaches on a CCI-branded portal vs an
   affiliate deal where CCI promotes MetabolicHQ for a percentage, and wants to help new graduates start their
   businesses and build credibility (notes 2026-11-18); a coach wanting to migrate from Everfit.
 - Partner invites (email and invite page) say the coach runs their space "on MetabolicHQ" (#706).

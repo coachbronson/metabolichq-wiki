@@ -24,8 +24,8 @@ Newest at the top. Each entry: date, what changed, pages touched.
   PR #62 (Nov 29) now calls Friday's posts MPT-trial offer posts. Is that the Friday plan (an MPT offer pillar), so
   the wiki can record it?
 
-- **Function count in the system documents** (lint, Nov 30; updated Dec 4): the code has 194 Cloud Functions
-  (`ops/function-names.json`, `clientJourneys` added Dec 3); the CMP's newest count is 193, the Detailed System
+- **Function count in the system documents** (lint, Nov 30; updated Dec 5): the code has 196 Cloud Functions
+  (`ops/function-names.json`, `exerciseChange` and `exerciseReview` added Dec 4); the CMP's newest count is 193, the Detailed System
   Design's 186 (it also still quotes 148, 160, 164 and 167 in places), and the SSP still says 120 once. Same drift as
   #1166 (open, low). Have the next documents pass bring them to one current count?
 
@@ -39,13 +39,13 @@ Newest at the top. Each entry: date, what changed, pages touched.
   the /mpt page says" until the coach marketplace existed. It's live on metabolichq.app/coaches since Nov 30 (#570,
   MPT featured first). Should coachbronson.com's /mpt page point people there, or stay as it is?
 
-- **Sales demo pages** (Dec 1 demo sync, #1452, PR #1627): Ovadia's page says "reports for their HR team come next",
-  CCI's says "Your sales page — Coming" (Leads now gives every coach a Get in touch page and booking link), and CCI
-  shows no badge. Keep those lines, change them, and is a CCI badge planned?
-
 - **Names left as they are after #1560** (closed Dec 1): the partner agreement's legal text and PDF header still say
   "Metabolic Performance Training (MPT) · BD Solutions LLC", MPT's own default look is used on a device with no space
   yet, and Help's two-step FAQ tells people who lose both codes to contact Coach Bronson. Change any of them, or keep?
+
+- **Undo of "Keep the name" in an import** (#1767, Dec 4): Undo leaves a new exercise added by a swap in the library
+  (your rule), but still removes an exercise kept by Keep the name when nothing uses it. The session asked whether
+  Keep should stay too (a one-line change in each undo). Keep it as it is, or make kept names stay after Undo?
 
 - **The military app project** (Dec 2, #1707): the DVIDS video search finds exercise videos "for the military app
   project", but the wiki has no page on that project. What is it, and should it get a page (once it's in a source the
@@ -57,6 +57,35 @@ Newest at the top. Each entry: date, what changed, pages touched.
 
 - **Book draft fixes** (v5): duplicate Sport Specific chapters, three different fat targets, and other edits listed
   on [the book page](wiki/business/new-essentials-book.md). Which fat target is the one he wants?
+
+## 2026-12-05 — Nightly update
+
+Covered mac-app from `fe649b5` to `d4379b7` (16 commits; 16 new change-log entries of Dec 3–5, read from the files;
+version 10.2.0 on main, was 10.0.0), the 11 issues closed since Dec 4 ("How this was resolved" read for #1767, #1784,
+#1783, #1778, #1776, #1772, #1787, and #1711's status; he closed #1711 Dec 5), the 1 opened and still open (#1780,
+its two PRs merged), his Dec 4 label changes on 12 open issues, and mac-app CLAUDE.md and README.md (unchanged).
+**coachbronson-site's commits skipped** (not in this job yet, #983). inbox.md was empty. The system documents'
+"Last reviewed" lines and the diagram names were read from Drive.
+
+- coach-portal: a new **Exercise library** section (the Exercises page, Add an exercise, All exercises, Added by
+  spaces with Promote and Merge, #1767), Library's Exercises tab, Integrations' Imports list now clients' history
+  only (#1778). program-import: `metcon_score` (#1772), the `#` guide rows and plain-ASCII template (#1764), Swap for a
+  new exercise and Undo leaving it (#1767), Your program imports in Programs (#1778), the retitled public guide
+  (#1776). client-history-import: the new-exercise swap, Integrations' list (#1767, #1778). training: Deselect all
+  (#1784), a program's workout and a one-on-one kept apart with Skip skipping only the program's (#1783), the
+  library's portal page. versions: 10.2.0 current, 10.1.0 and 10.2.0 and the Dec 4–5 timeline.
+- marketing-site: the prospect demo pages deleted, `/demos/` redirects to /demo (#1780); "A whole program in one
+  upload" (#1776). help-and-howto: the demo sync covers only /demo (#1780), Help review Dec 4 (80 MPT Coach test
+  questions), new Help. partner-program, platform-and-brands, business/coachbronson-site: the demo pages' removal.
+  methq-content: Instagram is **@metabolichq.app** (#1787), #1711 closed.
+- architecture: 196 functions (`exerciseChange`, `exerciseReview`, #1767), help-review's demo sync. system-
+  documentation: SSP, CMP, O&M 2026-12-04 (DSD, Onboarding Guide, Change plan already Dec 4). roadmap-and-backlog:
+  snapshot 2026-12-05 (82 open backlog issues, **15 on the roadmap** after his Dec 4 changes, 7 high, none critical,
+  24 need a decision). index: training, program import, coach portal, site lines.
+- Lint: one broken anchor fixed (coach-portal → methq-content's Social section); the coachbronson-site page's anchor
+  to the renamed demo section fixed; no pages missing from the index. Open questions: the sales demo pages question
+  retired (pages deleted, #1780); the function count updated (196 in code); new one on Undo of Keep the name
+  (#1767). The end-to-end retention (CMP still says 30 days) and DVIDS "awaiting OK" questions stand.
 
 ## 2026-12-04 — Nightly update
 

@@ -1,8 +1,8 @@
 ---
 title: Versions and release history
 summary: Version scheme, what each major version introduced, current version, release process after beta
-updated: 2026-12-04
-sources: ["#1757", "#159", "#1747", "#1748", "#1741", "v10.0.0", CHANGELOG 2026-12-04, "#1690", "#1696", "#1705", "#1715", "v9.2.0", CHANGELOG 2026-12-03, "#1650", "#1623", "#1564", "#1667", "#1625", public/js/releasenotes.js, CHANGELOG 2026-12-02, "v8.128.0", "#1521", CHANGELOG 2026-11-30, CHANGELOG 2026-12-01, "#570", "#602", "#634", "#643", "#699", "#174", "#1537", "#1564", "v8.110.0", "#256", "#1163", "#1421", "#1472", CHANGELOG 2026-11-29, "#1174", "#1183", "#1205", "#1210", "#1213", "#1134", "#1136", "#1138", "#1139", "#1129", "#1163", CHANGELOG 2026-11-27, CHANGELOG 2026-11-28, "#1081", "#1085", "#1086", "#1093", "#1107", "#1110", "#1112", "#410", "#575", "#603", "#681", "#1005", "#1017", "#1020", "#1022", "#1024", "#1025", "#1026", "#1035", "#1052", "#1073", "#1076", "#993", "#996", "#999", "#1004", "#1068", "#1069", CHANGELOG 2026-11-25, CHANGELOG 2026-11-26, "#666", "#681", "#960", "#967", "#971", "#973", "#975", "#976", "#977", "#978", "#979", "#983", CHANGELOG 2026-11-24, "#951", "#956", "#960", "#962", "#964", "#966", "#967", CHANGELOG 2026-11-23, "#919", "#920", "#922", "#925", "#928", "#939", "#946", CHANGELOG 2026-11-22, CHANGELOG, public/js/config.js, notes, "#575", "#320", "#645", "#649", "#653", "#654", "#655", "#681", "#700", "#701", "#722", "#620", #751–#755, #806, CHANGELOG 2026-11-20, CHANGELOG 2026-11-21, "#815–#849", "#865", "#872", "#874", "#878", "#880", "#883", "#891", "#893", "#897", "#902", "#904", "#905"]
+updated: 2026-12-05
+sources: ["#1767", "#1764", "#1772", "#1778", "#1765", "#1783", "#1784", "#1776", "#1780", "#1787", "v10.2.0", CHANGELOG 2026-12-05, "#1757", "#159", "#1747", "#1748", "#1741", "v10.0.0", CHANGELOG 2026-12-04, "#1690", "#1696", "#1705", "#1715", "v9.2.0", CHANGELOG 2026-12-03, "#1650", "#1623", "#1564", "#1667", "#1625", public/js/releasenotes.js, CHANGELOG 2026-12-02, "v8.128.0", "#1521", CHANGELOG 2026-11-30, CHANGELOG 2026-12-01, "#570", "#602", "#634", "#643", "#699", "#174", "#1537", "#1564", "v8.110.0", "#256", "#1163", "#1421", "#1472", CHANGELOG 2026-11-29, "#1174", "#1183", "#1205", "#1210", "#1213", "#1134", "#1136", "#1138", "#1139", "#1129", "#1163", CHANGELOG 2026-11-27, CHANGELOG 2026-11-28, "#1081", "#1085", "#1086", "#1093", "#1107", "#1110", "#1112", "#410", "#575", "#603", "#681", "#1005", "#1017", "#1020", "#1022", "#1024", "#1025", "#1026", "#1035", "#1052", "#1073", "#1076", "#993", "#996", "#999", "#1004", "#1068", "#1069", CHANGELOG 2026-11-25, CHANGELOG 2026-11-26, "#666", "#681", "#960", "#967", "#971", "#973", "#975", "#976", "#977", "#978", "#979", "#983", CHANGELOG 2026-11-24, "#951", "#956", "#960", "#962", "#964", "#966", "#967", CHANGELOG 2026-11-23, "#919", "#920", "#922", "#925", "#928", "#939", "#946", CHANGELOG 2026-11-22, CHANGELOG, public/js/config.js, notes, "#575", "#320", "#645", "#649", "#653", "#654", "#655", "#681", "#700", "#701", "#722", "#620", #751–#755, #806, CHANGELOG 2026-11-20, CHANGELOG 2026-11-21, "#815–#849", "#865", "#872", "#874", "#878", "#880", "#883", "#891", "#893", "#897", "#902", "#904", "#905"]
 ---
 
 # Versions and release history
@@ -11,11 +11,12 @@ sources: ["#1757", "#159", "#1747", "#1748", "#1741", "v10.0.0", CHANGELOG 2026-
   **Out of beta since 10.0.0** (Dec 4, 2026; #1757): no BETA label and no stage setting any more (`APP_STAGE`
   removed). (Previously shown as "BETA x.y.z".)
 - Major number = big feature area, middle = new features, last = fixes. Bump with every release.
-- Current on main, 2026-12-04: **10.0.0** (MetabolicHQ out of beta, #1757; `APP_VERSION` in
-  `public/js/config.js`). Merged Dec 4 and on staging; medium risk, so it goes live 24 hours after its staging run
-  passes unless promoted sooner (#1757 "How this was resolved").
+- Current on main, 2026-12-05: **10.2.0** (an import's Needs a look can swap to a new exercise that's added to the
+  library, #1767 part 3; `APP_VERSION` in `public/js/config.js`). Merged Dec 4 and on staging; medium or high risk,
+  so it goes live 24 hours after its staging run passes unless promoted sooner (#1767 "How this was resolved").
+  (Previously 10.0.0 on Dec 4, out of beta, #1757.)
   Merged is not live: medium- and high-risk changes wait 24 hours on staging, so release notes carry the day each is
-  dated the day its PR merges (#1163). (Previously 9.2.0 on Dec 3; 8.135.1 on Dec 2; 8.128.0 on Dec 1; 8.110.0 on Nov 30; 8.87.0 on Nov 28; 8.83.1 on Nov 27; 8.77.0 on Nov 26; 8.71.1 from
+  dated the day its PR merges (#1163). (Previously 10.0.0 on Dec 4; 9.2.0 on Dec 3; 8.135.1 on Dec 2; 8.128.0 on Dec 1; 8.110.0 on Nov 30; 8.87.0 on Nov 28; 8.83.1 on Nov 27; 8.77.0 on Nov 26; 8.71.1 from
   Nov 23, #951.) The notes dated Dec 1–10 for changes live Nov 25–27 were re-dated (#1163 closed, PR #1350).
 - **Release notes** for people who use it: `public/js/releasenotes.js` (104 notes backfilled from 5.0), shown on
   **What's new** in the app (tap the version at the bottom of Help), in the coach portal (Help → What's new, or the
@@ -138,7 +139,16 @@ A major version gets a full end-to-end test before rollout.
   `metcon_title` column (#1748); 9.5.0 program import for one person (#1757 part 1) (CHANGELOG 2026-12-03).
 - 2026-12-04: 9.6.0 **You**, the main coach's own training, first in the portal's Clients (#1757 part 2);
   **10.0.0 out of beta** (#1757 part 3; full run 163 of 163); the 10.0 announcement draft waits on the Monitor's
-  Content page for him to send or skip (CHANGELOG 2026-12-04).
+  Content page for him to send or skip (CHANGELOG 2026-12-04). Later the same day: **10.1.0** the exercise library's
+  Exercises page and Add an exercise in the portal (#1767 parts 1–2; see [Coach portal](coach-portal.md)); **10.2.0**
+  swap an import's exercise to a new one, added to the library (#1767 part 3; see [Program import](program-import.md));
+  the program template in plain ASCII with `#` guide rows (#1764) and its score column renamed `metcon_score` (#1772);
+  program imports and their Undo listed in Programs (#1778); the swap picker no longer faded (#1765); My program →
+  Deselect all (#1784) and a program's workout kept apart from a one-on-one (#1783) (see [Training](training.md));
+  the prospect demo pages deleted (#1780) and program import marketed as "a whole program in one upload" (#1776);
+  MetabolicHQ's Instagram renamed @metabolichq.app (#1787) (CHANGELOG 2026-12-04).
+- 2026-12-05: the nightly review's fixes: Swap for after Keep the name keeps the new exercise, and an undone import
+  lists the new exercises it left in the library (#1767; CHANGELOG 2026-12-05).
 - 2026-10-31 → 11-14: desktop layout, backups, achievements, reports, check-ins, video library, then the 2.0–8.x
   releases above, plus spaces (multi-coach), memberships, partner program, Monitor.
 

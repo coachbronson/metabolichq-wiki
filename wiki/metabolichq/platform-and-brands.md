@@ -1,8 +1,8 @@
 ---
 title: MetabolicHQ, MPT and the brands
 summary: What MetabolicHQ is, how it relates to MPT and Coach Bronson, mission, positioning and branding
-updated: 2026-12-02
-sources: ["PR #1606", "#1560", "#1517", "PR #1606", notes, mac-app README, CHANGELOG, "#618", "#703", "#705", "#706", "#707", Google Drive]
+updated: 2026-12-05
+sources: ["#1780", "PR #1606", "#1560", "#1517", "PR #1606", notes, mac-app README, CHANGELOG, "#618", "#703", "#705", "#706", "#707", Google Drive]
 ---
 
 # MetabolicHQ, MPT and the brands
@@ -51,7 +51,7 @@ coach's, so he sees what they see. Platform-level functions sit under **Platform
 - A coach's own icon appears when their clients install the app on a phone home screen.
 - **Partners run their spaces "on MetabolicHQ"**, not on MPT: MPT is Coach Bronson's own space (owner, Nov 17). The
   app header under a partner's brand, the installed app's description ("<business> on MetabolicHQ"), partner invites,
-  the brand preview and the sales demo pages say so; MPT's own space is unchanged (#703, #705–#707, CHANGELOG
+  the brand preview and the interactive demo say so (the one-prospect demo pages were deleted Dec 4, #1780); MPT's own space is unchanged (#703, #705–#707, CHANGELOG
   2026-11-17). (Previously they said "on Metabolic Performance Training".)
 - **Shared text says MetabolicHQ, not MPT's name** (#1560, Nov 30 – Dec 1): partner coach emails and PDFs, MPT Coach's
   and the call-notes AI prompts, Google Calendar call entries (the call's own space, #1517), the paused-space portal

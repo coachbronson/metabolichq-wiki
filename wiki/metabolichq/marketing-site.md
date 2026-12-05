@@ -1,8 +1,8 @@
 ---
 title: metabolichq.app site and MPT page
-summary: The coach landing page, MPT page for individuals, branding demo widget, sales demo pages, blog, research and trust pages
-updated: 2026-12-03
-sources: ["#1660", "PR #1665", "#1724", "#1715", CHANGELOG 2026-12-02, "#1650", "#1666", "#1564", "PR #1627", "PR #1687", "#570", "#643", "#174", "#1506", "#1523", "#1569", "#1575", "PR #1516", "PR #1522", "PR #1599", CHANGELOG 2026-11-30, CHANGELOG 2026-12-01, "#1140", "#1238", "#1249", "#1289", "#1332", "#1355", "#1445", "#1236", "#1280", "#1282", "#1400", "#1452", CHANGELOG 2026-11-29, "#1121", "#1182", "#1185", "#1193", "#1105", "#1109", "#1043", "#1064", "#908", "#917", "#922", "#925", "#320", "#321", notes, site/ in mac-app, CHANGELOG, "#322", "#611", "#618", "#636", "#672", "#692", "#693", "#694", "#698", "#703", "#704", "#743", "#744", "#745", "#747", #781, "#319", "#865", "#866", "#871", site/trust.html]
+summary: The coach landing page, MPT page for individuals, branding demo widget, the interactive demo, blog, research and trust pages
+updated: 2026-12-05
+sources: ["#1780", "PR #1781", "PR #1782", "#1776", "PR #1777", CHANGELOG 2026-12-04, "#1660", "PR #1665", "#1724", "#1715", CHANGELOG 2026-12-02, "#1650", "#1666", "#1564", "PR #1627", "PR #1687", "#570", "#643", "#174", "#1506", "#1523", "#1569", "#1575", "PR #1516", "PR #1522", "PR #1599", CHANGELOG 2026-11-30, CHANGELOG 2026-12-01, "#1140", "#1238", "#1249", "#1289", "#1332", "#1355", "#1445", "#1236", "#1280", "#1282", "#1400", "#1452", CHANGELOG 2026-11-29, "#1121", "#1182", "#1185", "#1193", "#1105", "#1109", "#1043", "#1064", "#908", "#917", "#922", "#925", "#320", "#321", notes, site/ in mac-app, CHANGELOG, "#322", "#611", "#618", "#636", "#672", "#692", "#693", "#694", "#698", "#703", "#704", "#743", "#744", "#745", "#747", #781, "#319", "#865", "#866", "#871", site/trust.html]
 ---
 
 # metabolichq.app site
@@ -56,6 +56,13 @@ sources: ["#1660", "PR #1665", "#1724", "#1715", CHANGELOG 2026-12-02, "#1650", 
   [Importing client history](client-history-import.md)) and **metabolichq.app/bring-your-programs** (the program
   template column by column, a static download at /program-template.csv, and a ready-made AI prompt with Copy;
   #1650; see [Program import](program-import.md)). Neither names a competitor.
+- **"A whole program in one upload"** (#1776, PR #1777, Dec 4): program import is marketed as a way to put any program
+  in, not only a switching tool. The home page has a feature card of that name (one template any AI assistant can
+  follow, a week-by-week review, new exercises added as you go, for a program or one client, Undo for 30 days),
+  linking to /bring-your-programs, which is retitled the same with a "Not just for switching · Any program, any time"
+  section; the Switching apps box says "Any program, old or brand new, in one upload"; `llms.txt` updated. He thought
+  no other app has this; a check found apps with parts of it, so the copy makes no "only app" claim and names no
+  other company (#1776).
 - **Switching to MetabolicHQ** at **metabolichq.app/switch** (his ask, Dec 1–2: coaches' biggest pain is being unable
   to leave a platform; #1660, PR #1665): the five tools (AI-assisted client import, manual history import, program
   import, MCP, API and webhooks), a move in five steps, and as the closing point "we'll never hold your data hostage".
@@ -123,36 +130,17 @@ built on the site (not the real app). The approved brand carries into partner si
 The sample screen shows the brand "on MetabolicHQ" (#707). SVG logos found on a coach's site load again under the
 enforced policy (#704).
 
-## Sales demo pages
+## Sales demo pages (deleted Dec 4)
 
-- One-prospect concept pages live under `site/demos/<name>/` on metabolichq.app. They're a visual, content-only sales
-  tool: their buttons and forms don't need to work (owner, Nov 17), so the coverage index leaves them out.
-- **Every screen must show the app as it works today**; anything planned is marked "Coming" (owner, Nov 19; #781).
-  So the pages show no coach tip (Home's daily quote was removed from the app Nov 29, #1434), no lesson progress or worksheet due dates (items open "on day
-  15" and so on, as timed release works), and call notes the AI drafts and the coach publishes (#781). A site test
-  keeps each one noindex, out of the sitemap and free of links to Coach Bronson's sites (#694, CHANGELOG 2026-11-17).
-- **metabolichq.app/demos/kiltz/**: Kiltz Health (moved from coachbronson-site's `/kiltz-preview`, #694,
-  coachbronson-site #38).
-- **metabolichq.app/demos/ovadia/**: Ovadia Heart Health, built on the Kiltz layout: the member app in their
-  branding, a care-team view with clinic, I Fix Hearts wellness and employer groups in one space, and a mock sign-up
-  page. Colors and the "OH" mark are placeholders (#698). Since #781: no group breathwork session (group calls aren't
-  in the app); the care-team view, employer groups and per-group feeds are marked Coming (client groups, #410).
-- **metabolichq.app/demos/cci/**: Carnivore Coach International. Each CCI graduate runs their own branded coaching
-  business on MetabolicHQ with a CCI starter kit inside: the graduate's client app (carnivore food diary, transition
-  lessons opening week by week, biometrics, waiver and readiness questions, packages and payments, calls and notes),
-  their getting-started checklist and the pricing ladder from free. The "CCI Certified" coach directory, sales pages
-  and referral share are marked Coming (#743, CHANGELOG 2026-11-18). In CCI's black (#2D2B2A, owner's call) and white
-  with CCI's logo, supplied by the owner (#744, #745). No lab-tracking claims: lab results only reach a coach as a
-  shared file, so the screen shows Biometrics (#744). It shows the real standard waiver and says coach-written
-  waivers are coming (#746, #747). Since #781: no coach card or CCI Certified badge on Home (neither exists yet); the
-  packages screen is the real **Choose a package** (What's included, **Continue to payment** to Stripe's checkout);
-  the getting-started checklist is marked as example steps.
-- Dec 1 sync: the pages show the client tab bar, the Nutrition screen and the My Daily Focus card; Ovadia's groups and
-  CCI's coach directory now show as live (#1452, PR #1627). Waiting on him: Ovadia's "reports for their HR team come
-  next", CCI's "Your sales page — Coming" (Leads now gives coaches a Get in touch page and booking link), and whether
-  a CCI badge is planned (see the log's Open questions).
-- The daily help-review Claude job keeps these pages in step with the app (#1452; see
-  [Help and how-to](help-and-howto.md)).
+- **The one-prospect demo pages are gone** (his call, Dec 4; #1780, PR #1781): metabolichq.app/demos/kiltz/, /ovadia/
+  and /cci/ (and CCI's logo) were deleted. The interactive demo at metabolichq.app/demo (#1249, above) takes the place
+  of custom-built demo pages: the prospect pages weren't part of MetabolicHQ, didn't work, and weren't shown to other
+  prospects. Any `/demos/…` address redirects (301) to `/demo/`, so links already sent to prospects open the real
+  demo; a site test checks the pages are gone and the redirect is in place (#1780). (Previously concept pages for
+  Kiltz Health, #694; Ovadia Heart Health, #698; and Carnivore Coach International, #743, kept in step with the app by
+  the daily help-review job, #1452.)
+- The daily help-review Claude job's demo sync now covers only /demo's guided tours and page text (#1780, PR #1782;
+  see [Help and how-to](help-and-howto.md)).
 - Partners show "on MetabolicHQ" / "Provided by MetabolicHQ", not on MPT (#703). Prospects:
   [Partner program](partner-program.md#ideas-parked-or-later).
 

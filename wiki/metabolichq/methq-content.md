@@ -1,8 +1,8 @@
 ---
 title: MetabolicHQ content and messaging
 summary: MetHQ messaging framework, homepage "Replace your stack" structure, differentiators, social plan, blog rules and topic queue
-updated: 2026-12-03
-sources: ["#1711", "#1721", "PR #1722", CHANGELOG 2026-12-02, "#1298", "#1484", "#1244", "#1246", "#1405", "#1407", "#1424", notes, "#1125", "#1130", "#1149", "#679", "#1092", "#1101", "#1102", "#1104", "#1114", "#1116", "#1117", "#1120", "#1121", "#1122", "#1123", "#441", "#949", content/blog/posts/, notes (Nov 12–13, 2026), MetabolicHQ homepage messaging preview artifact, mac-app content/blog/DRAFTING.md and blog-topics.md, "#675", "#679"]
+updated: 2026-12-05
+sources: ["#1787", "PR #1788", CHANGELOG 2026-12-04, "#1711", "#1721", "PR #1722", CHANGELOG 2026-12-02, "#1298", "#1484", "#1244", "#1246", "#1405", "#1407", "#1424", notes, "#1125", "#1130", "#1149", "#679", "#1092", "#1101", "#1102", "#1104", "#1114", "#1116", "#1117", "#1120", "#1121", "#1122", "#1123", "#441", "#949", content/blog/posts/, notes (Nov 12–13, 2026), MetabolicHQ homepage messaging preview artifact, mac-app content/blog/DRAFTING.md and blog-topics.md, "#675", "#679"]
 ---
 
 # MetabolicHQ content and messaging
@@ -99,11 +99,15 @@ Footer shows city and state only (address rule).
   rewritten once.
 - LinkedIn calls moved to API version 202610 after 202511 was retired and every call failed; a test now fails once
   the pinned version is 10 months old (CHANGELOG 2026-11-28).
-- **Posts go only to @metabolichq** (#1711, Dec 2): on Dec 2 a Wednesday carousel went out on @coach.bronson,
-  because connecting took the first account Meta shared. Now connecting keeps only @metabolichq (any other account
-  is refused) and every publish first checks which account it posts to and refuses any other with "reconnect", no
-  retry (PR #1712, in production Dec 2). Left for him on #1711 (open): delete that post, reconnect Instagram sharing
-  only @metabolichq, and check the stored Instagram statistics for @coach.bronson's numbers.
+- **MetabolicHQ's Instagram is @metabolichq.app** (he renamed the account Dec 4; #1787, PR #1788): connecting and
+  every publish accept only @metabolichq.app; @metabolichq and every other account are refused. Connect in Platform →
+  Content → Social → Connections and share only @metabolichq.app. The publish check reads the live username from
+  Instagram, so no reconnect should be needed after the rename (#1787 "How this was resolved"). (Previously
+  @metabolichq.)
+- **Posts go only to MetabolicHQ's account** (#1711, Dec 2; he closed it Dec 5): on Dec 2 a Wednesday carousel went
+  out on @coach.bronson, because connecting took the first account Meta shared. Now connecting keeps only MetabolicHQ's
+  account (any other is refused) and every publish first checks which account it posts to and refuses any other with
+  "reconnect", no retry (PR #1712, in production Dec 2).
 - Run from the portal's **Platform → Content → Social** (since Dec 2, #1721; previously Platform → Social) (see [Coach portal](coach-portal.md#menu-shape)).
 
 ## MetHQ blog (metabolichq.app/blog)

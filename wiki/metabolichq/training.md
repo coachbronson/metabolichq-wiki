@@ -1,8 +1,8 @@
 ---
 title: Training (workouts, programs, swaps)
 summary: Programs, workout logging, swaps and usual swaps, moving workouts, notifications, reports, exercise library
-updated: 2026-12-03
-sources: ["#1696", "v8.136.0", "#1623", "#1642", "#1638", "#1637", "#1651", "#1650", CHANGELOG 2026-12-01, "#1148", "#1174", "#1208", "#1212", "#1220", "#970", "#1009", "#1010", "#1017", "#1038", "#1052", "#930", notes, CHANGELOG, mac-app README, "#172", "#478", "#479", "#655", "#847", "#848", "#863", "#864", "#1296", "#1336", "#1451", CHANGELOG 2026-11-29]
+updated: 2026-12-05
+sources: ["#1784", "#1783", "#1767", CHANGELOG 2026-12-04, "#1696", "v8.136.0", "#1623", "#1642", "#1638", "#1637", "#1651", "#1650", CHANGELOG 2026-12-01, "#1148", "#1174", "#1208", "#1212", "#1220", "#970", "#1009", "#1010", "#1017", "#1038", "#1052", "#930", notes, CHANGELOG, mac-app README, "#172", "#478", "#479", "#655", "#847", "#848", "#863", "#864", "#1296", "#1336", "#1451", CHANGELOG 2026-11-29]
 ---
 
 # Training
@@ -26,6 +26,14 @@ sources: ["#1696", "v8.136.0", "#1623", "#1642", "#1638", "#1637", "#1651", "#16
   program also goes to clients who join it later. Clients can still switch in Profile → My program: their coaches
   get a notice, the client's page says "Chosen by the client", and group or everyone assignments leave them on their
   choice unless the coach ticks Switch them too (his calls of Nov 28, on #863).
+- **Deselect all: no program** (#1784, done in PR #1786, Dec 4; the owner: "a client may not want to use mpt
+  programming … it just needs to have an option that says Deselect all. If their coach imports a one on one that would
+  show up regardless"): Profile → My program → **Deselect all** (from today or next Monday). The client then follows no
+  program: Workouts, the week and Home show only their own workouts, added exercises and any one-on-one workouts.
+  **Follow** on any program brings one back. The coach gets the usual switch notice ("… switched from X to no
+  program"), the client's page and Recent switches say "no program", program update notices skip them and the data
+  export's roster says "No program". Stored as a `programLog` entry with pid `_none`, so earlier days keep their
+  program. The kept-choice rule above applies (#1784 "How this was resolved").
 - **Save to a program and Duplicate** (#864, done in PR #1270, Nov 28): in the portal, Save to a program copies a
   workout from One-on-one workouts, the Program calendar or the Workout library into one of the coach's programs (or a
   new draft) on a chosen date, asking Replace or Cancel if the day has a workout. Duplicate makes a draft "Copy of …"
@@ -96,6 +104,13 @@ sources: ["#1696", "v8.136.0", "#1623", "#1642", "#1638", "#1637", "#1651", "#16
   coach's views say "Skipped this day's programmed workout to do their own". Refused once anything that day is
   logged (#1009). A coach editing a one-on-one day keeps the client's own rows tagged as theirs, so a skip no
   longer hides them (#1010, PR #1148, Nov 27). (Previously a coach's edit dropped the tag.)
+- **A program's workout and a one-on-one on the same day stay apart** (#1783, done in PR #1785, Dec 4): when a day has
+  both the program's workout and the client's own day (a coach's one-on-one, an import for one person, or a workout
+  they built), each shows under its own heading ("Program · …", "One-on-one from your coach · …" or "Your workout"),
+  with cards named apart (e.g. "Strength (one-on-one)") so their logs never mix. **Skip** names the program's workout
+  ("Skip MPT Day 12") and skips only it; what's logged on the one-on-one no longer stops it. A day with no program
+  workout is unchanged, and a day already logged before this keeps its old one-list layout (#1783 "How this was
+  resolved"). (Previously Skip hid the coach's one-on-one rows too.)
 - The end-of-session wrap-up says the rating, effort and notes are shared with the coach (#1017, #1052).
 - Habit streaks earn achievements under **Habits** (v8.87.0; see [My Daily Focus](my-daily-focus.md), #1174).
 - Leaving Workouts while a swap, skip or Training at change is still saving no longer pulls the client back
@@ -126,7 +141,9 @@ the group; custom work → only that client.
 ## Exercise library
 
 Built-in exercise list with abbreviations and fuzzy matching; Coach Bronson's master video library (every space);
-YouTube playlist sync; video tags can be audited and locked (skill `mpt-video-tags`).
+YouTube playlist sync; video tags can be audited and locked (skill `mpt-video-tags`). Coaches add, edit and remove
+exercises from the portal's Exercises page, and an import can add a new exercise (#1767; see
+[Coach portal](coach-portal.md#exercise-library) and [Program import](program-import.md)).
 
 ## Related
 
